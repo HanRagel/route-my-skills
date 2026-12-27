@@ -1,0 +1,48 @@
+{
+ "look": 1,
+ "alpha": 0.025,
+ "n_pairs": 30,
+ "missing_or_incomplete": [],
+ "n11": 6,
+ "n10_C_only": 19,
+ "n01_A_only": 0,
+ "n00": 5,
+ "A_rate": 0.2,
+ "C_rate": 0.8333333333333334,
+ "diff": 0.6333333333333333,
+ "ci_level": 0.975,
+ "ci": [
+  0.36851560886412255,
+  0.7773942681407988
+ ],
+ "p_mcnemar": 3.814697265625e-06,
+ "significant": true,
+ "min_significant": {
+  "net_discordant": 7,
+  "difference": 0.23333333333333334
+ },
+ "ceiling_effect": false,
+ "by_kind": {
+  "normal": {
+   "A": {
+    "n": 15,
+    "successes": 3
+   },
+   "C": {
+    "n": 15,
+    "successes": 14
+   }
+  },
+  "hard": {
+   "A": {
+    "n": 15,
+    "successes": 3
+   },
+   "C": {
+    "n": 15,
+    "successes": 11
+   }
+  }
+ },
+ "outcome": "go"
+}

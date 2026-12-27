@@ -284,3 +284,48 @@ C ≤ 18/30 ise dur.
   çoğaltıldı (toplam oran gerçek kullanımı temsil etmez); ölçülen şey yükleme, cevap kalitesi değil.
 
 **Sonraki adım:** kullanıcıdan `/usage` değeri ve A turu (30 çağrı) için onay alınacak.
+
+## 2026-12-27 — Oturum 10: kapının ikinci aşaması (A) ve ön kayıtlı karar
+
+**Kullanım:** C turundan sonra haftalık `/usage` %66 (önce %64). A turundan sonraki değer soruldu.
+
+**Başlamadan doğrulama:** manifestteki 9 dosyanın özeti, katalog adlarının özeti ve kurulu katalog eşleşti.
+C turunun 30 çağrısı `claude-opus-5-5` ve Claude Code 2.1.358 ile yapılmıştı; A turu da aynı sürümle yapıldı.
+İlk çağrıdan sonra: debug kaydında 3.000 proje skill'i yüklendi, listeye 3.014 skill gönderildi; `init` olayında
+2.994 katalog skill'i (6'sı Sapma 4'te kaydedilen YAML hatası). Kişisel skill, eklenti, MCP yok.
+
+**A, 30 çağrı** (`results/gate_A_summary.json`): 6 parti hâlinde çalıştırıldı; partiler `gate_prompts.json`'ın
+değiştirilmemiş alt kümeleriydi. Teknik hata yok, tekrar çalıştırılan çağrı yok. Maliyet (CLI, API karşılığı)
+$9,46 (sınır $13).
+
+**Ön kayıtlı karar (bakış 1): DEVAM.**
+- A 6/30 (%20), C 25/30 (%83,3). Uyumsuz çiftler 19-0. Fark +63,3 puan, %97,5 GA [+36,9; +77,7], p = 3,8 × 10⁻⁶.
+- Normal: A 3/15, C 14/15. Zor: A 3/15, C 11/15.
+- Uyumsuz çiftler (C başardı, A başaramadı): g01, g02, g03, g04, g05, g06, g08, g09, g12, g13, g15 (normal);
+  g16, g19, g22, g24, g25, g27, g28, g29 (zor). A'nın başardığı ama C'nin kaçırdığı istek yok.
+- İkisi de başaramadı: g11 (normal); g17, g20, g21, g26 (zor).
+- A'da başarısız 24 çağrının 21'i tek turda doğrudan cevap verdi; 3'ü boş projede dosya aradı (g24, g28) ya da
+  yerleşik `claude-api` skill'ini çağırmayı denedi ve izin reddi aldı (g29). A'da yanlış skill yüklenmedi.
+
+**Keşif amaçlı (ön kayıtlı değil)** (`results/gate_exploratory_costs.json`)
+
+| Çağrı başına | A | C |
+|---|---|---|
+| İlk isteğin bağlamı (token, ortalama) | 40.808 | 15.684 |
+| Tüm isteklerin girdi token'ı (ortalama) | 55.778 | 34.657 |
+| Önbelleğe yazılan token (ortalama) | 31.063 | 7.591 |
+| Çıktı token'ı (ortalama) | 3.100 | 3.180 |
+| Tur sayısı (ortalama) | 1,6 | 2,2 |
+| Süre (s, ortanca) | 30,5 | 28,7 |
+| Maliyet ($, toplam 30 çağrı) | 9,46 | 3,89 |
+
+- İlk istekte ~25.000 token fark, 3.000 skill'lik listenin bağlamda tuttuğu yer. C'de skill'i okumak bir tur
+  ekliyor ama süre benzer.
+- Her çağrı yeni bir oturum; maliyet farkının çoğu önbelleğe yazmadan. Gerçek oturumda liste ilk turdan sonra
+  önbellekten okunur, yani fark daha küçük olur. 20 turluk oturum hesabı Aşama 2'nin işi.
+
+**Uyarılar:** öneriler elle doğru verildi ve hedef ilk sıradaydı (üst sınır); zor hedefler bilerek çoğaltıldı;
+ölçülen şey yükleme, cevap kalitesi değil; tek model, tek sürüm, 1M bağlam penceresi.
+
+**Sonraki adım:** kullanıcıdan `/usage` değeri alınacak. Kapı geçildi; sonraki aşamalar (gerçek yönlendiricinin
+öneri doğruluğu, yanlış öneri yoklaması, oturum token hesabı) kullanıcıyla konuşulacak.

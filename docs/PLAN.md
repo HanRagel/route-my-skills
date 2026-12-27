@@ -401,7 +401,12 @@ kuralların yerine geçer. 400 skill'lik kapı kurulumu ve 90 çağrılık plan 
   - Ölçülen şey skill'in **yüklenmesidir**, cevabın kalitesi değil.
 - Dosyaların SHA-256 özetleri `experiments/phase0/gate_manifest.json` içinde güncellendi.
 - **Aşama 1 sonucu** (2026-12-27; `results/gate_C_summary.json`, `results/gate_C_interim.json`): C **25/30**
-  (normal 14/15, zor 11/15). Ara durma kuralı tetiklenmedi (≤ 18 değil). A turu kullanıcı onayını bekliyor.
+  (normal 14/15, zor 11/15). Ara durma kuralı tetiklenmedi (≤ 18 değil).
+- **Aşama 2 sonucu ve ön kayıtlı karar** (2026-12-27; `results/gate_A_summary.json`, `results/gate_decision_look1.json`):
+  A **6/30**, C **25/30**; uyumsuz çiftler **19-0** (C lehine). Fark **+63,3 puan**, %97,5 GA **+36,9 ile +77,7**,
+  kesin McNemar p = 3,8 × 10⁻⁶ < 0,025. **Karar: DEVAM.** Tavan etkisi yok (A %20).
+  Normal: A 3/15, C 14/15. Zor: A 3/15, C 11/15. Manifest, model (`claude-opus-5-5`) ve Claude Code sürümü
+  (2.1.358) iki turda aynı; teknik hata olmadı, hiçbir çağrı tekrarlanmadı.
 
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.
