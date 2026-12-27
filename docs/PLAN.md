@@ -494,8 +494,8 @@ Kaydedilecekler:
 - **Türkçe getirme açığı:** katalog İngilizce olduğundan Türkçe isteklerde R@5 yöntemlerin hepsinde düşük
   (BM25F 18, e5 5, hibrit 20; İngilizcede 49 / 26 / 43). Çok dilli embedding bunu kapatmadı. Çözüm sonraki
   aşamada aranacak (ör. isteğin ya da açıklamaların çevirisi, çift dilli alan).
-- **Getirme darboğazı:** kapının 30 isteğinde gerçek yönlendirici hedefi ilk 3'e 30'da 7 kez koyuyor (BM25F),
-  hibritle 9. Kapıdaki 25/30 benimseme oranı elle doğru verilen önerilerle alınmıştı; bu yüzden asıl sınır
+- **Getirme darboğazı:** kapının 30 isteğinde gerçek yönlendirici (BM25F) hedefi ilk 3'e 30'da 6 kez koyuyor;
+  kabul edilen ikizler de sayılırsa 7 (hibritte 7 ve 9). Kapıdaki 25/30 benimseme oranı elle doğru verilen önerilerle alınmıştı; bu yüzden asıl sınır
   **öneri doğruluğu**, benimseme değil.
 - **SkillRet BM25 yeniden üretimi:** makalenin 9 sayısının 9'u da birebir tuttu; bizim BM25F'imiz aynı veride
   NDCG@10 64,83 (makalenin BM25'i 51,69). Gövde metni indekslenmiyor; gövde deneyi §4.4'te duruyor.

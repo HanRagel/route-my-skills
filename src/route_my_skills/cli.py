@@ -51,6 +51,9 @@ def main(argv=None):
     pr.add_argument("-k", type=int, default=5)
     pr.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):  # piped output on Windows defaults to a legacy code page
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     return {"index": cmd_index, "route": cmd_route}[args.cmd](args)
 
 

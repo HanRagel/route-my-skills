@@ -392,14 +392,19 @@ içermiyor.
 
 **Kapı isteklerinde gerçek yönlendirici** (`results/gate_prompts_retrieval.json`; yalnızca değerlendirme, ayar yok)
 
-| Yöntem | EN ilk 3 | TR ilk 3 | Toplam (hedef ya da kabul edilen ikiz) |
-|---|---|---|---|
-| BM25F | 6/15 | 0/15 | 7/30 |
-| e5 | 5/15 | 1/15 | 7/30 |
-| hibrit | 6/15 | 1/15 | 9/30 |
+| Yöntem | EN hedef | TR hedef | Toplam hedef | EN hedef ya da ikiz | TR hedef ya da ikiz | Toplam hedef ya da ikiz |
+|---|---|---|---|---|---|---|
+| BM25F | 6/15 | 0/15 | **6/30** | 6/15 | 1/15 | **7/30** |
+| e5 | 5/15 | 1/15 | 6/30 | 6/15 | 1/15 | 7/30 |
+| hibrit | 6/15 | 1/15 | 7/30 | 7/15 | 2/15 | 9/30 |
 
-Kapıdaki 25/30'luk benimseme oranı elle doğru verilen önerilerle elde edilmişti. Gerçek yönlendirici bu
-isteklerde hedefi ilk 3'e yalnızca 30'da 7 (BM25F) koyabiliyor. **Darboğaz benimseme değil, getirme.**
+"İkiz", kapıda önceden kabul edilen eşdeğer skill'dir. **Düzeltme:** bu tablonun ilk hâlinde EN ve TR sütunları
+yalnızca hedefi, toplam sütunu ise hedef ya da ikizi sayıyordu; bu yüzden satırlar toplanmıyordu. Sonuç dosyası
+değişmedi.
+
+Kapıdaki 25/30'luk benimseme oranı elle doğru verilen önerilerle elde edilmişti. Gerçek yönlendirici (BM25F) bu
+isteklerde hedefi 30'da 6 kez, hedef ya da kabul edilen ikizini 30'da 7 kez ilk 3'e koyabiliyor. **Darboğaz
+benimseme değil, getirme.**
 
 **CI ve paketleme:** `.github/workflows/tests.yml` testleri Linux ve Windows'ta, Python 3.10 ve 3.13 ile
 çalıştırıyor ve `rms index` / `rms route` için küçük bir uçtan uca adım içeriyor. Embedding bağımlılıkları

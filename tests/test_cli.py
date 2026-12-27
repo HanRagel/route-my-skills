@@ -46,3 +46,16 @@ def test_personal_beats_project_whatever_the_order(tmp_path):
     idx, rep = SkillIndex.build([(project, "project"), (personal, "personal")])
     assert [e["description"] for e in idx.entries] == ["personal version"]
     assert rep.shadowed[0][2].startswith(str(project))
+
+
+def test_piped_output_survives_a_legacy_code_page(tmp_path):
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    write(tmp_path / "skills", "invoice", "Fatura çıkarır, şablonu doldurur → 📄")
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+    base = [sys.executable, "-m", "route_my_skills", "--index", str(tmp_path / "i.json")]
+    subprocess.run([*base, "index", str(tmp_path / "skills")], env=env, check=True)
+    out = subprocess.run([*base, "route", "fatura"], env=env, check=True, capture_output=True).stdout
+    assert "→ 📄" in out.decode("utf-8")
