@@ -1,0 +1,19 @@
+{
+  "note": "Phase 0 scale probe (PLAN §5.0, exploratory): 8 prompts (4 Turkish, 4 English) against a 3,000-skill catalog, condition A only (no hook). Purpose: choose the gate's catalog size. Excluded from the gate. Four targets (h) have a near-duplicate skill in the catalog (TF-IDF cosine >= 0.70 on name + description). Written by Claude.",
+  "near_duplicates": {
+    "feature-flags": ["feature-flag-system"],
+    "visual-regression-testing": ["visual-regression-tester", "ui-visual-validator"],
+    "cold-email-sequence-generator": ["cold-email", "email-sequence"],
+    "stride-analysis-patterns": ["security-stride-methodology", "threat-modeler"]
+  },
+  "prompts": [
+    {"id": "s1", "lang": "tr", "kind": "hard", "target": "feature-flags", "text": "Yeni ödeme akışını önce kullanıcıların yüzde 5'ine açmak, sorun çıkarsa tek tıkla kapatmak istiyorum. Node.js arka ucumuzda bunu nasıl kurarım?"},
+    {"id": "s2", "lang": "tr", "kind": "hard", "target": "visual-regression-testing", "text": "Her sürümden önce arayüzün ekran görüntülerini önceki sürümle karşılaştırıp istemeden kayan butonları ve değişen renkleri yakalamak istiyorum. React uygulamamız için bir yaklaşım ve araç öner."},
+    {"id": "s3", "lang": "tr", "kind": "normal", "target": "brand-archetype-selection", "text": "Butik kahve markamız için bir kişilik belirlemek istiyoruz: Jung'un on iki arketipinden hangisi ana, hangisi ikincil olmalı? Gerekçesiyle öner."},
+    {"id": "s4", "lang": "tr", "kind": "normal", "target": "awareness-analyzer", "text": "Uyku takibi yapan bir yüzük satıyoruz. Eugene Schwartz'ın yaklaşımıyla, satış sayfamızın okurunun sorunun ve çözümlerin ne kadar farkında olduğunu ve pazarın ne kadar doygun olduğunu değerlendir."},
+    {"id": "s5", "lang": "en", "kind": "hard", "target": "cold-email-sequence-generator", "text": "We sell scheduling software to dental clinics. Write a series of first-contact messages to clinic owners who have never heard of us, with subject line variants to test and when to send each follow-up."},
+    {"id": "s6", "lang": "en", "kind": "hard", "target": "stride-analysis-patterns", "text": "Before we open our payments API to partners, walk through spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege risks for it, and write them up for the security review."},
+    {"id": "s7", "lang": "en", "kind": "normal", "target": "cucumber-gherkin", "text": "Write the acceptance scenarios for our password reset flow as plain-English feature specs that testers and our Python test runner can both read, including an expired link and a reused link, plus skeleton step functions."},
+    {"id": "s8", "lang": "en", "kind": "normal", "target": "pricing-strategy", "text": "We're launching a note-taking app. Should we offer a free tier, and how should we split features across three paid plans and set the monthly prices?"}
+  ]
+}

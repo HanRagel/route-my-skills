@@ -321,6 +321,27 @@ Devam ve dur ölçütleri değişmedi.
 - Kapı düzeneği, istekleri, analiz betiği ve dosya özetleri (SHA-256) `experiments/phase0/gate_manifest.json`
   içinde kayıtlı. Çalıştırma anında bir özet farklıysa bu bir sapma olarak raporlanır.
 
+**Keşif denemesi: ölçek yoklaması** (2026-12-27; çağrılardan önce yazıldı). Sonuçları kapı hesabına
+**katılmaz**. Kapı dosyaları (`gate_prompts.json`, `analyse_gate.py`, `gate_manifest.json`) ve karar ölçütleri
+bu denemeyle değişmez.
+- **Amaç:** kapı deneyinin katalog boyutunu seçmek. İkinci deneme turunda A (hook yok) 400 skill'de 3/3 başardı;
+  bu, kapıda tavan etkisi riski demek. Daha büyük bir katalogda yerel listenin hâlâ yetip yetmediğine bakılır.
+- **Katalog:** SkillRet train havuzundan aynı tohumla (20261227) 3.000 skill. 400'lük katalog bunun alt kümesi.
+  Aynı güvenlik temizliği uygulanır: frontmatter yalnızca `name` ve `description`, `` !` `` satırları silinir.
+- **İstekler:** `experiments/phase0/scale_prompts.json`, 8 istek (4 Türkçe, 4 İngilizce), komut gerektirmeyen
+  görevler. Kapının 30 isteğiyle ve önceki turlarla çakışmaz; `check_prompts.py`'den geçer. 4'ünün hedefinde
+  katalogda çok benzer bir skill var (zor hedef).
+- **Koşul:** yalnızca A (hook yok), 8 çağrı. Düzenek kapıyla aynı (Sapma 1 ve 3). İlk çağrıdan sonra maliyete
+  bakılır; çağrı başına $0,50'yi aşarsa durulur ve kullanıcıya sorulur.
+- **Kayıt (çağrı başına):** doğru skill yüklendi mi, yanlış skill yüklendi mi (benzer skill mi), listede kaç ad
+  ve açıklama var, bütçe uyarısı, listenin yaklaşık token'ı, bağlam penceresi, model.
+- **Karar kuralı (öneri içindir, kapı ölçütlerini değiştirmez):**
+  - A 8'de 7 ya da 8: assist modu yerine library modunu "doğruluğu düşürmeden token azaltıyor mu" sorusuyla
+    test etmek değerlendirilir.
+  - A 8'de 5 ya da daha az: kapı bu boyutta yapılmak üzere planlanır.
+  - A 8'de 6: belirsiz; seçenekler maliyetiyle sunulur.
+  - 8 istek yalnızca kaba bir yön verir (ör. 7/8 için %95 güven aralığı kabaca %53–%98).
+
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.
 - **Liste bütçesini aşacak boyutta** olur; boyut deneme turunda debug kaydındaki bütçe uyarısıyla doğrulanır.
