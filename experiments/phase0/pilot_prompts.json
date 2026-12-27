@@ -1,0 +1,10 @@
+{
+  "note": "Phase 0 pilot only (5 prompts x 3 conditions = 15 calls). Results are excluded from the gate. Written by Claude; not part of the user's 50 test requests.",
+  "prompts": [
+    {"id": "p1", "lang": "tr", "target": "slide", "text": "Slidev ile proje tanıtımı için 5 slaytlık bir sunum hazırla."},
+    {"id": "p2", "lang": "en", "target": "datasheet-interpreter", "text": "I have the BME280 sensor datasheet PDF here. Pull out the key specs I need to wire it to an ESP32."},
+    {"id": "p3", "lang": "en", "target": "gcp-bq-data-export", "text": "Export the BigQuery table analytics.events to Cloud Storage as Parquet files."},
+    {"id": "p4", "lang": "tr", "target": "docker-security-guide", "text": "Docker imajlarımı ve container'larımı güvenlik açısından nasıl sertleştirebilirim?"},
+    {"id": "p5", "lang": "en", "target": "git-batch-commit", "text": "I have about 40 staged files across unrelated features. Split them into sensible separate commits."}
+  ]
+}

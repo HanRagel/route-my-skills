@@ -1,0 +1,12 @@
+{
+ "base python + numpy via PYTHONPATH, hook skeleton": {
+  "first_ms": 173.9,
+  "p50_ms": 172.1,
+  "p95_ms": 176.3
+ },
+ "base python -I -S stdlib client -> daemon": {
+  "first_ms": 95.6,
+  "p50_ms": 98.9,
+  "p95_ms": 124.5
+ }
+}

@@ -37,3 +37,52 @@ başlanacak: Windows'ta hook soğuk başlatma süresi, enjeksiyona uyum, yüklem
 ve `GUNLUK.md` dosyalarına ekleme yapıyor; birleştirirken çakışma çıkar.
 
 **Sonraki adım:** Kullanıcı plan v2'yi onaylarsa Aşama 0 başlayacak. 90 `claude -p` çağrısı ayrıca onaya sunulacak.
+
+## 2026-12-27: Oturum 4: Aşama 0, ölçümler ve 15 çağrılık deneme turu
+
+**Kapı ölçütleri** deneyden önce commit'lendi (`6807a2d`).
+
+**Hook başlatma süresi** (Windows 11, i7-13700H, Microsoft Store Python 3.10; 30 tekrar, p50 / p95 ms)
+- `python -c pass`: 26–34 / 36. Store takma adının tam yoluyla 61 ms. venv yönlendiricisiyle 77 / 80.
+- Ek olarak `import numpy`: 169 / 178. numpy yüklemesi tek başına yaklaşık 80 ms.
+- numpy ile süreç içi hook iskeleti (10.000 × 384 vektör): 172–182 / 176–189.
+- Yalnızca stdlib kullanan istemci + yerel daemon: 99 / 125. `node -e ''`: 34 / 37.
+- **Sonuç:** her mesajda yeni bir Python süreci açıldığında hook'un toplam süresi bu makinede 50 ms'nin altına
+  inmiyor. Yönlendirme hesabı daemon içinde yapılırsa ayrıca ölçülecek. Hook istemcisi Node ile ya da native
+  yazılırsa süre düşebilir; native ölçülmedi.
+
+**Embedding adayları** (CPU, tek istek, onnxruntime 1.23; kısa = yaklaşık 8 kelime, uzun = yaklaşık 170 kelime)
+
+| Model | Lisans | Yükleme | RSS | Kısa p50/p95 | Uzun p50/p95 |
+|---|---|---|---|---|---|
+| potion-multilingual-128M (statik) | MIT | 5,3 s | 1.685 MB | 0,03 / 0,05 ms | 0,23 / 0,32 ms |
+| multilingual-e5-small fp32 | MIT | 1,3 s | 768 MB | 5,1 / 6,7 ms | 30 / 35 ms |
+| paraphrase-multilingual-MiniLM-L12 | Apache-2.0 | 1,3 s | 771 MB | 4,3 / 5,2 ms | 30 / 35 ms |
+| harrier-oss-v1-270m int8 | MIT | 1,2 s | 242 MB | 117 / 123 ms | 202 / 205 ms |
+| embeddinggemma-300m int8 | Gemma (OSI değil) | 1,4 s | 1.284 MB | 116 / 119 ms | 232 / 244 ms |
+| bge-small-en-v1.5 (yalnızca İngilizce) | MIT | 0,4 s | 205 MB | 4,2 / 4,7 ms | 26 / 28 ms |
+
+- Türkçe sağlama testi (5 TR isteği × doğru ve yanlış İngilizce açıklama): İngilizce bge 4/5, diğerleri 5/5.
+  Çok kolay bir test; **kalite ölçümü değildir**. Kalite SkillRet ile ölçülecek.
+- harrier ve gemma CPU'da her mesaj için yavaş. Bu modellerin int8 sürümünün neden yavaş olduğu incelenmedi.
+- Her model her mesajda yeniden yüklenemez (en az 0,4–5 s), bu yüzden **daemon şart**.
+
+**Deneme turu** (5 istek × 3 koşul = 15 çağrı, kapıya katılmaz; model `claude-opus-5-5`)
+- Başarı: A 0/5, B 2/5, C 4/5. Skill aracı hiç çağrılmadı; tüm yüklemeler `Read` ile yapıldı.
+- CLI'nın bildirdiği API karşılığı maliyet $1,63. Toplam 126 bin önbelleğe yazılan, 489 bin önbellekten
+  okunan ve 26 bin çıktı token'ı.
+- **Düzenek sorunları (kapıdan önce düzeltilmeli):**
+  1. Proje skill'leri **hiç yüklenmedi**: debug kaydında `Loaded 0 unique skills ... project: 0`, listede
+     yalnızca yerleşik skill'ler var. Bu yüzden A koşulu yerel liste taban çizgisi olarak geçersiz. B'de model
+     skill'i adından bulup `Read` ile okudu. Olası nedenler: `--restricted` ya da klasör güveni. Doğrulanmadı.
+  2. Kullanıcının home klasörü bir git deposu ve test klasörü onun içindeydi. Claude Code home klasörünün git
+     durumunu, yani başka projelerin ve dosyaların adlarını, test oturumlarının bağlamına ekledi. Dosya araçları
+     `--restricted` sayesinde dışarı çıkamadı (doğrulandı).
+  3. Alt süreçler bu oturumun `CLAUDE_CODE_*` ortam değişkenlerini devraldı.
+  4. `--restricted` ile model sık sık "shell yok" dedi. p5'te (git) hook olsa da skill yüklenmedi. Kısıtlı
+     ortam benimsemeyi aşağı çekebilir.
+- Ham çıktılar depoya eklenmedi, çünkü özel dosya adları içeriyorlar. Yalnızca özet tablo
+  `experiments/phase0/results/pilot_summary.json` dosyasında.
+
+**Sonraki adım:** Kullanıcıya kota sorulacak ve durulacak. Düzeneği düzeltmek için bir tanı denemesi
+(birkaç çağrı) ve kapı deneyi ayrıca onaya sunulacak.

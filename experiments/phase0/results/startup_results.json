@@ -1,0 +1,32 @@
+{
+ "system python -I -c pass": {
+  "first_ms": 44.3,
+  "p50_ms": 34.4,
+  "p95_ms": 36.1
+ },
+ "venv python -I -S -c pass": {
+  "first_ms": 72.9,
+  "p50_ms": 77.2,
+  "p95_ms": 80.4
+ },
+ "venv python -I import json,sys": {
+  "first_ms": 101.8,
+  "p50_ms": 97.8,
+  "p95_ms": 102.8
+ },
+ "venv python -I import numpy": {
+  "first_ms": 168.7,
+  "p50_ms": 169.1,
+  "p95_ms": 177.9
+ },
+ "hook skeleton (numpy, mmap 10k x 384, score)": {
+  "first_ms": 186.2,
+  "p50_ms": 181.7,
+  "p95_ms": 188.6
+ },
+ "node -e ''": {
+  "first_ms": 39.0,
+  "p50_ms": 34.4,
+  "p95_ms": 36.6
+ }
+}

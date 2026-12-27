@@ -1,0 +1,62 @@
+[
+ {
+  "model": "potion-multilingual-128M (static)",
+  "load_s": 5.32,
+  "rss_mb": 1685,
+  "short_p50_ms": 0.03,
+  "short_p95_ms": 0.05,
+  "long_p50_ms": 0.23,
+  "long_p95_ms": 0.32,
+  "tr_sanity": "5/5"
+ },
+ {
+  "model": "multilingual-e5-small fp32",
+  "load_s": 1.33,
+  "rss_mb": 768,
+  "short_p50_ms": 5.06,
+  "short_p95_ms": 6.67,
+  "long_p50_ms": 30.01,
+  "long_p95_ms": 34.89,
+  "tr_sanity": "5/5"
+ },
+ {
+  "model": "paraphrase-multilingual-MiniLM-L12 fp32",
+  "load_s": 1.28,
+  "rss_mb": 771,
+  "short_p50_ms": 4.34,
+  "short_p95_ms": 5.23,
+  "long_p50_ms": 30.38,
+  "long_p95_ms": 34.88,
+  "tr_sanity": "5/5"
+ },
+ {
+  "model": "harrier-oss-v1-270m int8",
+  "load_s": 1.19,
+  "rss_mb": 242,
+  "short_p50_ms": 116.74,
+  "short_p95_ms": 122.87,
+  "long_p50_ms": 201.59,
+  "long_p95_ms": 205.22,
+  "tr_sanity": "5/5"
+ },
+ {
+  "model": "embeddinggemma-300m int8",
+  "load_s": 1.38,
+  "rss_mb": 1284,
+  "short_p50_ms": 115.64,
+  "short_p95_ms": 119.37,
+  "long_p50_ms": 232.24,
+  "long_p95_ms": 243.87,
+  "tr_sanity": "5/5"
+ },
+ {
+  "model": "bge-small-en-v1.5 fp32 (EN only)",
+  "load_s": 0.4,
+  "rss_mb": 205,
+  "short_p50_ms": 4.18,
+  "short_p95_ms": 4.68,
+  "long_p50_ms": 26.07,
+  "long_p95_ms": 28.42,
+  "tr_sanity": "4/5"
+ }
+]
