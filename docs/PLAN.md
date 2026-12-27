@@ -1,162 +1,260 @@
 # route-my-skills: Tasarım ve Yol Haritası
 
-Durum: **taslak, onay bekliyor** (2026-12-27). Araştırma notları için `docs/RESEARCH.md`.
+Durum: **taslak v2, onay bekliyor** (2026-12-27). Kaynaklar ve alıntılar `docs/RESEARCH.md` dosyasında.
 
-## 1. Araştırmadan çıkan iki önemli düzeltme
+## 0. Verilen kararlar
+- Dil: **Python** (onaylandı).
+- Library modu: skill'ler **ayrı bir klasörde** tutulacak (onaylandı).
+- `claude -p` yalnızca küçük deneylerde kullanılacak. Her seferinde istek sayısı kullanıcıya söylenip **onay alınacak**.
+- Kullanıcı **50 test isteği** yazacak. Bunlar kilitli son test setine girer ve ayar için kullanılmaz.
 
-1. **Claude Code skill'leri listeden düşürmüyor, açıklamalarını düşürüyor.** Resmî belgelere göre her skill'in
-   adı her zaman listede kalıyor. Bütçe aşılınca en az kullanılan skill'lerin açıklaması siliniyor. Sonuç
-   pratikte aynı: model, açıklaması olmayan skill'i neredeyse hiç seçmiyor. Yine de README'de doğru anlatmalıyız.
-2. **Tek başına yönlendirici token kazandırmaz.** Skill'ler Claude Code'un yerel listesinde kaldıkça, hook ile
-   eklenen öneriler maliyete eklenir. Kazanç ancak skill'ler yerel listeden çıkarıldığında oluşur.
-   Bu yüzden iki çalışma modu öneriyorum (bkz. 3.6).
+## 1. Durum değerlendirmesi: farkımız nerede kaldı?
 
-## 2. Farkımız (rakip analizinin özeti)
+İkinci araştırma turu ilk sonucu değiştirdi.
+- **"Hook ile gecikmesiz öneri + yerel embedding + eşikli boş öneri" artık bizim farkımız değil.** meta-router
+  bunu Windows dahil zaten yapıyor. Smart-Suggest BM25 ve kalibre eşiklerle yapıyor. Büyük ve açık bir
+  benchmark da var: SkillRet.
+- **Daha önemlisi, hook önerilerinin davranışı değiştirdiğine dair kanıt zayıf:**
+  - meta-router'ın kendi kayıtlarında 659 önerinin 14'ü izlenmiş (%2,1).
+  - SkillRet'in uçtan uca deneyinde hook ile ilk 3 skill'in gövdesi eklenmiş, doğruluk artmamış
+    (%65,8 / %65,5).
+  - Bu yüzden asıl darboğaz arama kalitesi değil, **modelin öneriyi kullanması** olabilir.
 
-SkillRoute bizim fikrimizin yarısını yapıyor: hibrit sıralama, MCP, belirsizlikte soru sorma. Fakat şu
-farklar gerçek:
+Hâlâ açık ve katkı yapabileceğimiz alanlar (ayrıntısı RESEARCH §3):
+1. **Benimseme oranının ölçülmesi:** hook'lu ve hook'suz eşleştirilmiş deney, güven aralığıyla. Bunu kimse
+   yayınlamadı.
+2. **Oturum farkındalığı:** tekrar önermeme, kısa takip mesajları ve 20 turluk token muhasebesi. Hiçbir rakip yapmıyor.
+3. **Bakım gerektirmeyen kurulum:** meta-router Go ve ayrı bir embedding sunucusu, Smart-Suggest ise skill başına
+   8+ elle yazılmış örnek istiyor. Biz tek `pip install` hedefliyoruz, elle örnek yazmak gerekmeyecek.
+4. **Türkçe ve çok dilli destek:** dört benchmark ve aracın hepsi yalnızca İngilizce.
+5. **Library modu ve dinamik bağlama:** binlerce skill'de adlar bile listeye girmez. Dinamik bağlamada
+   skill'in yerel özellikleri korunur.
+6. **SkillRet üzerine benchmark eklentileri:** Türkçe, "skill gerekmiyor", çakışma, çok turlu ve kısa istek setleri.
 
-| | SkillRoute | route-my-skills (hedef) |
-|---|---|---|
-| Tetikleme | Modelin araç çağırması gerekiyor (router skill + MCP) | `UserPromptSubmit` hook'u her mesajda, ek tur olmadan |
-| Anlamsal arama | Uzaktan (Astra DB) ya da hiç yok | Yerel, internetsiz, çok dilli embedding |
-| Türkçe | Yok | Birinci sınıf: TR/EN normalizasyon, test seti |
-| "Skill gerekmiyor" | Yok (yalnızca netleştirme sorusu) | Açık boş öneri, yanlış-öneri oranı ölçülüyor |
-| Çakışma çözümü | Yalnızca görselleştirme (Atlas) | İndekslemede kümeleme ve seçim kuralı |
-| Ölçüm | Yayınlanmış sayı yok | Açık benchmark: Recall@k, MRR, p95, token, bellek |
+**Açık konuşmak gerekirse:** Aşama 0 kapısını geçemezsek ürün farkı büyük ölçüde ortadan kalkar. Geriye
+1 ve 6 numaralı katkılar kalır: ölçülmüş bir negatif sonuç ve benchmark. O durumda yön değişir (§5.1).
 
-Hook ile enjeksiyon tek başına yeni değil; Vercel eklentisi bunu kural tabanlı yapıyor. **Asıl ve savunulabilir
-fark ölçülmüş, tekrar üretilebilir benchmark ve bunu geçen genel amaçlı hibrit yönlendirici.** Bu benchmark,
-SkillRoute dahil başka yönlendiricileri de taban çizgisi olarak çalıştırabilecek. Projenin kalıcı değeri büyük
-olasılıkla burada.
-
-**En büyük risk:** PreBrief'in yazarı, modelin `UserPromptSubmit` ile eklenen bağlamı görmezden geldiğini
-raporluyor. Bu yüzden retrieval recall yetmez, "önerilen skill gerçekten kullanıldı mı?" oranını uçtan uca
-ölçeceğiz (aşama 3). Öneri metninin biçimi de deney konusu olacak.
+## 2. Katılmadığım ya da çekince koyduğum yerler
+- **SkillRouter'ın 37–44 puanı bizim için bir üst sınır, beklenen değer değil.** Sayı ince ayar yapılmamış
+  temel modellerden geliyor. Model yalnızca ad+açıklama ile eğitilince fark 14 puana, açıklama LLM ile
+  iyileştirilince 7–21 puana iniyor. Ayrıca bu benchmark'larda istekler skill gövdesinden üretildiği için
+  ölçüm gövdeyi kayırıyor. Deneyi yapacağız (§4.4), ama kullanıcı yazımı istekler üzerinde de bakacağız.
+- **SkillRet tek başına temsil edici değil.** İstekleri uzun (ortanca 170 kelime, GAIA tarzı), %54'ü çok
+  skill'li, tamamen sentetik ve İngilizce. "Skill gerekmiyor" örneği yok. Benzer skill'ler bilerek
+  birleştirilmiş, yani çakışma test etmiyor. Gerçek Claude Code mesajları genelde kısa. Bu yüzden SkillRet
+  çekirdek olacak, ama kısa istek ve kullanıcı yazımı setleri ayrı raporlanacak.
+- **Token kazancı varsaydığımızdan küçük olabilir.** Yerel listede açıklamalar bağlam penceresinin %1'iyle
+  sınırlı, yani maliyet bir yerde düzleşiyor. Büyük kataloglarda maliyeti asıl adlar oluşturuyor, çünkü adlar
+  her zaman listede. Varsayılan ayarlarda asıl kazanç token değil, kalite olabilir. §4.5'teki eğri bunu gösterecek.
+- **30 istekle yalnızca büyük etkiler görülebilir.** 30 istekte eşleştirilmiş ikili sonuçlar ve McNemar testi,
+  kabaca 20–25 puanlık bir farkı yakalayabilir. Kapı ölçütü buna göre konuldu (§5).
+- **SkillRet kod lisansı doğrulanamadı.** `LICENSE` dosyası 404 veriyor; yalnızca README ve rozette Apache-2.0
+  yazıyor. Veri lisansı veri kartında açık. Kodlarını kullanmayacağız, yalnızca veriyi indireceğiz.
 
 ## 3. Mimari
 
 ```
-  SKILL.md kaynakları ──► indexer ──► index/ (SQLite meta + BM25 postings, vectors.npy)
-  (~/.claude/skills, proje,             ▲ içerik hash'i ile artımlı güncelleme
-   eklentiler, yerel kütüphane)         │
-                                        │
-  kullanıcı mesajı ──► UserPromptSubmit hook ──► router ──► additionalContext (≤600 token)
-                                                   │
-                     MCP search_skills (yedek) ────┘
+SKILL.md kaynakları ─► indexer ─► index/  (SQLite: meta + BM25 postings · vectors.npy · hash ile artımlı)
+                                    ▲
+mesaj ─► UserPromptSubmit hook ─► router ─► oturum filtresi ─► additionalContext (yalnızca YENİ öneriler)
+             │  transcript_path              (tekrar yok, yüklenenler yok)
+             └─ kısa mesajsa önceki mesajlar
+PostToolUse (Skill / SKILL.md okuma) ─► oturum durumu + kullanım sayacı
+SessionStart(compact) ─► oturum durumunu sıfırla
+MCP search_skills (yedek) ─► router
 ```
 
-### 3.1 Dil: Python 3.10+
-- Değerlendirme ekosistemi (numpy, grafikler), hafif embedding seçenekleri ve resmî MCP Python SDK'sı var.
-- Risk: Windows'ta Python süreç başlatma süresi (~40–80 ms). Önlem olarak hook yolu yalnızca stdlib ve
-  numpy yükleyecek, indeks mmap ile açılacak. Ölçüm hedefi aşarsa küçük bir yerel daemon (localhost soketi)
-  açılacak, hook ince istemci olarak çalışacak ve daemon kapalıysa süreç içinde yönlendirmeye düşecek.
-- Gecikmeyi iki ayrı sayı olarak raporlayacağız: **yönlendirme hesabı** (hedef p95 < 50 ms) ve **hook'un uçtan
-  uca süresi** (süreç başlatma dahil). İkincisini gizlemeyeceğiz.
+### 3.1 Arama
+- **Sözcüksel:** BM25F. Alanlar `name`, `description`, `when_to_use`, başlıklar ve tetikleyiciler; gövde ayrı
+  deneyde (§4.4). Türkçeye duyarlı normalizasyon: `İ/ı` casefold, ASCII katlama ve önek kökleme.
+- **Anlamsal:** CPU'da çalışan küçük bir çok dilli model.
+  - SkillRet verisi küçük İngilizce modellerin BM25'i ancak geçtiğini gösteriyor: bge-small 54,5'e karşı
+    BM25 51,7 NDCG@10. e5-small ise BM25'in altında kalıyor.
+  - Bu yüzden hibrit birleştirme şart, ve model seçimi Aşama 0'da CPU gecikmesiyle birlikte yapılacak.
+  - Adaylar: EmbeddingGemma-300M (meta-router'ın modeli; lisansı kontrol edilecek), multilingual-e5-small,
+    harrier-oss-v1-270m (çok dillilik ve lisans kontrol edilecek), model2vec potion-multilingual.
+- **Birleştirme:** RRF, ardından hafif bir doğrusal yeniden sıralayıcı. Model çağrısı yok.
+- meta-router'ın bulgusunu (yalnızca embedding, hibritten 10 puan iyi) **kendi verimizde test edeceğiz**, kabul etmeyeceğiz.
 
-### 3.2 İndekslenen alanlar
-`name`, `description`, `when_to_use`, tetikleyiciler (açıklamadaki "Use when…", "Triggers on…" kalıpları),
-başlıklar, `paths` glob'ları ve dosya uzantıları, kaynak (proje, kişisel, eklenti, kütüphane) ve eklenti adı.
-Alanlar BM25F ile ayrı ağırlık alır.
+### 3.2 Güven ve boş öneri
+Dev setinde kalibre edilen skor ve marjla üç durum: yüksek güven, düşük güven, sessiz. "Skill gerekmiyor"
+durumunda 0 token eklenir.
 
-### 3.3 Arama
-- **Sözcüksel:** BM25F. Normalizasyon Türkçeye duyarlı: `İ/ı` doğru casefold, `ş→s` gibi ASCII katlama, kısa
-  önek kökleme (Türkçe ekler için 5 karakter önek basit ama etkili; ölçülecek).
-- **Anlamsal:** yerel çok dilli model, iki aday. (a) model2vec `potion-multilingual-128M`: statik, torch
-  gerektirmez, sorgu başına < 1 ms, fakat disk ve bellek ayak izi büyük. (b) `multilingual-e5-small` ONNX:
-  daha isabetli, sorgu başına ~10–30 ms, onnxruntime bağımlılığı getirir. Aşama 0'da ölçüp seçeceğiz.
-- **Birleştirme:** RRF, ardından hafif bir yeniden sıralayıcı (lojistik regresyon, model çağrısı yok).
-  Özellikleri BM25 ve kosinüs skorları, alan eşleşmeleri, mesajda ya da `cwd`'de geçen dosya uzantısı, kullanım
-  geçmişi ve kaynak güveni. Yalnızca dev bölümünde eğitilecek.
-- 10.000 skill × 384 boyut float16 yaklaşık 7,5 MB eder. Kaba kuvvet kosinüs birkaç ms sürer; ANN gerekmiyor.
+### 3.3 Öneri metni: olgu cümlesi, emir değil
+```
+route-my-skills: skills matching this message —
+- pdf-form-filler: fills PDF form fields (C:\Users\...\library\pdf-form-filler\SKILL.md)
+- pdf-extract: extracts text and tables from PDFs (…\SKILL.md)
+```
+"Use …" ya da "You must …" gibi emir kipi kullanılmayacak. Kısa ve doğrulanabilir bir olgu verilecek: skill'in
+adı, ne yaptığı ve yolu.
 
-### 3.4 Güven ve boş öneri
-Skor ve ilk iki aday arasındaki fark (margin) dev setinde kalibre edilir. Üç durum var:
-- **Yüksek güven:** ilk 3 aday, her biri tek satırlık özet ve yoluyla.
-- **Düşük güven:** 6–8 aday, yalnızca adlar ve tek satırlık özetler, ayrıca "`search_skills` aracını kullanabilirsin" notu.
-- **Skill gerekmiyor:** hiçbir şey eklenmez (0 token). Bu durumdaki yanlış öneri oranı ayrıca raporlanır.
+### 3.4 Oturum içi tekrar önermeme kuralı
+- Durum `session_id` başına tutulur (eklenti veri klasöründe): önerilen skill'ler ve tur numarası, yüklenen skill'ler.
+- **Kural 1:** Bu oturumda önerilmiş ya da yüklenmiş bir skill tekrar eklenmez.
+- **Kural 2:** En iyi aday zaten bağlamdaysa hiçbir şey eklenmez; daha zayıf adaylar da eklenmez.
+- **Kural 3:** Sıkıştırma (compaction) sonrası durum sıfırlanır, çünkü eski öneriler özetlenip kaybolmuş olabilir.
+  Tetikleyici `SessionStart` olayının `compact` eşleştiricisidir.
 
-### 3.5 Çakışmalar ve her zaman açık skill'ler
-- İndeksleme sırasında aynı ad ya da çok benzer embedding (eşik ölçülecek) aynı kümeye girer. Kümeden bir
-  temsilci seçilir: önce `paths` ve uzantı eşleşmesiyle özgüllük, sonra kaynak önceliği (proje > kişisel >
-  eklenti > kütüphane, Claude Code'un kendi önceliğine uygun), sonra kullanıcının güven listesi, sonra
-  kullanım sayısı. Diğer üyeler "alternatifler" olarak tek satırda gösterilir.
-- `always_on` listesindeki skill'ler indeksin dışında tutulur. Bunlar yerel listede bırakılır ya da
-  `SessionStart` ile bir kez eklenir, her turda tekrar eklenmez.
+### 3.5 Kısa ve takip mesajları ("devam et", "evet", "aynısını CSV için yap")
+- **Düşük bilgi tespiti:** durak kelimeler çıkarıldıktan sonra 3'ten az içerik kelimesi kalması ya da TR/EN
+  devam sözlüğü ("devam", "tamam", "evet", "continue", "go on" …).
+- **Saf devam/onay mesajı:** arama yapılmaz, sessiz kalınır. Gereken skill büyük olasılıkla zaten bağlamda.
+- **Eksiltili istek** ("aynısını CSV için yap"): sorgu, şimdiki mesaj ile `transcript_path`'teki son 2 kullanıcı
+  mesajından ağırlıklı olarak kurulur (1,0 / 0,5 / 0,25). Dosyanın yalnızca sonu okunur; süresi ölçülecek.
+- **Konu değişimi:** şimdiki mesaj tek başına yüksek güven veriyorsa geçmiş kullanılmaz.
+- Test seti için §4.2'ye bakın.
 
 ### 3.6 Çalışma modları
-- **assist:** Skill'ler Claude Code'da kurulu kalır. Hook yalnızca "bu mesaj için en uygun skill'ler" ipucunu
-  ekler. Seçim doğruluğunu artırır, token kazandırmaz. Küçük kataloglar (< ~50 skill) içindir.
-- **library:** Skill'ler router'ın kütüphane klasöründe durur ya da `disable-model-invocation` /
-  `skillOverrides: name-only` ile yerel listeden çıkarılır. Hook ad, tek satırlık özet ve `SKILL.md` yolunu
-  ekler, model skill'i yükler. Hangi yükleme yolunun güvenilir çalıştığını (Skill aracı mı, `Read` mi) aşama 0
-  belirleyecek. Skill yerel listede olsa da model içeriğini okumak için zaten bir araç çağırır, bu yüzden ek
-  tur oluşmaz.
+- **assist:** skill'ler Claude Code klasörlerinde kalır, hook ipucu verir. Token kazandırmaz.
+- **library:** skill'ler ayrı bir klasörde durur (ör. `~/.route-my-skills/library/`). Claude Code klasörlerinde
+  olmadıkları için listede hiç görünmezler. Hook ad, özet ve `SKILL.md` yolunu verir, model `Read` ile yükler.
+  `disable-model-invocation` modelin çağrısını engellediği, `name-only` ise adı listede bıraktığı için bu
+  ikisi kullanılmaz (doğrulandı, RESEARCH §1).
+  - **`Read` ile yüklemede kaybolan özellikler** (RESEARCH §1 tablosu):
+    - `allowed-tools` izinleri
+    - `model` ve `effort`
+    - `context: fork`, `agent` ve `background`
+    - skill'e özgü `hooks`
+    - `$ARGUMENTS` ve argüman değişkenleri
+    - `${CLAUDE_SKILL_DIR}` gibi değişkenler (göreli script yolları bozulur)
+    - `` !`komut` `` ile dinamik bağlam
+    - `paths`, `shell`
+    - sıkıştırma sonrası yeniden eklenme
+    - `/name` ile çağrı ve kullanım istatistiği
+  - Kısmi önlemler: öneriye skill klasörünün mutlak yolu eklenir. Bu özelliklerden birini kullanan skill
+    işaretlenir ve dinamik bağlamaya yönlendirilir.
+- **dinamik bağlama (yeni öneri, deneysel):** Claude Code skill klasörlerini izliyor ve değişiklikleri oturum
+  içinde alıyor. Hook seçilen skill'i proje `.claude/skills/` klasörüne kopyalar. Windows'ta symlink yönetici
+  izni istediği için kopya ya da junction kullanılır. Böylece skill yerel olarak çağrılır ve tüm özellikleri korunur.
+  - Bilinmeyenler (Aşama 0): aynı turda görünüyor mu, liste değişince prompt önbelleği bozuluyor mu, oturum
+    sonunda nasıl temizlenecek?
+- `always_on`: indeks dışında kalır, yerel listede ya da `SessionStart` ile bir kez eklenir.
 
-### 3.7 Kullanım geçmişi
-`PostToolUse` hook'u Skill aracı çağrılarını ve `SKILL.md` okumalarını yerel bir sayaca yazar. Bu sayaç
-sıralamaya hafif bir öncel (prior) olarak girer. Veri yalnızca yerelde kalır.
+### 3.7 Çakışmalar
+Aynı ad ya da işlev ikizi (embedding eşiği dev setinde seçilir) aynı kümeye girer. Temsilci seçim sırası:
+`paths`/uzantı özgüllüğü > kaynak önceliği (proje > kişisel > eklenti > kütüphane) > kullanıcının güven
+listesi > kullanım sayısı. Diğer üyeler tek satırda "alternatifler" olarak gösterilir.
 
 ## 4. Değerlendirme
 
-- **Katalog:** yeniden dağıtıma izin veren lisanslı depolar (MIT, Apache-2.0, CC-BY). Dahil edilecek her
-  skill'in lisansı ayrı ayrı kontrol edilecek; örneğin anthropics/skills içindeki belge skill'leri açık lisanslı
-  değil, bu yüzden dışarıda kalacak. Depoya yalnızca metadata ve kaynak commit SHA'sı girer, atıf
-  `data/catalog/SOURCES.md` dosyasında tutulur. 1.000 gerçek ve tekilleştirilmiş skill'e ulaşamazsak gerçek
-  sayıyı yazacağız. 10.000 ölçeği yalnızca gecikme ve bellek için sentetik "dolgu" skill'lerle test edilecek,
-  recall iddiası için kullanılmayacak.
-- **İstek seti:** ≥ 500 etiketli istek. Dağılım hedefi: doğrudan, başka sözcüklerle anlatım, zor (birbirine
-  benzeyen skill'ler), ~%20 "skill gerekmiyor", ~%20 Türkçe. Çakışan skill'ler için birden fazla kabul edilebilir
-  etiket olabilir. Bölmeler: `dev` (ayar için) ve **kilitli `test`** (yalnızca rapor için).
-  - Yanlılık riski: istekleri ben (Claude) yazarsam sistem kendi yazdığı dile uyar. Bunu azaltmak için senden
-    50–100 elle yazılmış istek isteyeceğim ve sonuçları "insan yazımı" ve "sentetik" olarak ayrı raporlayacağım.
-- **Taban çizgileri:** BM25, yalnızca embedding, hibrit, hibrit + yeniden sıralama, SkillRoute (`pip install
-  skillroute`, CLI ile). "Tüm liste" taban çizgisinde model tüm listeyi görüp seçer. Bu bir LLM çağrısı
-  gerektiriyor; küçük bir örneklemle `claude -p` (senin aboneliğin) ya da API anahtarıyla çalıştırılacak.
-  Anahtar yalnızca ortam değişkeninden okunacak.
-- **Metrikler:** Recall@1/3/5, MRR, abstention için precision ve recall, yanlış öneri oranı, p50 ve p95 gecikme
-  (hesap ve uçtan uca ayrı), tur başına token, RSS bellek, indeksleme süresi. Token sayımı için Anthropic
-  `count_tokens` kullanılacak. Anahtar yoksa karakter/4 yaklaşık değeri kullanılacak ve öyle etiketlenecek.
-- **Uçtan uca deney:** 50–100 istekle `claude -p --output-format stream-json` çalıştırılıp doğru skill'in
-  yüklenip yüklenmediğine bakılacak. Yerel liste, assist ve library modları karşılaştırılacak.
-- **Tek komut:** `python -m route_my_skills.bench` sonuçları `results/*.json` ve grafiklere yazar.
+### 4.1 Katalog: SkillRet (sıfırdan katalog kurulmayacak)
+- Gerekçe: 17.810 MIT/Apache skill tam gövdeleriyle hazır. Diğer oturumun sayımı da kendi dört depomuzdan
+  ancak 925 `SKILL.md` çıktığını, bunların büyük kısmının şablon olduğunu gösterdi
+  (dal `claude/project-thread-dyx98l`).
+- Lisans: veri kartına göre metadata ve istekler Apache-2.0, skill'ler ise her kayıtta belirtilen MIT ya da
+  Apache-2.0. **Veriyi depoya kopyalamayacağız.** Benchmark çalışırken HF'den sabitlenmiş revizyon `a050ad2`
+  indirilecek, atıf `data/SOURCES.md` dosyasında olacak. Kendi eklentilerimiz yalnızca istek metni ve
+  SkillRet skill kimliklerini içerecek.
+- Bölmeler: **ayar ve Aşama 0 için yalnızca train havuzu** (10.123 skill) kullanılacak. Eval havuzu
+  (6.006 skill, 4.392 istek) yalnızca rapor için.
 
-## 5. Aşamalı yol haritası (her aşamada önce ölçüm, sonra iyileştirme)
+### 4.2 Eklenecek test setleri
+Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenecek: sentetik, çeviri, insan.
+| Set | Hedef boyut | Nasıl |
+|---|---|---|
+| Kısa istek | ~400 | SkillRet isteklerinin ≤ 25 kelimelik yeniden yazımı. Gerçek mesaj uzunluğunu yansıtır. |
+| Türkçe | ~400 | Bir kısmı kısa setin çevirisi ("çeviri" etiketli), bir kısmı doğrudan Türkçe yazım |
+| Skill gerekmiyor | ~300 | Genel kod soruları, sohbet, küçük düzenlemeler. İki kez gözden geçirilecek, tartışmalı örnekler ayrı raporlanacak. 6.000 skill'lik bir katalogda "hiçbiri uygun değil" etiketi zor bir etiket. |
+| Çakışma | ~200 | SkillRet'in birleştirdiği işlev ikizleri, train ve kapsam dışı havuzdan kataloğa geri eklenecek. İstekler doğru varyantı ayırt eden ayrıntı içerecek (dosya türü, framework). |
+| Çok turlu | ~60 oturum × 3–5 tur | Devam, onay, eksiltili istek ve konu değişimi. Hangi turda sessiz kalınması gerektiği etiketli. |
+| Kullanıcı yazımı | 50 | Senin yazacağın istekler. **Yalnızca son raporda** kullanılır. Kaç tanesinin Türkçe olacağı sana kalmış. |
+
+### 4.3 Taban çizgileri ve hedefler (mutlak %99 hedefi kaldırıldı)
+- **Taban çizgileri:**
+  - BM25 (SkillRet'in BM25 sayısını ±1 puan içinde yeniden üretmek doğrulama adımıdır)
+  - yalnızca embedding
+  - hibrit
+  - hibrit + yeniden sıralama
+  - **meta-router**: kendi ikili dosyası ve EmbeddingGemma ile aynı makinede çalıştırılacak. Kurulamazsa
+    algoritması yeniden uygulanacak ve "meta-router eşdeğeri" diye etiketlenecek.
+  - SkillRoute
+  - "tüm liste": küçük örneklem, `claude -p`, onaylı.
+- **Hedefler** (eval havuzu ve eklenti setleri):
+  - Hit@5 ve Recall@5'te **BM25'ten en az +5 puan**, %95 eşleştirilmiş bootstrap güven aralığının alt
+    sınırı > 0.
+  - İngilizcede **meta-router'a karşı geride kalmamak**: farkın güven aralığı alt sınırı ≥ −2 puan.
+  - Türkçede **meta-router'dan üstün olmak**: alt sınır > 0.
+  - "Skill gerekmiyor" setinde yanlış öneri oranı, aynı recall düzeyinde meta-router'dan düşük olmalı. Bu
+    yüzden precision–recall eğrileri raporlanacak.
+  - CPU'da p95 gecikme, meta-router'ın aynı makinedeki değerinden düşük olmalı ve ayrı bir sunucu gerektirmemeli.
+- **İstatistik:**
+  - 10.000 tekrarlı eşleştirilmiş bootstrap; çok turlu sette oturum düzeyinde küme bootstrap.
+  - Tekil oranlar için Wilson aralığı, eşleştirilmiş ikili sonuçlar için kesin McNemar.
+  - Mutlak sayılar da her zaman raporlanacak.
+
+### 4.4 Gövde indeksleme deneyi (ayrı)
+- Varyantlar:
+  - F0: ad + açıklama
+  - F1: F0 + `when_to_use`, başlıklar ve tetikleyiciler
+  - F2: F1 + gövdenin ilk 2.000 karakteri
+  - F3: gövde parçaları, en yüksek benzerlik
+- Her varyant BM25 ve embedding için ayrı denenecek.
+- Ölçümler: Recall@k, indeks boyutu, indeksleme süresi, sorgu gecikmesi.
+- **Yanlılık kontrolü:** etki hem SkillRet isteklerinde (gövdeden üretilmiş) hem kullanıcı yazımı ve Türkçe
+  isteklerde ayrı raporlanacak.
+
+### 4.5 Token: 20 turluk oturum toplamı
+- Eklenen öneriler transkriptte kalıyor, yani her sonraki istekte yeniden gönderiliyor. Bu yüzden
+  karşılaştırma tur başına değil, **oturum toplamı** üzerinden yapılacak.
+- **Bağlam doluluğu, T = 20 tur:**
+  - `Router(T) = Σ_t eklenen_t + always_on`. Tekrar önermeme kuralıyla yalnızca yeni öneriler sayılır.
+  - `Native(N) = adlar(N) + min(açıklamalar(N), bütçe)`. Bütçe bağlam penceresinin %1'i.
+- **Faturalanan maliyet:**
+  - Önbellek yazma ve okuma çarpanları dahil edilecek. Bu çarpanlar modele göre değişiyor; örneğin Fable 5.2'de
+    yazma 1,25×, okuma 0,025× (RESEARCH §1).
+  - Hesap model başına bir tablodan yapılacak; önbellek süresi (TTL) aşımı bir parametre olacak.
+- Ölçüm yöntemi:
+  - `Native` için oluşturulan liste `count_tokens` ile sayılacak, `/context` ile de karşılaştırılacak.
+  - `Router` için çok turlu oturumlar tekrar oynatılacak.
+- **Çıktı:** N = 10 … 10.000 için iki eğri ve **başabaş katalog boyutu N\***. Varsayılan bütçede ve artırılmış
+  bütçede ayrı gösterilecek. Kazanç yoksa bu da yazılacak.
+
+### 4.6 Diğer metrikler ve tek komut
+- MRR, p50/p95 gecikme (hesap ve hook'un toplam süresi ayrı), RSS bellek, indeksleme süresi, 10.000 skill
+  ölçeğinde bellek ve gecikme.
+- Tek komut: `python -m route_my_skills.bench`. Çıktılar `results/*.json` ve grafikler.
+
+## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
 |---|---|---|
-| **0. Keşif denemeleri** | Windows'ta hook soğuk başlatma süresi. Enjeksiyonun modelce dikkate alınması (10 istekle hızlı deneme). `disable-model-invocation` ve yükleme yolu davranışı. Embedding modeli seçimi. | Ölçülmüş sayılar `GUNLUK.md`'de, mod ve model kararları verilmiş |
-| **1. MVP** | Paket iskeleti, SKILL.md ayrıştırıcı, artımlı indeks, BM25F + embedding + RRF, `rms index` ve `rms route "..."` CLI, pytest | Yerel skill'lerle çalışıyor, testler geçiyor |
-| **2. Benchmark** | Katalog toplayıcı (lisans filtreli), istek seti, koşucu, taban çizgileri, rapor ve grafikler. Ardından iyileştirmeler: yeniden sıralayıcı, kalibrasyon, çakışma kümeleri. | Kilitli test setinde tüm metrikler raporlanmış |
-| **3. Hook entegrasyonu** | `rms install` (Windows, macOS, Linux), assist ve library modları, `always_on`, kullanım sayacı, uçtan uca deney | Uçtan uca "doğru skill yüklendi" oranı ölçülmüş |
-| **4. MCP yedeği** | Tek araç: `search_skills(query, k)`, stdio | Claude Code ve masaüstünde çalışıyor |
-| **5. Yayın** | README (EN + TR özet), mimari şeması, tablo ve grafikler, sınırlamalar, karşılaştırma. CI (GitHub Actions: Windows, macOS, Linux). MIT. Paketleme (PyPI ve Claude Code eklenti pazarı). Depo public. | Temiz bir makinede tek komutla kurulum doğrulanmış |
+| **0. Keşif ve devam/dur kapısı** | (a) Windows'ta hook soğuk başlatma süresi ve aday embedding modellerinin CPU gecikmesi. (b) `Read` ve dinamik bağlama davranışı. (c) **Benimseme deneyi** (aşağıda). | Kapı sonucu `GUNLUK.md`'de; mod ve model kararı verilmiş |
+| **1. MVP** | Ayrıştırıcı, artımlı indeks, BM25F + embedding + RRF, `rms index` ve `rms route`, pytest. Ayar yalnızca train havuzunda. | Testler geçiyor; SkillRet BM25 sayısı yeniden üretilmiş |
+| **2. Benchmark** | §4.1–4.6: eklenti setleri, taban çizgileri, güven aralıkları, gövde deneyi, oturum token eğrisi. | Kilitli setlerde rapor |
+| **3. Hook entegrasyonu** | `rms install`, Aşama 0'da seçilen modlar, tekrar önermeme kuralı, takip mesajları, kullanım sayacı. Uçtan uca tekrar ölçüm (onaylı). | Benimseme oranı güven aralığıyla raporlanmış |
+| **4. MCP yedeği** | `search_skills(query, k)` | Claude Code ve masaüstünde çalışıyor |
+| **5. Yayın** | README (EN + TR özet; rakip karşılaştırması dürüst), CI, MIT, PyPI ve eklenti pazarı, depo public | Temiz bir makinede tek komutla kurulum |
 
-## 6. Senin kararını bekleyen konular
-1. Python seçimi uygun mu?
-2. Library modu (skill'leri yerel listeden çıkarmak) kabul edilebilir mi? Token kazancı yalnızca bu modda var.
-3. "Tüm liste" taban çizgisi ve uçtan uca deney için `claude -p` ile aboneliğini kullanabilir miyim (kota
-   harcar), yoksa bir API anahtarı mı sağlarsın?
-4. 50–100 isteği elle yazmaya vaktin olur mu?
+**Aşama 0 benimseme deneyi**
+- Katalog: SkillRet train havuzundan 300 skill, geçici bir test projesine kurulur. Bu boyutta listeleme bütçesi
+  aşılır, yani gerçekçi bir baskı durumudur.
+  - Kişisel skill'lerin karışmaması için yalıtım yöntemi önce doğrulanacak.
+- İstekler: train havuzundaki skill'lerden türetilmiş **30 kısa istek**. Senin 50 isteğine dokunulmaz.
+- Koşullar, her istek her koşulda bir kez:
+  - A: yerel liste, hook yok
+  - B: A + assist hook
+  - C: library + hook
+  - Toplam **90 `claude -p` çağrısı**. Başlamadan önce bu sayıyı sana söyleyip onay alacağım.
+- Ölçüm: doğru skill yüklendi mi? Yani Skill aracı çağrıldı ya da doğru `SKILL.md` okundu mu
+  (stream-json'dan otomatik çıkarılır).
+- **Devam ölçütü:** B ile A arasındaki fark **≥ +15 puan ve tek yönlü kesin McNemar p < 0,05** olmalı.
+  C, A'dan kötü olmamalı.
+- **Dur ölçütü:** B − A < +15 puan ya da anlamlı değil → tasarım değişir (§5.1). Sonuç ne olursa olsun yayınlanır.
 
-## Dürüstlük notu
-Recall@5 ≥ %99 hedefi, birbirine çok benzeyen skill'lerin bulunduğu 1.000+ skill'lik bir katalogda iddialı.
-Hedef tutmazsa gerçek sayıyı ve hata analizini yayınlayacağız.
+### 5.1 Kapı geçilemezse alternatifler
+1. **Dinamik bağlama:** öneri yerine skill'i yerel listeye anlık sokmak; model yerel seçim davranışını kullanır.
+2. **Liste düzenleyici:** `SessionStart` anında proje bağlamına göre hangi skill'lerin açıklamasıyla
+   listeleneceğini seçmek (`skillOverrides` ile). Ayarların oturum içinde yeniden yüklenip yüklenmediği doğrulanacak.
+3. **Yalnızca benchmark:** projeyi ölçülmüş negatif sonuç ve Türkçe/çok turlu benchmark eklentisi olarak yayınlamak.
+
+## 6. Senden beklenen
+- Bu taslağın onayı.
+- 50 isteğin kaçının Türkçe olacağı. İsteklerin hangi skill'ler için yazılacağını sana eval havuzundan bir
+  örnek liste olarak ben vereceğim.
+- Aşama 0'daki 90 çağrılık deney için onay: yalnızca o aşamaya gelince sorulacak.
 
 ## 7. Otomasyon (GitHub Actions)
-
-Actions, GitHub'ın kendi sunucularında çalışır: bilgisayar kapalıyken de işler ve Claude token'ı harcamaz.
-
-| İş | Durum | Ne bekliyor |
-|---|---|---|
-| Kaynak depoları izleme (`upstream-snapshot.yml`) | Kuruldu, her gece 01:17 (İstanbul) | — |
-| Testler | Henüz yok | Aşama 1: paket iskeleti ve ilk pytest testleri |
-| Benchmark | Henüz yok | Aşama 2: tek komutluk koşucu, katalog ve istek seti |
-
-- İzleme sonucu `main` dalına değil `upstream-data` dalına yazılır. Yalnızca `SKILL.md` yolları, içerik
-  hash'leri, commit SHA'sı ve lisans dosyalarının yolları tutulur; skill metni kopyalanmaz. Katalog toplayıcı
-  hangi skill'in değiştiğini buradan okuyabilir. İzlenen depolar `.github/upstream-sources.txt` dosyasındadır.
-- **Kota:** GitHub Free, private depolar için ayda 12 $ kullanım içerir. Linux dakikası 0,006 $ (≈ 2.000 dakika),
-  Windows 0,010 $, macOS 0,062 $. Bu yüzden testler her push'ta yalnızca Linux'ta, Windows ve macOS'ta ise
-  seyrek (ör. haftalık) çalışmalı. Public depolarda standart sunucular ücretsizdir.
-  Kaynak: https://docs.github.com/en/billing/concepts/product-billing/github-actions (2026-12-27).
+- `upstream-snapshot.yml` her gece 01:17'de (İstanbul) dört skill deposundaki `SKILL.md` değişikliklerini
+  `upstream-data` dalına yazar. Skill metni kopyalanmaz. Benchmark kataloğu bu veri değil, SkillRet'tir (§4.1).
+- Test workflow'u Aşama 1'de, benchmark workflow'u Aşama 2'de, çalıştıracak kod oluşunca eklenecek.

@@ -23,19 +23,22 @@ başlanacak: Windows'ta hook soğuk başlatma süresi, enjeksiyona uyum, yüklem
 
 ## 2026-12-27: Oturum 2: Gece veri çekme otomasyonu
 
+- `upstream-snapshot.yml` eklendi (PLAN.md §7).
+- Dört depoda toplam 925 `SKILL.md` ölçüldü; ComposioHQ'daki 768 tanesi aynı şablon açıklamayı kullanıyor.
+
+## 2026-12-27: Oturum 3: İkinci araştırma turu, plan v2
+
 **Yapılanlar**
-- `upstream-snapshot.yml` eklendi: kaynak depolardaki `SKILL.md` değişikliklerini her gece `upstream-data` dalına
-  yazar. Test ve benchmark workflow'ları, çalıştıracak kod olmadığı için eklenmedi (bkz. PLAN.md §7).
+- meta-router, Smart-Suggest, SkillRet ve SkillRouter incelendi. Kullanıcının `disable-model-invocation` ve
+  `name-only` iddiaları belgeden doğrulandı. `RESEARCH.md` ve `PLAN.md` (v2) yeniden yazıldı.
 
-**Ölçülen sayılar** (tekilleştirme ve lisans filtresi yapılmadan)
-- `SKILL.md` sayısı: ComposioHQ 864, addyosmani 26, anthropics 20, obra 15; toplam 925.
-- ComposioHQ'daki 864 dosyanın 832'si `composio-skills/` klasöründe; bunların 768 tanesinin açıklaması aynı
-  şablon cümleyi içeriyor ("Always search tools first for current schemas"), yalnızca uygulama adı değişiyor.
-- ComposioHQ'nun README'si depo için Apache-2.0 diyor, ama kökte lisans dosyası yok ve skill'lerin ayrı
-  lisansı olabileceğini belirtiyor.
+**Bulgular**
+- Hook + yerel embedding + eşik artık fark değil, çünkü meta-router bunu yapıyor.
+- Benimseme kanıtı zayıf. meta-router kayıtlarında önerilerin %2,1'i izlenmiş. SkillRet'in uçtan uca
+  deneyinde Pass@1 değişmemiş.
+- SkillRet katalog olarak kullanılacak (Apache-2.0 + MIT/Apache skill'ler). Veri indirilecek, depoya kopyalanmayacak.
 
-**Sonuç:** Bu dört depo 1.000 skill hedefine yetmiyor. Şablon skill'ler ayrı raporlanmazsa benchmark'ı
-çarpıtır; şablon dışında yaklaşık 157 skill kalıyor. Farklı kaynaklardan ek depo gerekiyor.
+**Not:** `claude/project-thread-dyx98l` dalı (gece CI işi) henüz `main`'e birleştirilmedi. O dal da `PLAN.md`
+ve `GUNLUK.md` dosyalarına ekleme yapıyor; birleştirirken çakışma çıkar.
 
-**Sonraki adım:** Değişmedi. Kullanıcı PLAN.md §6'daki soruları yanıtlayıp planı onaylarsa Aşama 0 denemelerine
-başlanacak.
+**Sonraki adım:** Kullanıcı plan v2'yi onaylarsa Aşama 0 başlayacak. 90 `claude -p` çağrısı ayrıca onaya sunulacak.
