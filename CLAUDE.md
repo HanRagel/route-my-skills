@@ -26,3 +26,9 @@ PLAN.md'de değişen kararları güncelle.
 - Kimlik: `Gökhan Rauf Yangel <HanRagel@users.noreply.github.com>` (yerel repo config'inde ayarlı).
 - Her commit `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` satırıyla biter.
 - Doğrudan `main` dalına gönderilebilir.
+- **Depo public.** Her push'tan önce `python -I tools/prepush_scan.py` çalıştırılır. Betik gönderilecek
+  değişiklikleri (metin ve ikili dosyalar ile commit mesajları) anahtar, parola, token, kişisel e-posta ve
+  kullanıcı yolu (`C:\Users\<ad>`, `/home/<ad>`, `/Users/<ad>`) için tarar. Bir şey bulunursa **push yapılmaz**,
+  kullanıcıya söylenir. Yerel `.git/hooks/pre-push` aynı betiği çalıştırır, ama elle çalıştırmanın yerini tutmaz.
+- Ham deney çıktıları (stream-json, debug kayıtları), indirilen modeller ve veri setleri depoya girmez
+  (`.gitignore`). Depoya yalnızca kişisel bilgi içermeyen özetler eklenir.

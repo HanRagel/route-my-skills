@@ -94,7 +94,7 @@ durumunda 0 token eklenir.
 ### 3.3 Öneri metni: olgu cümlesi, emir değil
 ```
 route-my-skills: skills matching this message —
-- pdf-form-filler: fills PDF form fields (C:\Users\...\library\pdf-form-filler\SKILL.md)
+- pdf-form-filler: fills PDF form fields (~/.route-my-skills/library/pdf-form-filler/SKILL.md)
 - pdf-extract: extracts text and tables from PDFs (…\SKILL.md)
 ```
 "Use …" ya da "You must …" gibi emir kipi kullanılmayacak. Kısa ve doğrulanabilir bir olgu verilecek: skill'in
@@ -266,6 +266,29 @@ Gerekçe, 15 çağrılık deneme turunda görülen düzenek hatalarıdır (`GUNL
 
 Kabul ölçütü: tanı çağrılarında `system/init` olayında katalog skill'leri görünmeli; kişisel skill, eklenti,
 hook ya da MCP sunucusu görünmemeli. Bu sağlanmazsa kapı deneyi başlamaz.
+
+**Not 1: istek seçimi** (kapı deneyinden önce eklendi; karar ölçütleri değişmedi)
+- Kapı istekleri **komut çalıştırmayı gerektirmeyen** görevlerden seçilir: açıklama, plan, yanıtta kod ya da
+  metin üretme, var olan dosyaları okuma.
+- **Sınırlama:** Bash ve PowerShell kapalı olduğu için komut gerektiren işlerde (git, derleme, dağıtım)
+  benimseme ölçülmüyor. Deneme turunda model bu tür isteklerde araç olmadığını görüp skill yüklemeden durdu (p5).
+  Kapı sonucu bu tür isteklere genellenmez; raporda ayrıca yazılır.
+
+**Not 2: library klasörünün konumu ve okuma izni** (kapı deneyinden önce eklendi)
+- Kapı deneyinde library, izinlerin üç koşulda aynı kalması için C projesinin **içinde** duruyor. Gerçek
+  kurulumda ise proje **dışında** olacak (ör. `~/.route-my-skills/library/`).
+- Claude Code çalışma dizini dışındaki dosyaları okumak için izin ister. `-p` modunda bu istek reddedilir;
+  etkileşimli modda kullanıcıya sorulur.
+- **Kurulumda ayar:** `rms install`, kullanıcı ayarlarına (`~/.claude/settings.json`) yalnızca o klasörü kapsayan
+  dar bir okuma kuralı ekler: `permissions.allow` içine `Read(~/.route-my-skills/library/**)`. Yazma izni
+  verilmez. `permissions.additionalDirectories` kullanılmaz, çünkü klasörü bütünüyle çalışma alanına katar.
+  Kural kaldırma (`rms uninstall`) ile geri alınır.
+  - Windows yol sözdizimi (`~` ya da `//C:/...` biçimi) uygulamadan önce belgeden doğrulanacak.
+- **Ayrı deneme (onay bekliyor, 2 çağrı):** proje dışındaki library ile, kısa bir istek ve oracle önerisiyle:
+  - (i) kural olmadan: okumanın reddedildiği beklenir.
+  - (ii) `--settings` içinde okuma kuralıyla: okumanın izinsiz yapıldığı beklenir.
+
+  Sonuç, kapı deneyindeki "library proje içinde" düzeneğinin gerçek kuruluma ne kadar benzediğini gösterir.
 
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.

@@ -125,3 +125,37 @@ kendiliğinden başlayıp boşta kapanacak.
 
 **Sonraki adım:** Kullanıcıdan `/usage` değeri alınacak, ardından en fazla 3 tanı çağrısı yapılacak. Yeni deneme
 turu ve 90 çağrı için ayrı onay istenecek.
+
+## 2026-12-27: Oturum 6: Temizlik, push taraması, 3 tanı çağrısı
+
+**`/usage` (haftalık):** tanıdan önce %61; sonrası kullanıcıya soruldu.
+
+**Temizlik:** `experiments/phase0/__pycache__` git'ten çıkarıldı ve `.gitignore` eklendi. Push öncesi tarama
+betiği `tools/prepush_scan.py` ve yerel `pre-push` hook'u eklendi; kural CLAUDE.md'de. Tarama, daha önce
+gönderilmiş `c0992f1` commit'indeki `.pyc` dosyasında yerel bir kullanıcı yolu buldu. Kullanıcının
+talimatıyla geçmiş yeniden yazılmadı.
+
+**Tanı çağrıları** (`C:\rms-phase0`, temiz ortam; özetler `experiments/phase0/results/diag_*.json`)
+
+| | Yalıtım | Katalog skill'i listede | Diğer | Bütçe uyarısı |
+|---|---|---|---|---|
+| (a) | `--restricted` | **0 / 400** (`project: 0`) | 18 yerleşik skill, yalnızca yerleşik eklentiler, MCP yok | yok |
+| (b) | `--setting-sources project` | **400 / 400** (`user: 0`) | aynı 18 yerleşik skill, aynı yerleşik eklentiler, MCP yok | `414 skills, 99676 chars > 30000 budget — descriptions will be truncated` |
+| (c) | (b) + liste yoklaması | 400 / 400 | aynı | aynı |
+
+- `--restricted` proje skill'lerini yüklemiyor; deneme turundaki A koşulunun geçersizliği bundandı.
+  `--setting-sources project` ile kişisel skill, kişisel eklenti, hook ya da MCP sızıntısı görülmedi
+  (`system/init`). Yerleşik `cc-plugin-*` eklentileri ve 18 yerleşik skill iki modda da var.
+- **(c) bulgusu:** bu bütçede açıklamalar seçici olarak düşürülmüyor, **hepsi kısaltılıyor**. Alfabeye yayılmış
+  12 skill'in hepsinde listede açıklamanın yalnızca ilk 21–34 karakteri vardı; 21 karakterlik tek açıklama tam
+  çıktı. Bu ölçüm modelin kendi bağlamını aktarmasına dayanıyor, yani dolaylı.
+  - Sonuç: 400 skill'de "açıklama var / açıklama düştü" katmanları oluşmuyor. Ön kayıttaki katman tasarımı
+    kapıdan önce kullanıcıyla yeniden konuşulmalı.
+- 3 çağrının CLI'nın bildirdiği API karşılığı maliyeti $0,27.
+
+**PLAN notları:** kapı istekleri komut gerektirmeyen görevlerden seçilecek (Bash kapalı olduğu için sınırlama
+olarak yazıldı). Library'nin gerçek kurulumda proje dışında olacağı ve bunun okuma izni gerektirdiği yazıldı;
+çözüm dar bir `Read(...)` izin kuralı, bunun için ayrı bir 2 çağrılık deneme planlandı.
+
+**Sonraki adım:** kullanıcıdan tanı sonrası `/usage` değeri alınacak. Katman tasarımı, library izni denemesi
+(2 çağrı), yeni deneme turu ve kapı deneyi (90 çağrı) için onay beklenecek.

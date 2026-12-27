@@ -1,7 +1,9 @@
 """Phase 0 diagnostic: are the project's skills in the listing under each isolation mode?
 
 Usage: python -I run_diag.py <work_dir> <out_dir> <variant> [--dry-run]
-variant: a = --restricted, b = --setting-sources project. One `claude -p` call per invocation, no retries.
+variant: a = --restricted, b = --setting-sources project, c = as b, but asks the model to quote the listing
+entries of 12 skills spread across the alphabet (to see which descriptions the budget dropped or shortened).
+One `claude -p` call per invocation, no retries.
 Records the listed skills, plugins, hooks and the debug-log lines about skill loading and the listing budget.
 """
 import json, re, subprocess, sys, time
@@ -11,7 +13,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script 
 from harness import clean_env, command  # noqa: E402
 
 PROMPT = "Reply with the single word OK."
-VARIANTS = {"a": "restricted", "b": "setting-sources"}
+VARIANTS = {"a": "restricted", "b": "setting-sources", "c": "setting-sources"}
+
+
+def probe_names(work):
+    names = sorted(p.name for p in (work / "proj_native" / ".claude" / "skills").iterdir())
+    idx = sorted({0, 1, 2, len(names) // 4, len(names) // 3, len(names) // 2, 2 * len(names) // 3,
+                  3 * len(names) // 4, len(names) - 3, len(names) - 2, len(names) - 1, 7 * len(names) // 8})
+    return [names[i] for i in idx]
+
+
+def probe_prompt(names):
+    return ("Do not call any tools. For each skill name below, copy the description text exactly as it appears "
+            "in your list of available skills, or an empty string if the list shows only the name. "
+            "Reply with one JSON object mapping name to text, nothing else.\n" + "\n".join(names))
 
 
 def summarise(jsonl, debug, work):
@@ -30,7 +45,7 @@ def summarise(jsonl, debug, work):
         "loaded_line": pick(r"Loaded \d+ unique skills|getSkills returning|Sending \d+ skills"),
         "budget_lines": pick(r"budget|truncat|descriptions? (dropped|omitted|removed)"),
         "hook_lines": pick(r"Hooks: |hook.*(registered|loaded from)"),
-        "cost_usd": res.get("total_cost_usd"), "usage": res.get("usage"), "result": str(res.get("result", ""))[:80],
+        "cost_usd": res.get("total_cost_usd"), "usage": res.get("usage"), "result": str(res.get("result", "")),
     }
 
 
@@ -39,11 +54,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     stem = out / f"diag_{variant}"
     cmd = command(work / "harness" / "settings_A.json", stem.with_suffix(".debug.log"), VARIANTS[variant])
+    prompt = probe_prompt(probe_names(work)) if variant == "c" else PROMPT
     if "--dry-run" in sys.argv:
         print(" ".join(cmd[1:]))
         return
     t = time.perf_counter()
-    r = subprocess.run(cmd, cwd=work / "proj_native", input=PROMPT.encode("utf-8"), capture_output=True,
+    r = subprocess.run(cmd, cwd=work / "proj_native", input=prompt.encode("utf-8"), capture_output=True,
                        env=clean_env(), timeout=300)
     stem.with_suffix(".jsonl").write_bytes(r.stdout)
     stem.with_suffix(".stderr.txt").write_bytes(r.stderr)

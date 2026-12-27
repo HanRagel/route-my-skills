@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Raw experiment output (may contain local paths or private context)
+experiments/**/raw/
+*.debug.log
+*.stderr.txt
+
+# Downloaded models and datasets
+models/
+data/skillret/
+*.onnx
+*.onnx_data
+*.safetensors
+*.gguf
