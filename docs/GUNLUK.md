@@ -250,3 +250,37 @@ burada tutulmuyor.
 API karşılığı maliyet 90 çağrı için: 3.000'de ~$24 (A ve B ~$0,35, C ~$0,11 çağrı başına), 400'de ~$14.
 
 **Sonraki adım:** kullanıcıdan `/usage` değeri ve kapı boyutu kararı alınacak.
+
+## 2026-12-27 — Oturum 9: Sapma 4 ve kapının birinci aşaması (yalnızca C)
+
+**Kullanım:** ölçek yoklamasından sonra haftalık `/usage` %64 (önce %63). C turundan sonraki değer soruldu.
+
+**Sapma 4** (`fcdc8e9`, çağrılardan önce): katalog 3.000 skill; B çıkarıldı; tek karşılaştırma C – A (McNemar,
+bakış başına α = 0,025, Holm yok). n = 30'da anlamlılık için en az 7-0 uyumsuz çift (+23,3 puan) gerekir.
+Yeni 30 istek: 15 normal (en yakın komşu kosinüsü < 0,30) ve 15 zor (≥ 0,50), dil dengeli, boş projede
+yanıtlanabilir, kabul edilen ikizler önceden listelendi. `similarity.py` eklendi; `check_prompts.py` sınıfı,
+ikizleri ve dengeyi de denetliyor (geçti); analiz testleri 10/10 geçti; manifest güncellendi. Ara durma kuralı:
+C ≤ 18/30 ise dur.
+
+**Aşama 1: C, 30 çağrı** (`results/gate_C_summary.json`)
+
+| | Başarı | Kaçan |
+|---|---|---|
+| Normal (15) | 14 | g11 (thinking-bounded-rationality) |
+| Zor (15) | 11 | g17 sql-optimization, g20 async-python-patterns, g21 mermaid-diagram-generator, g26 go-concurrency-patterns |
+| Toplam | **25/30** | |
+
+- Başarıların hepsi library'den `Read` ile; izin reddi yok. Zor hedeflerde 2 başarı kabul edilen ikizle geldi:
+  g16 yalnızca `rest-api-design`'ı okudu; g24 hedefi ve iki ikizi birlikte okudu. Yanlış skill yüklenmedi.
+- Kaçan 5 çağrının hepsi tek turda, hiçbir dosya okumadan doğrudan cevap verdi.
+- g29'da model ayrıca yerleşik `claude-api` skill'ini çağırmayı denedi; çağrı izin nedeniyle reddedildi (başarıyı
+  etkilemedi).
+- Her çağrıda: C'de katalog skill'i listelenmedi. Görünen tek eşleşme `debug`: katalogda bu adda bir skill var ve
+  aynı adlı yerleşik skill ile çakışıyor; sızıntı değil, hedef de değil. Kişisel skill, eklenti, MCP yok; hook
+  çıktısı 30 çağrının hepsinde ayrıştırıldı.
+- Ara durma kuralı: 25 > 18, **A'ya geçilebilir**. A turu (30 çağrı) için kullanıcı onayı bekleniyor.
+- Maliyet (CLI, API karşılığı) **$3,89** (sınır $5), çağrı başına $0,05–$0,24.
+- Uyarılar: öneriler elle doğru verildi ve hedef her zaman ilk sıradaydı (üst sınır); zor hedefler bilerek
+  çoğaltıldı (toplam oran gerçek kullanımı temsil etmez); ölçülen şey yükleme, cevap kalitesi değil.
+
+**Sonraki adım:** kullanıcıdan `/usage` değeri ve A turu (30 çağrı) için onay alınacak.

@@ -400,6 +400,8 @@ kuralların yerine geçer. 400 skill'lik kapı kurulumu ve 90 çağrılık plan 
   - Zor hedefler bilerek çoğaltıldı (15/30); toplam oran gerçek kullanımı **temsil etmez**.
   - Ölçülen şey skill'in **yüklenmesidir**, cevabın kalitesi değil.
 - Dosyaların SHA-256 özetleri `experiments/phase0/gate_manifest.json` içinde güncellendi.
+- **Aşama 1 sonucu** (2026-12-27; `results/gate_C_summary.json`, `results/gate_C_interim.json`): C **25/30**
+  (normal 14/15, zor 11/15). Ara durma kuralı tetiklenmedi (≤ 18 değil). A turu kullanıcı onayını bekliyor.
 
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.

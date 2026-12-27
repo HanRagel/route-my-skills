@@ -1,0 +1,16 @@
+{
+ "C": {
+  "n": 30,
+  "successes": 25
+ },
+ "C_normal": {
+  "n": 15,
+  "successes": 14
+ },
+ "C_hard": {
+  "n": 15,
+  "successes": 11
+ },
+ "interim_max_fail": 18,
+ "outcome": "continue_to_A"
+}
