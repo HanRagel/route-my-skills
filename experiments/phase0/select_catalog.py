@@ -1,9 +1,9 @@
 """Select a phase 0 test catalog from the SkillRet train pool.
 
 Usage: python -I select_catalog.py <skillret_dir> <out_json> [size]
-Skills are made safe to run: any skill whose frontmatter declares hooks or allowed-tools, or whose
-body uses dynamic `!` command injection, is dropped, and the kept frontmatter is reduced to
-name + description.
+Test copies are made safe to run: the frontmatter is rewritten to name + description only, which
+drops allowed-tools, hooks, context, agent, model and shell; and every body line that uses dynamic
+`!` command injection is removed. The number of removed lines is recorded per skill.
 """
 import json, random, re, sys
 
@@ -30,11 +30,14 @@ def main():
         name = r["name"].strip().lower()
         if not NAME_OK.match(name) or name in seen:
             continue
-        if UNSAFE.search(fm) or "!`" in body or not r["description"].strip():
+        if not r["description"].strip():
             continue
+        lines = body.splitlines()
+        safe = [l for l in lines if "!`" not in l]
         seen.add(name)
         kept.append({"id": r["id"], "name": name, "description": " ".join(r["description"].split()),
-                     "body": body.strip(), "license": r["license"], "source_url": r["source_url"]})
+                     "body": "\n".join(safe).strip(), "license": r["license"], "source_url": r["source_url"],
+                     "frontmatter_stripped": [k for k in UNSAFE.findall(fm)], "removed_bang_lines": len(lines) - len(safe)})
     random.Random(SEED).shuffle(kept)
     json.dump({"seed": SEED, "eligible": len(kept), "skills": kept[:size]}, open(out, "w", encoding="utf-8"))
     print(f"eligible {len(kept)} of {len(rows)}; wrote {min(size, len(kept))}")

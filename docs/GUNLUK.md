@@ -86,3 +86,42 @@ ve `GUNLUK.md` dosyalarına ekleme yapıyor; birleştirirken çakışma çıkar.
 
 **Sonraki adım:** Kullanıcıya kota sorulacak ve durulacak. Düzeneği düzeltmek için bir tanı denemesi
 (birkaç çağrı) ve kapı deneyi ayrıca onaya sunulacak.
+
+## 2026-12-27: Oturum 5: Düzenek düzeltmesi ve çağrısız ölçümler
+
+**Karar (kullanıcı):** 90 çağrılık deney onaylanmadı. Tanı için en fazla 3 `claude -p` çağrısı onaylandı. Her
+turdan önce ve sonra kullanıcıya `/usage` değeri sorulacak.
+
+**Düzenek** (PLAN §5.0, "Sapma 1"; karar ölçütleri değişmedi)
+- Test projeleri `C:\rms-phase0` altında; her biri kendi git deposunda, commit'li ve temiz.
+- Alt süreçler `CLAUDE_CODE_*`, `CLAUDECODE`, `CLAUDE_PID` ve `CLAUDE_EFFORT` olmadan başlatılıyor.
+- `--setting-sources project`; üç koşulda araçlar ve izinler aynı. Library C projesinin içinde.
+- Skill kopyalarında frontmatter yalnızca ad ve açıklamaya indirildi (400 skill'in 73'ünde riskli alan vardı).
+  `` !`komut` `` satırları silindi (4 skill). Katalog yeniden örneklendi (seed aynı, uygun havuz 8.440 skill).
+- Tanı betiği `run_diag.py` hazır; **çalıştırılmadı** (önce `/usage` sorulacak).
+
+**multilingual-e5-small int8** (CPU, tek istek)
+
+| Sürüm | Disk | RSS | Yükleme | Kısa p50/p95 | Uzun p50/p95 | fp32'ye göre ilk-1 uyumu / ilk-5 örtüşmesi |
+|---|---|---|---|---|---|---|
+| fp32 | 470 MB | 768 MB | 1,8 s | 5,5 / 7,0 ms | 39 / 43 ms | 1,00 / 1,00 |
+| int8 (HF, avx512_vnni) | 118 MB | 432 MB | 1,2 s | 4,4 / 5,7 ms | 23 / 25 ms | 0,90 / 0,88 |
+| int8 (kendi dinamik nicemlemem) | 118 MB | 430 MB | 1,3 s | 3,2 / 4,6 ms | 21 / 24 ms | 0,67 / 0,75 |
+
+- Uyum ölçümü 30 kısa TR/EN istek ve 400 skill'lik bir katalogla yapıldı; kalite ölçümü değil, nicemlemenin ne
+  kadar sıralama değiştirdiğinin göstergesi. Kendi dinamik nicemlemem sıralamayı belirgin biçimde değiştiriyor.
+
+**Gerçek servise bağlanan hook istemcisi** (servis: e5 int8 HF + 10.000 × 384 float32 indeks; 60 istek)
+- Servisteki hesap (gömme + skor + ilk 5): p50 3,7 ms, p95 4,7 ms. float16 indeksle 21 / 30 ms çıktı,
+  çünkü numpy float16 matris çarpımında BLAS kullanmıyor. Bu yüzden indeks float32 tutulmalı.
+- **Node istemcisi, uçtan uca: p50 57 ms, p95 63 ms.** Boş `node` açılışı 35 / 37 ms; geri kalan yaklaşık 20 ms
+  stdin, yerel soket ve çıktı.
+- Python stdlib istemcisi, uçtan uca: p50 86 ms, p95 96 ms.
+- Sonuç: 50 ms hedefini yalnızca hesap kısmı tutuyor. Hook'un toplam süresi Node ile bile yaklaşık 60 ms.
+  Native istemci ölçülmedi.
+
+**PLAN düzeltmesi:** "ayrı bir sunucu kurmadan" iddiası kaldırıldı. Servis gerekiyor; ilk hook çağrısında
+kendiliğinden başlayıp boşta kapanacak.
+
+**Sonraki adım:** Kullanıcıdan `/usage` değeri alınacak, ardından en fazla 3 tanı çağrısı yapılacak. Yeni deneme
+turu ve 90 çağrı için ayrı onay istenecek.

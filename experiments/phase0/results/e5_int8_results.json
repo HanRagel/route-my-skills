@@ -1,0 +1,41 @@
+{
+ "fp32": {
+  "file": "model.onnx",
+  "disk_mb": 470,
+  "load_s": 1.82,
+  "rss_mb": 768,
+  "short_p50_ms": 5.51,
+  "short_p95_ms": 7.03,
+  "long_p50_ms": 39.14,
+  "long_p95_ms": 42.75,
+  "mean_cos_vs_fp32": 1.0,
+  "top1_agree_vs_fp32": 1.0,
+  "top5_overlap_vs_fp32": 1.0
+ },
+ "int8_avx512_vnni (HF)": {
+  "file": "model_qint8_avx512_vnni.onnx",
+  "disk_mb": 118,
+  "load_s": 1.24,
+  "rss_mb": 432,
+  "short_p50_ms": 4.44,
+  "short_p95_ms": 5.65,
+  "long_p50_ms": 23.0,
+  "long_p95_ms": 25.04,
+  "mean_cos_vs_fp32": 0.9968,
+  "top1_agree_vs_fp32": 0.9,
+  "top5_overlap_vs_fp32": 0.88
+ },
+ "int8_dynamic (own)": {
+  "file": "model_int8.onnx",
+  "disk_mb": 118,
+  "load_s": 1.32,
+  "rss_mb": 430,
+  "short_p50_ms": 3.17,
+  "short_p95_ms": 4.6,
+  "long_p50_ms": 20.66,
+  "long_p95_ms": 23.61,
+  "mean_cos_vs_fp32": 0.9887,
+  "top1_agree_vs_fp32": 0.667,
+  "top5_overlap_vs_fp32": 0.747
+ }
+}

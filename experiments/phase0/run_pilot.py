@@ -1,21 +1,15 @@
-"""Run the phase 0 pilot: every prompt once in each condition, one `claude -p` call per run, no retries.
+"""Run phase 0 prompts: every prompt once in each condition, one `claude -p` call per run, no retries.
+All conditions share the flags in harness.py; only the project directory and the hook differ.
 
 Usage: python -I run_pilot.py <work_dir> <prompts_json> <out_dir> [--dry-run]
 """
-import json, shutil, subprocess, sys, time
+import json, subprocess, sys, time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir
+from harness import clean_env, command  # noqa: E402
+
 CONDITIONS = ("A", "B", "C")
-
-
-def command(work, cond, debug_file):
-    exe = shutil.which("claude")
-    cmd = [exe, "-p", "--output-format", "stream-json", "--verbose", "--restricted", "--strict-mcp-config",
-           "--no-session-persistence", "--settings", str(work / f"settings_{cond}.json"),
-           "--disallowedTools", "Write", "Edit", "NotebookEdit", "--debug-file", str(debug_file)]
-    if cond == "C":
-        cmd += ["--add-dir", str(work / "library")]
-    return cmd
 
 
 def main():
@@ -27,13 +21,13 @@ def main():
     for p, cond in runs:
         cwd = work / ("proj_library" if cond == "C" else "proj_native")
         stem = out / f"{p['id']}_{cond}"
-        cmd = command(work, cond, stem.with_suffix(".debug.log"))
+        cmd = command(work / "harness" / f"settings_{cond}.json", stem.with_suffix(".debug.log"))
         if dry:
             print(cwd, " ".join(cmd[1:]))
             continue
         t = time.perf_counter()
         try:
-            r = subprocess.run(cmd, cwd=cwd, input=p["text"].encode("utf-8"), capture_output=True, timeout=300)
+            r = subprocess.run(cmd, cwd=cwd, input=p["text"].encode("utf-8"), capture_output=True, env=clean_env(), timeout=300)
             rc, stdout, stderr = r.returncode, r.stdout, r.stderr
         except subprocess.TimeoutExpired as e:
             rc, stdout, stderr = "timeout", e.stdout or b"", e.stderr or b""

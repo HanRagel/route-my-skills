@@ -191,8 +191,10 @@ Retrieval quality is not the bottleneck that has been shown; **adoption is**. He
    without the hook, and which wording works. Nobody has published this with CIs.
 2. **Session-aware routing.** No repeated suggestions, short follow-ups, and token accounting over a whole
    session. None of the projects above does any of this.
-3. **No-curation, no-server install.** meta-router needs Go plus a running embedding server; Smart-Suggest
-   needs 8+ hand-written examples per skill. We aim for a single pip install with nothing to curate.
+3. **No-curation, self-managing install.** meta-router needs Go plus an embedding server the user runs;
+   Smart-Suggest needs 8+ hand-written examples per skill. We also need a local service, because the
+   embedding model cannot be reloaded on every prompt (0.4–5 s, phase 0). Ours starts on the first hook call
+   and stops when idle, so there is no server to set up. The aim is a single pip install with nothing to curate.
 4. **Turkish and multilingual support.** All four benchmarks and tools are English-only.
 5. **Library mode and dynamic mount.** Large catalogs without names in the listing. Dynamic mount would keep
    the native skill features that a `Read` load loses.

@@ -26,8 +26,11 @@ Hâlâ açık ve katkı yapabileceğimiz alanlar (ayrıntısı RESEARCH §3):
 1. **Benimseme oranının ölçülmesi:** hook'lu ve hook'suz eşleştirilmiş deney, güven aralığıyla. Bunu kimse
    yayınlamadı.
 2. **Oturum farkındalığı:** tekrar önermeme, kısa takip mesajları ve 20 turluk token muhasebesi. Hiçbir rakip yapmıyor.
-3. **Bakım gerektirmeyen kurulum:** meta-router Go ve ayrı bir embedding sunucusu, Smart-Suggest ise skill başına
-   8+ elle yazılmış örnek istiyor. Biz tek `pip install` hedefliyoruz, elle örnek yazmak gerekmeyecek.
+3. **Bakımı kolay kurulum:** meta-router Go ve elle başlatılan bir embedding sunucusu (llama-server),
+   Smart-Suggest ise skill başına 8+ elle yazılmış örnek istiyor. **Bizde de yerel bir servis gerekiyor.**
+   Aşama 0 ölçümüne göre embedding modeli her mesajda yeniden yüklenemez (0,4–5 s). Fark şurada olacak: servis
+   ilk hook çağrısında kendiliğinden başlar, boşta kalınca kendiliğinden kapanır ve kullanıcı ayrı bir sunucu
+   kurup yönetmez. Kurulum tek `pip install`, elle örnek yazmak gerekmez.
 4. **Türkçe ve çok dilli destek:** dört benchmark ve aracın hepsi yalnızca İngilizce.
 5. **Library modu ve dinamik bağlama:** binlerce skill'de adlar bile listeye girmez. Dinamik bağlamada
    skill'in yerel özellikleri korunur.
@@ -65,6 +68,12 @@ PostToolUse (Skill / SKILL.md okuma) ─► oturum durumu + kullanım sayacı
 SessionStart(compact) ─► oturum durumunu sıfırla
 MCP search_skills (yedek) ─► router
 ```
+Router, hook'un bağlandığı yerel bir servis içinde çalışır. Servis ilk hook çağrısında kendiliğinden başlar
+(çalışmıyorsa istemci başlatır ve o mesajda yalnızca BM25 ile yanıt verir), boşta kalınca kendiliğinden kapanır.
+Aşama 0 ölçümleri (`GUNLUK.md`, Oturum 5):
+- Servisteki hesap: p50 3,7 ms, p95 4,7 ms.
+- Node istemcisiyle hook'un uçtan uca süresi: p50 57 ms, p95 63 ms.
+- 50 ms hedefi şimdilik yalnızca hesap kısmı için tutuyor.
 
 ### 3.1 Arama
 - **Sözcüksel:** BM25F. Alanlar `name`, `description`, `when_to_use`, başlıklar ve tetikleyiciler; gövde ayrı
@@ -179,7 +188,8 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
   - Türkçede **meta-router'dan üstün olmak**: alt sınır > 0.
   - "Skill gerekmiyor" setinde yanlış öneri oranı, aynı recall düzeyinde meta-router'dan düşük olmalı. Bu
     yüzden precision–recall eğrileri raporlanacak.
-  - CPU'da p95 gecikme, meta-router'ın aynı makinedeki değerinden düşük olmalı ve ayrı bir sunucu gerektirmemeli.
+  - CPU'da p95 gecikme, meta-router'ın aynı makinedeki değerinden düşük olmalı. Gerekli yerel servis
+    kendiliğinden başlamalı ve boşta kapanmalı; kullanıcı elle bir sunucu başlatmamalı.
 - **İstatistik:**
   - 10.000 tekrarlı eşleştirilmiş bootstrap; çok turlu sette oturum düzeyinde küme bootstrap.
   - Tekil oranlar için Wilson aralığı, eşleştirilmiş ikili sonuçlar için kesin McNemar.
@@ -242,13 +252,28 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
 **Ön kayıt.** Aşağıdaki ölçütler, istek listesi ve analiz betiği kapı deneyinden önce commit'lenir ve deneyden
 sonra değiştirilmez. Sapma olursa raporda ayrıca yazılır.
 
+**Sapma 1: düzenek değişikliği** (2026-12-27; kapı deneyinden önce, deneme turunun bulgularına dayanarak).
+Karar ölçütleri (istatistik, eşikler, üç sonuç) **değişmedi**. Yalnızca deneyin çalıştırıldığı ortam değişti.
+Gerekçe, 15 çağrılık deneme turunda görülen düzenek hatalarıdır (`GUNLUK.md`, Oturum 4):
+
+| Ne | Önce | Sonra | Gerekçe |
+|---|---|---|---|
+| Test klasörü | scratchpad (kullanıcının home git deposunun içinde) | `C:\rms-phase0`; her proje kendi `git init` deposunda, commit'li ve temiz | Home deposunun git durumu, yani başka projelerin dosya adları, test bağlamına sızdı |
+| Ortam değişkenleri | Başlatan oturumdan devralındı | `CLAUDE_CODE_*`, `CLAUDECODE`, `CLAUDE_PID` ve `CLAUDE_EFFORT` kaldırılır; oturum açma bilgisine dokunulmaz | Alt süreçler iç içe ya da alt oturum olarak işaretleniyordu; `CLAUDE_EFFORT` modelin efor düzeyini değiştirir |
+| Yalıtım | `--restricted` | `--setting-sources project` + `--strict-mcp-config` + `--settings` (yalnızca hook). Tanı denemesine göre kesinleşecek. | `--restricted` ile proje skill'leri listeye girmedi (`project: 0`), bu yüzden A koşulu geçersizdi. Komut araçları da kaldırıldığı için model sık sık "shell yok" dedi |
+| Araç ve izinler | Koşula göre farklıydı (C'de `--add-dir`) | **Üç koşulda aynı:** `--permission-mode default`; `Bash`, `PowerShell`, `Write`, `Edit`, `NotebookEdit`, `WebFetch` ve `WebSearch` kapalı; `--add-dir` yok. Library, C projesinin içinde (`rms-library/`), Claude Code skill klasörlerinin dışında. | Koşullar arasında yalnızca proje klasörü ve hook farklı olmalı |
+| Skill kopyaları | Riskli skill'ler katalogdan çıkarılıyordu | Frontmatter yalnızca `name` ve `description` olarak yeniden yazılır (`allowed-tools`, `hooks`, `context`, `agent`, `model` ve `shell` düşer). `` !`komut` `` içeren satırlar silinir. İzin atlama modu kullanılmaz. | `--restricted` kalkınca üçüncü taraf skill'ler komut çalıştırma izni almaya çalışabilir |
+
+Kabul ölçütü: tanı çağrılarında `system/init` olayında katalog skill'leri görünmeli; kişisel skill, eklenti,
+hook ya da MCP sunucusu görünmemeli. Bu sağlanmazsa kapı deneyi başlamaz.
+
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.
 - **Liste bütçesini aşacak boyutta** olur; boyut deneme turunda debug kaydındaki bütçe uyarısıyla doğrulanır.
 - Kapı isteklerinin hedef skill'lerinin **bir kısmının açıklaması düşmüş** olmalı (hedef: yaklaşık yarısı).
   Hangi açıklamaların düştüğü çalıştırmadan önce belirlenip kaydedilir. Sonuçlar "açıklama var" ve
   "açıklama düştü" katmanlarında ayrı raporlanır.
-- **Yalıtım:**
+- **Yalıtım** (ilk ön kayıt; Sapma 1 ile değişti, yukarıdaki tabloya bakın):
   - `--restricted` (kullanıcı ve proje ayar dosyaları yok sayılır, Bash ve diğer komut çalıştıran araçlar kapalı)
   - `--strict-mcp-config`
   - hook'lar yalnızca `--settings` ile verilir
