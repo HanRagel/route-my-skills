@@ -20,3 +20,20 @@
 
 **Sonraki adım:** Kullanıcı PLAN.md §6'daki soruları yanıtlayıp planı onaylarsa Aşama 0 keşif denemelerine
 başlanacak: Windows'ta hook soğuk başlatma süresi, enjeksiyona uyum, yükleme yolu ve embedding modeli seçimi.
+
+## 2026-12-27: Oturum 3: İkinci araştırma turu, plan v2
+
+**Yapılanlar**
+- meta-router, Smart-Suggest, SkillRet ve SkillRouter incelendi. Kullanıcının `disable-model-invocation` ve
+  `name-only` iddiaları belgeden doğrulandı. `RESEARCH.md` ve `PLAN.md` (v2) yeniden yazıldı.
+
+**Bulgular**
+- Hook + yerel embedding + eşik artık fark değil, çünkü meta-router bunu yapıyor.
+- Benimseme kanıtı zayıf. meta-router kayıtlarında önerilerin %2,1'i izlenmiş. SkillRet'in uçtan uca
+  deneyinde Pass@1 değişmemiş.
+- SkillRet katalog olarak kullanılacak (Apache-2.0 + MIT/Apache skill'ler). Veri indirilecek, depoya kopyalanmayacak.
+
+**Not:** `claude/project-thread-dyx98l` dalı (gece CI işi) henüz `main`'e birleştirilmedi. O dal da `PLAN.md`
+ve `GUNLUK.md` dosyalarına ekleme yapıyor; birleştirirken çakışma çıkar.
+
+**Sonraki adım:** Kullanıcı plan v2'yi onaylarsa Aşama 0 başlayacak. 90 `claude -p` çağrısı ayrıca onaya sunulacak.
