@@ -3,8 +3,14 @@
 Usage: python -I check_prompts.py <catalog_json> <prompts_json> [<other_prompts_json> ...]
 Also checks that targets are in the catalog and unique, and that no prompt id or text is shared with the
 other prompt files given (e.g. the pilots). Exits 1 on any failure.
+If prompts carry "kind" (normal / hard) and "accepted", it also checks, with similarity.py, that each kind
+matches its threshold, that every accepted twin is in the catalog with cosine >= HARD_MIN to the target and
+is not named in the prompt, and that each kind is balanced by language (difference of at most one).
 """
 import json, re, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 def words(text):
@@ -41,6 +47,28 @@ def main():
             fails.append(f"{p['id']}: shares description 3-grams {sorted(shared)[:3]}")
         if t in other_targets or p["text"] in other_texts:
             fails.append(f"{p['id']}: target or text also used in a pilot")
+    if any("kind" in p for p in prompts):
+        import similarity
+        nn = similarity.nearest(list(catalog.values()), k=10, only={p["target"] for p in prompts})
+        for p in prompts:
+            got = similarity.kind(nn[p["target"]])
+            if got != p.get("kind"):
+                fails.append(f"{p['id']}: kind {p.get('kind')} but similarity says {got} ({nn[p['target']][0]})")
+            sims = dict(nn[p["target"]])
+            pw = words(p["text"])
+            for a in p.get("accepted", []):
+                if a not in catalog:
+                    fails.append(f"{p['id']}: accepted {a} not in catalog")
+                elif sims.get(a, 0) < similarity.HARD_MIN:
+                    fails.append(f"{p['id']}: accepted {a} has cosine {sims.get(a, 0)} < {similarity.HARD_MIN}")
+                aw = words(a.replace("-", " "))
+                if a.casefold() in p["text"].casefold() or (len(aw) > 1 and tuple(aw) in ngrams(pw, len(aw))):
+                    fails.append(f"{p['id']}: contains accepted name {a}")
+        for k in {p["kind"] for p in prompts}:
+            per = {l: sum(1 for p in prompts if p["kind"] == k and p["lang"] == l) for l in {p["lang"] for p in prompts}}
+            print(f"kind {k}: {sum(per.values())} prompts, languages {per}")
+            if max(per.values()) - min(per.values()) > 1:
+                fails.append(f"kind {k} not balanced by language: {per}")
     langs = {l: sum(1 for p in prompts if p["lang"] == l) for l in {p["lang"] for p in prompts}}
     print(f"{len(prompts)} prompts, languages {langs}")
     if fails:

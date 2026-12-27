@@ -354,6 +354,53 @@ bu denemeyle değişmez.
   boyutta (3.000) planlanmalı. Bu, manifestteki 400'lük katalogdan sapma olur; çalıştırmadan önce Sapma 4 olarak
   yazılması ve onaylanması gerekir. Ayrıntı ve maliyet tahmini GUNLUK'ta.
 
+**Sapma 4: iki aşamalı kapı, 3.000 skill, yalnızca A ve C** (2026-12-27; kullanıcı kararı, kapı çağrılarından
+önce yazıldı). Bu bölüm, aşağıdaki "Devam / dur ölçütü" ile Sapma 1–3'teki B koşuluna ve Holm düzeltmesine dair
+kuralların yerine geçer. 400 skill'lik kapı kurulumu ve 90 çağrılık plan iptal edildi.
+- **Gerekçe:**
+  - 400 skill'de A ikinci deneme turunda 3/3 başardı (tavan riski). Ölçek yoklamasında 3.000 skill'de A 5/8 oldu.
+  - B (yerel liste + hook) ile C (library + hook) aynı öneriyi aldığı için kapının asıl sorusu, library modunun
+    yerel listeye karşı benimsenip benimsenmediği. B çıkarıldı. Bu, çağrı sayısını 90'dan en çok 60'a indiriyor.
+- **Katalog:** SkillRet train havuzundan tohum 20261227 ile 3.000 skill; frontmatter `name` + `description`,
+  `` !` `` satırları silinmiş. 6 skill'in frontmatter'ı Claude Code tarafından YAML hatasıyla yok sayılıyor
+  (hiçbiri hedef ya da kabul edilen ikiz değil).
+- **Koşullar:** A (yerel liste, hook yok, `proj_native`) ve C (skill'ler proje dışındaki `library`'de, hook önerisi
+  dosya yoluyla, `proj_library`). Araçlar, izinler ve bayraklar ikisinde aynı (Sapma 1 ve 3).
+- **İstekler** (`experiments/phase0/gate_prompts.json`, öncekinin yerine): 30 istek, 15 normal ve 15 zor hedef.
+  Normalde 8 Türkçe + 7 İngilizce, zorda 7 Türkçe + 8 İngilizce (toplam 15/15). Ölçek yoklamasının ve önceki
+  deneme turlarının istekleri ve hedefleri kullanılmadı.
+  - **Zor / normal tanımı (sayısal):** `similarity.py`, ad + açıklama üzerinde TF-IDF kosinüsü (`setup_pilot`'taki
+    komşu hesabının aynısı). Hedefin katalogdaki en yakın komşusu **≥ 0,50** ise zor, **< 0,30** ise normal; arada
+    kalanlar kullanılmadı. 3.000'lik katalogda 345 zor, 1.465 normal, 1.190 ara skill var.
+  - **Kabul edilen ikizler:** zor hedeflerde, hedefe kosinüsü ≥ 0,50 olan ve istekteki işi aynen yapan komşular
+    önceden listelendi (`accepted`). Bunlardan birinin yüklenmesi başarı sayılır. 12 zor hedefte en az bir
+    kabul edilen ikiz var; 3'ünde yok (`database-schema-documentation`, `malware-report-writer`,
+    `bootstrap-forms`: komşuları farklı bir iş yapıyor). Bu ayrım benim yargım; çalıştırmadan önce sabitlendi.
+  - **Boş projede yanıtlanabilir:** gereken metin (sorgu, kod, rakamlar, şema) isteğin içinde. Komut gerekmez.
+  - `check_prompts.py`: hedefin ya da kabul edilen ikizin adı istekte yok; hedef açıklamasından 3 kelimelik dizi
+    yok; sınıf eşiği tutuyor; ikizler eşiği geçiyor; her sınıf dil açısından dengeli. Sonuç: geçti.
+- **Öneri biçimi (oracle):** hedef ve TF-IDF'e göre en yakın 2 komşu, **hedef her zaman ilk sırada**. Zor
+  hedeflerde komşular çoğunlukla ikizlerdir. Bu, oracle'ın sıralama avantajıdır ve raporda üst sınır olarak yazılır.
+- **Aşama 1, yalnızca C (30 çağrı, onaylandı):** toplam maliyet $5'ı aşarsa durulur ve sorulur
+  (`run_calls.py --max-cost 5`).
+  - **Ara durma kuralı:** C'de başarı **≤ 18/30** ise durulur, A çalıştırılmaz, öneri biçiminin yeniden
+    tasarlanması önerilir.
+  - Aksi hâlde A turu (30 çağrı) için ayrıca onay istenir.
+- **Aşama 2, A (30 çağrı) ve karar:**
+  - Tek karşılaştırma C – A, isteğe göre eşleştirilmiş; kesin iki yönlü McNemar. Tek karşılaştırma olduğu için
+    Holm yok. İki bakış düzeltmesi korunur: her bakışta α = 0,025 (n = 30, gerekirse onayla n = 60).
+  - Güven aralığı: Newcombe yöntem 10, %97,5.
+  - **Devam:** p < 0,025 ve gözlenen fark ≥ +15 puan. **Dur:** GA üst sınırı < +15 puan. **Belirsiz:** ikisi de değil.
+  - **Anlamlılık için gereken en küçük fark:** n = 30'da uyumsuz çiftler en az **7-0**, yani **+23,3 puan**
+    (6-0'da p = 0,031). n = 60'ta 7-0 (+11,7 puan) anlamlı olur, ama devam için +15 puan gerektiğinden en az
+    9 net uyumsuz çift gerekir.
+  - Tavan: A ≥ %70 ise bildirilir.
+- **Raporlama:** her sonuç normal ve zor hedefler için ayrı verilir (betimsel, test yok). Raporda açıkça yazılır:
+  - Öneriler elle doğru verildi (oracle); sonuç benimseme için bir **üst sınırdır**.
+  - Zor hedefler bilerek çoğaltıldı (15/30); toplam oran gerçek kullanımı **temsil etmez**.
+  - Ölçülen şey skill'in **yüklenmesidir**, cevabın kalitesi değil.
+- Dosyaların SHA-256 özetleri `experiments/phase0/gate_manifest.json` içinde güncellendi.
+
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.
 - **Liste bütçesini aşacak boyutta** olur; boyut deneme turunda debug kaydındaki bütçe uyarısıyla doğrulanır.

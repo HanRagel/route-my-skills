@@ -1,24 +1,30 @@
-"""Pre-registered analysis of the phase 0 gate (PLAN §5.0). Written before the gate run; do not change after.
+"""Pre-registered analysis of the phase 0 gate (PLAN §5.0, Sapma 4). Written before the gate run; do not change after.
 
-Usage: python -I analyse_gate.py <runs_summary_json> <look: 1 or 2> [<out_json>]
-<runs_summary_json> is the output of check_runs.py: one row per (prompt id, condition) with "success".
+Usage:
+  python -I analyse_gate.py interim <runs_summary_json> [<out_json>]   after the C round only
+  python -I analyse_gate.py final <runs_summary_json> <look: 1 or 2> [<out_json>]
+<runs_summary_json> is the output of check_runs.py: one row per (prompt id, condition) with "success" and "kind".
 
-Rules (PLAN §5.0):
-- Comparisons: B vs A and C vs A, paired by prompt; exact two-sided McNemar test on the discordant pairs.
-- Multiple comparisons: Holm across the two modes. Family alpha per look: 0.025 (look 1, n=30; look 2, n=60).
-- Confidence interval for each paired difference: Newcombe hybrid score (method 10), 97.5 % (Bonferroni over 2 modes).
-- Go (per mode): Holm-significant and observed difference >= +0.15.
-- Stop: for both modes, the CI upper bound < +0.15.
-- Inconclusive: neither go nor stop.
+Rules (PLAN §5.0, Sapma 4):
+- One comparison: C (library + oracle suggestion) against A (native listing, no hook), paired by prompt;
+  exact two-sided McNemar test on the discordant pairs. No Holm correction (one comparison).
+- Two looks (n=30, then n=60 only with the user's approval): alpha 0.025 per look (Bonferroni over looks).
+- Confidence interval for the paired difference C - A: Newcombe hybrid score (method 10), 97.5 %.
+- Go: significant at 0.025 and observed difference >= +0.15.
+- Stop: CI upper bound < +0.15.
+- Inconclusive: neither.
+- Interim stop (before A is run): C successes <= 18 of 30 -> stop, do not run A, redesign the suggestion.
 - Ceiling: report when A's success rate >= 0.70.
+- Every result is also reported separately for normal and hard targets (descriptive only; no test).
 """
 import json, math, sys
 from math import comb
 
-FAMILY_ALPHA = {1: 0.025, 2: 0.025}
+ALPHA = {1: 0.025, 2: 0.025}
 CI_LEVEL = 0.975
 MIN_EFFECT = 0.15
 CEILING = 0.70
+INTERIM_MAX_FAIL = 18  # C successes at or below this (of 30) stop the gate before A is run
 
 
 def mcnemar_exact(b, c):
@@ -31,13 +37,20 @@ def mcnemar_exact(b, c):
     return min(1.0, 2 * tail)
 
 
+def min_significant_difference(n, alpha):
+    """Smallest net discordance k (k-0 discordant pairs) out of n pairs with p < alpha, and k / n."""
+    for k in range(1, n + 1):
+        if mcnemar_exact(k, 0) < alpha:
+            return k, k / n
+    return None, None
+
+
 def z_for(level):
     """Two-sided normal quantile for a confidence level, by bisection on erf (no SciPy)."""
-    target = level
     lo, hi = 0.0, 10.0
     for _ in range(200):
         mid = (lo + hi) / 2
-        if math.erf(mid / math.sqrt(2)) < target:
+        if math.erf(mid / math.sqrt(2)) < level:
             lo = mid
         else:
             hi = mid
@@ -76,54 +89,62 @@ def newcombe_paired(n11, n10, n01, n00, level=CI_LEVEL):
     return max(-1.0, lower), min(1.0, upper)
 
 
-def holm(pvalues, alpha):
-    """Holm step-down: returns {name: rejected} for a dict of p-values."""
-    order = sorted(pvalues, key=pvalues.get)
-    m, rejected, still = len(order), {}, True
-    for i, name in enumerate(order):
-        still = still and pvalues[name] < alpha / (m - i)
-        rejected[name] = still
-    return rejected
+def table(rows):
+    by = {}
+    for r in rows:
+        by.setdefault(r["id"], {"kind": r.get("kind")})[r["cond"]] = bool(r["success"])
+    return by
+
+
+def rate(by, cond, kind=None):
+    ids = [i for i, v in by.items() if cond in v and (kind is None or v["kind"] == kind)]
+    return {"n": len(ids), "successes": sum(by[i][cond] for i in ids)}
+
+
+def interim(rows):
+    by = table(rows)
+    c = rate(by, "C")
+    return {"C": c, "C_normal": rate(by, "C", "normal"), "C_hard": rate(by, "C", "hard"),
+            "interim_max_fail": INTERIM_MAX_FAIL,
+            "outcome": "stop_interim" if c["successes"] <= INTERIM_MAX_FAIL else "continue_to_A"}
 
 
 def decide(rows, look):
-    by = {}
-    for r in rows:
-        by.setdefault(r["id"], {})[r["cond"]] = bool(r["success"])
-    ids = sorted(i for i, v in by.items() if all(c in v for c in "ABC"))
+    by = table(rows)
+    ids = sorted(i for i, v in by.items() if "A" in v and "C" in v)
     missing = sorted(set(by) - set(ids))
     n = len(ids)
+    n11 = sum(by[i]["C"] and by[i]["A"] for i in ids)
+    n10 = sum(by[i]["C"] and not by[i]["A"] for i in ids)
+    n01 = sum(not by[i]["C"] and by[i]["A"] for i in ids)
+    n00 = n - n11 - n10 - n01
+    diff = (n10 - n01) / n
+    lo, hi = newcombe_paired(n11, n10, n01, n00)
+    p = mcnemar_exact(n10, n01)
+    significant = p < ALPHA[look]
+    go = significant and diff >= MIN_EFFECT
+    stop = hi < MIN_EFFECT
     a_rate = sum(by[i]["A"] for i in ids) / n
-    modes, pvals = {}, {}
-    for mode in "BC":
-        n11 = sum(by[i][mode] and by[i]["A"] for i in ids)
-        n10 = sum(by[i][mode] and not by[i]["A"] for i in ids)
-        n01 = sum(not by[i][mode] and by[i]["A"] for i in ids)
-        n00 = n - n11 - n10 - n01
-        diff = (n10 - n01) / n
-        lo, hi = newcombe_paired(n11, n10, n01, n00)
-        pvals[mode] = mcnemar_exact(n10, n01)
-        modes[mode] = {"n11": n11, "n10_mode_only": n10, "n01_A_only": n01, "n00": n00,
-                       "rate": (n11 + n10) / n, "diff": diff, "ci_level": CI_LEVEL, "ci": [lo, hi],
-                       "p_mcnemar": pvals[mode]}
-    rej = holm(pvals, FAMILY_ALPHA[look])
-    for mode in "BC":
-        modes[mode]["holm_significant"] = rej[mode]
-        modes[mode]["go"] = rej[mode] and modes[mode]["diff"] >= MIN_EFFECT
-    go = [m for m in "BC" if modes[m]["go"]]
-    stop = all(modes[m]["ci"][1] < MIN_EFFECT for m in "BC")
-    outcome = "go" if go else ("stop" if stop else "inconclusive")
-    return {"look": look, "family_alpha": FAMILY_ALPHA[look], "n_pairs": n, "missing_or_incomplete": missing,
-            "A_rate": a_rate, "ceiling_effect": a_rate >= CEILING, "modes": modes,
-            "outcome": outcome, "go_modes": go}
+    k, d = min_significant_difference(n, ALPHA[look])
+    return {"look": look, "alpha": ALPHA[look], "n_pairs": n, "missing_or_incomplete": missing,
+            "n11": n11, "n10_C_only": n10, "n01_A_only": n01, "n00": n00,
+            "A_rate": a_rate, "C_rate": (n11 + n10) / n, "diff": diff, "ci_level": CI_LEVEL, "ci": [lo, hi],
+            "p_mcnemar": p, "significant": significant,
+            "min_significant": {"net_discordant": k, "difference": d},
+            "ceiling_effect": a_rate >= CEILING,
+            "by_kind": {kd: {"A": rate(by, "A", kd), "C": rate(by, "C", kd)} for kd in ("normal", "hard")},
+            "outcome": "go" if go else ("stop" if stop else "inconclusive")}
 
 
 def main():
-    rows = json.load(open(sys.argv[1], encoding="utf-8"))
-    res = decide(rows, int(sys.argv[2]))
+    mode, rows = sys.argv[1], json.load(open(sys.argv[2], encoding="utf-8"))
+    if mode == "interim":
+        res, out = interim(rows), (sys.argv[3] if len(sys.argv) > 3 else None)
+    else:
+        res, out = decide(rows, int(sys.argv[3])), (sys.argv[4] if len(sys.argv) > 4 else None)
     text = json.dumps(res, indent=1)
-    if len(sys.argv) > 3:
-        open(sys.argv[3], "w", encoding="utf-8").write(text)
+    if out:
+        open(out, "w", encoding="utf-8").write(text)
     print(text)
 
 

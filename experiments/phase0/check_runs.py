@@ -1,9 +1,10 @@
 """Per-call checks for phase 0 runs.
 
 Usage: python -I check_runs.py <work_dir> <prompts_json> <out_dir> <summary_out_json>
-For every run: is the catalog listed as expected (A, B: all 400; C: none), any leak (personal skills,
+For every run: is the catalog listed as expected (A, B: the whole catalog; C: none), any leak (personal skills,
 non-built-in plugins, MCP servers, unknown skills), was the hook output parsed (debug log), how the skill
 was loaded (Skill tool or Read, and from where), permission denials, and success.
+Success: the target, or one of the prompt's pre-registered "accepted" twins, was loaded without error.
 """
 import json, re, sys
 from pathlib import Path
@@ -63,9 +64,12 @@ def main():
                 l["error_text"] = txt
         m = re.search(r"Loaded (\d+) unique skills.*?user: (\d+), project: (\d+)", dtext)
         ok_loads = [l for l in loads if not l["error"]]
+        good = {p["target"], *p.get("accepted", [])}
+        hit = [l["skill"].split(":")[-1] for l in ok_loads if l["skill"].split(":")[-1] in good]
         rows.append({
-            "id": pid, "cond": cond, "target": p["target"],
-            "success": any(l["skill"] in (p["target"], f"{p['target']}") or l["skill"].endswith(":" + p["target"]) for l in ok_loads),
+            "id": pid, "cond": cond, "target": p["target"], "kind": p.get("kind"), "lang": p.get("lang"),
+            "success": bool(hit), "loaded_target": p["target"] in hit, "loaded_accepted_twin": [s for s in hit if s != p["target"]],
+            "loaded_other": [l["skill"] for l in ok_loads if l["skill"].split(":")[-1] not in good],
             "loads": loads,
             "catalog_listed": sum(1 for s in listed if s in catalog),
             "listing_as_expected": (sum(1 for s in listed if s in catalog) == len(catalog)) if cond in ("A", "B") else (sum(1 for s in listed if s in catalog) == 0),
@@ -81,7 +85,7 @@ def main():
         })
     json.dump(rows, open(sys.argv[4], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for r in rows:
-        print(json.dumps({k: r[k] for k in ("id", "cond", "success", "loads", "catalog_listed", "listing_as_expected", "leak_unknown_skills", "leak_user_skills", "leak_plugins", "leak_mcp", "hook_expected", "hook_parsed", "permission_denials", "num_turns", "cost_usd")}, ensure_ascii=False))
+        print(json.dumps({k: r[k] for k in ("id", "cond", "kind", "success", "loaded_accepted_twin", "loaded_other", "loads", "catalog_listed", "listing_as_expected", "leak_unknown_skills", "leak_user_skills", "leak_plugins", "leak_mcp", "hook_expected", "hook_parsed", "permission_denials", "num_turns", "cost_usd")}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

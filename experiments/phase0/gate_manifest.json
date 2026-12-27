@@ -1,24 +1,26 @@
 {
- "note": "Pre-registration manifest for the phase 0 gate (PLAN \u00a75.0). Created before the gate run. If any hash below differs at run time, the run is a deviation and is reported as such.",
+ "note": "Pre-registration manifest for the phase 0 gate (PLAN \u00a75.0, Sapma 4). Created before the gate run. If any hash below differs at run time, the run is a deviation and is reported as such. File hashes are over LF-normalised bytes.",
  "catalog": {
   "source": "ThakiCloud/SKILLRET revision a050ad233a504a43135bafe8cdf45574052b5729, data/skills/train.jsonl",
-  "build": "python -I select_catalog.py <skillret_dir> <catalog_json> 400  (seed 20261227)",
-  "size": 400,
-  "sha256_sorted_names": "870ab073fb08be1519e4686daa25ae0a7c61647761b6afb181acb3993f8bda0f"
+  "build": "python -I select_catalog.py <skillret_dir> <catalog_json> 3000  (seed 20261227)",
+  "size": 3000,
+  "sha256_sorted_names": "dca2c18599aa351da92d218833352c0af8e4cb7bb58c4d37cb3ebe83d15de462"
  },
  "setup": "python -I setup_pilot.py <catalog_json> gate_prompts.json C:/rms-phase0 --library-outside",
- "run": "python -I run_calls.py C:/rms-phase0 gate_prompts.json <out_dir> gate   (90 calls; only after the user approves)",
- "check": "python -I check_runs.py C:/rms-phase0 gate_prompts.json <out_dir> <runs_summary_json>",
- "analyse": "python -I analyse_gate.py <runs_summary_json> 1 <decision_json>",
- "prompt_check": "python -I check_prompts.py <catalog_json> gate_prompts.json pilot2_prompts.json pilot_prompts.json  -> all checks passed",
+ "prompt_check": "python -I check_prompts.py <catalog_json> gate_prompts.json scale_prompts.json pilot2_prompts.json pilot_prompts.json  -> all checks passed",
+ "stage1": "python -I run_calls.py C:/rms-phase0 gate_prompts.json <out_C> gate-C --max-cost 5   (30 calls, approved)",
+ "stage1_check": "python -I check_runs.py C:/rms-phase0 gate_prompts.json <out_C> <runs_C_json>; python -I analyse_gate.py interim <runs_C_json>",
+ "stage2": "python -I run_calls.py C:/rms-phase0 gate_prompts.json <out_A> gate-A   (30 calls; only if the interim rule passes and the user approves)",
+ "analyse": "python -I analyse_gate.py final <runs_A_and_C_json> 1 <decision_json>",
  "sha256": {
-  "gate_prompts.json": "dda961394bc8b43c63f64a1b1f253a6181653c70056d2d5b6c1072a8815c4227",
-  "analyse_gate.py": "15cf850c8e7d95f32f5d2cf3bf9069724c0017377fbce7defa46ab1e2e3f7c5a",
-  "check_runs.py": "4f263cf44ba22ac63d8e8473d368bb69b73009e3acd7aa73e396959241c52317",
-  "run_calls.py": "2bee75631712315922f11902c7a540c767754b868ab01083f504d3cb6d1ac98c",
+  "gate_prompts.json": "33abd4ace9a4b8ed3bafd8d64878b378325e15a0f612f1437f4dda798201dfc4",
+  "analyse_gate.py": "fefcd980a88d2cd50c275877a85b9d2a54c0e8805ee4609339ab1944d98228dc",
+  "check_runs.py": "752263a24aa38df14fd4ec7d0cc701739174548e88dc52994a22ddc22c52af2a",
+  "run_calls.py": "35d100fdaa6d5a87f17535d75b8fc433deaff06712c9154664de9e4f3689a539",
   "harness.py": "ad7775852d4069a4c21a316c863ae58729c83f43390311a8b3cea9344a8f3d34",
   "setup_pilot.py": "c2be241820067603cd22fecccf589c25adb802b73afb3079de24b39b40392e7f",
   "select_catalog.py": "19b163d02b9f7de13975a0aec78f71fbd3a76e844d0344ec3e15ec5dcbe96d23",
-  "check_prompts.py": "1d7c2e1723620a01e95053fe5813b1d3807e2963b89b7f67d2d28853c5ebaf61"
+  "check_prompts.py": "8bd634caab8631da6266acdcd9bfe9efff991077ef1d4094789e8c888c049b09",
+  "similarity.py": "8965fe400a76d3736392ade4dc44f20256dc99aa9b4bb27caa49daafdbf690d0"
  }
 }
