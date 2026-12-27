@@ -329,3 +329,22 @@ $9,46 (sınır $13).
 
 **Sonraki adım:** kullanıcıdan `/usage` değeri alınacak. Kapı geçildi; sonraki aşamalar (gerçek yönlendiricinin
 öneri doğruluğu, yanlış öneri yoklaması, oturum token hesabı) kullanıcıyla konuşulacak.
+
+## 2026-12-28 — Oturum 11: Aşama 1 (MVP) başladı, dal `phase1-mvp`
+
+**Kullanım:** A turundan sonra haftalık `/usage` %68 (önce %66). Bu oturumda `claude -p` çağrısı yok.
+
+- PLAN'a sınırlama eklendi: hook'suz oran yoklamada 5/8, kapıda 6/30; olası nedenler tahmin olarak yazıldı.
+- MVP: `src/route_my_skills/` (SKILL.md ayrıştırıcı, Türkçe uyumlu belirteçleyici, BM25F, disk indeksi,
+  `rms index` / `rms route`), `pyproject.toml`, 31 pytest testi geçti. Yalnızca stdlib.
+- 3.000 skill'lik test kataloğu 0,97 s'de indekslendi; ayrıştırıcı bozuk frontmatter'lı **6 skill'i bildirdi**,
+  Claude Code'un yok saydığı 6 skill'in aynısı (5'i geçersiz `\'` kaçışı, 1'i kapanmamış tırnak).
+- **SkillRet BM25 yeniden üretimi** (eval havuzu, kullanıcı onayıyla yalnızca bu iş için, yöntem başına bir kez,
+  ayarsız; `experiments/phase1/results/skillret_eval_bm25.json`): makalenin ayarı (bm25s varsayılanları,
+  `stopwords="en"`, belge = `ad | açıklama | SKILL.md`) ile 9 sayının 9'u da makaleyle birebir aynı çıktı
+  (NDCG@10 51,69, Recall@10 59,41).
+- Aynı veride bizim BM25F'imiz (ad ×3 + açıklama, gövde yok, varsayılan ayar): NDCG@10 **64,83**, Recall@10
+  **71,95**, Recall@5 65,45. 4.392 istek 44 s'de (saf Python). Gövdeyi dışarıda bırakmanın etkisi bu sayıda
+  karışık; gövde deneyi ayrıca yapılacak (PLAN §4.4). Bu sonuçla ayar yapılmayacak.
+
+**Sonraki adım:** kullanıcının onayıyla 5. madde (e5-small int8 + RRF, train havuzunda karşılaştırma).
