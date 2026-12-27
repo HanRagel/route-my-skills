@@ -22,3 +22,8 @@ data/skillret/
 *.onnx_data
 *.safetensors
 *.gguf
+
+# packaging
+*.egg-info/
+build/
+dist/
