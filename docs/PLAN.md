@@ -267,6 +267,21 @@ Gerekçe, 15 çağrılık deneme turunda görülen düzenek hatalarıdır (`GUNL
 Kabul ölçütü: tanı çağrılarında `system/init` olayında katalog skill'leri görünmeli; kişisel skill, eklenti,
 hook ya da MCP sunucusu görünmemeli. Bu sağlanmazsa kapı deneyi başlamaz.
 
+**Sapma 2: katman tasarımı** (2026-12-27; kapı deneyinden önce, tanı (c) bulgusuna dayanarak). Devam ve dur
+ölçütleri, istatistik ve eşikler **değişmedi**.
+- **Önce:** hedef skill'lerin yaklaşık yarısının açıklaması düşmüş olacaktı; sonuçlar "açıklama var" ve
+  "açıklama düştü" katmanlarında ayrı raporlanacaktı.
+- **Sonra:** katman ayrımı kaldırıldı. Katalog 400 skill'de kalıyor ve tek koşul tanımlanıyor:
+  **"açıklamalar kısaltılmış"**. Sonuçlar tek grup olarak raporlanır.
+- **Gerekçe:** tanı (b)'de liste bütçeyi aşıyordu (`414 skills, 99676 chars > 30000 budget — descriptions will
+  be truncated`). Tanı (c)'de alfabeye yayılmış 12 skill'in hepsinde listede açıklamanın yalnızca ilk 21–34
+  karakteri vardı; 21 karakterlik tek açıklama tam çıktı. Bu boyutta "açıklama var" ve "açıklama düştü"
+  katmanları oluşmuyor.
+- **Çekince:** kısalma bulgusu modelin kendi listesini aktarmasına dayanıyor, yani dolaylı bir ölçüm. Resmî belge
+  ise bütçe aşılınca açıklamaların düşürüldüğünü söylüyor ("drops descriptions starting with the skills you
+  invoke least"). Debug uyarısı "truncated" diyor. İki kaynak çelişiyor; gözlenen davranış raporda belgeyle
+  birlikte verilir.
+
 **Not 1: istek seçimi** (kapı deneyinden önce eklendi; karar ölçütleri değişmedi)
 - Kapı istekleri **komut çalıştırmayı gerektirmeyen** görevlerden seçilir: açıklama, plan, yanıtta kod ya da
   metin üretme, var olan dosyaları okuma.
@@ -293,7 +308,7 @@ hook ya da MCP sunucusu görünmemeli. Bu sağlanmazsa kapı deneyi başlamaz.
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.
 - **Liste bütçesini aşacak boyutta** olur; boyut deneme turunda debug kaydındaki bütçe uyarısıyla doğrulanır.
-- Kapı isteklerinin hedef skill'lerinin **bir kısmının açıklaması düşmüş** olmalı (hedef: yaklaşık yarısı).
+- (Sapma 2 ile kaldırıldı.) ~~Kapı isteklerinin hedef skill'lerinin **bir kısmının açıklaması düşmüş** olmalı (hedef: yaklaşık yarısı).~~
   Hangi açıklamaların düştüğü çalıştırmadan önce belirlenip kaydedilir. Sonuçlar "açıklama var" ve
   "açıklama düştü" katmanlarında ayrı raporlanır.
 - **Yalıtım** (ilk ön kayıt; Sapma 1 ile değişti, yukarıdaki tabloya bakın):
