@@ -159,3 +159,45 @@ olarak yazıldı). Library'nin gerçek kurulumda proje dışında olacağı ve b
 
 **Sonraki adım:** kullanıcıdan tanı sonrası `/usage` değeri alınacak. Katman tasarımı, library izni denemesi
 (2 çağrı), yeni deneme turu ve kapı deneyi (90 çağrı) için onay beklenecek.
+
+## 2026-12-27 — Oturum 7: Sapma 2, okuma izni denemesi, ikinci deneme turu, kapı hazırlığı
+
+**Kullanım:** kullanıcının bildirdiği haftalık `/usage` turdan önce %62. Turdan sonraki değer soruldu.
+
+**Sapma 2** (`bf915d2`): katman ayrımı bırakıldı; 400 skill, tek koşul "açıklamalar kısaltılmış".
+
+**Okuma izni denemesi** (2 çağrı; özet `experiments/phase0/results/perm_summary.json`)
+- Library `C:\rms-phase0\library`, iki projenin de dışında. İstek Türkçe, hedef `logseq-outline`.
+- Kural olmadan: okuma reddedildi (`permission_denials` 1), skill yüklenmedi.
+- `Read(//c/rms-phase0/library/**)` kuralıyla: okuma izin istenmeden yapıldı, skill yüklendi.
+- Kural çalıştığı için C koşulunda library proje dışına alındı (PLAN §5.0 Sapma 3). Kural izinler eşit kalsın
+  diye A, B ve C'nin hepsinde var.
+- CLI'nın bildirdiği API karşılığı maliyet $0,12.
+
+**İkinci deneme turu** (3 istek × 3 koşul = 9 çağrı; kapıya katılmadı; özet `results/pilot2_summary.json`)
+
+| İstek | Hedef | A | B | C |
+|---|---|---|---|---|
+| q1 (tr) | citation-format | Skill aracı ✔ | Skill aracı ✔ | yüklenmedi ✘ (cevabı doğrudan verdi) |
+| q2 (en) | pre-mortem | Skill aracı ✔ | Skill aracı ✔ | Read, library ✔ |
+| q3 (tr) | inclusive-names | Skill aracı ✔ | Skill aracı ✔ | Read, library ✔ |
+
+- Her çağrıda: A ve B'de 400/400 katalog skill'i listede, C'de 0; kişisel skill (`user: 0`), kişisel eklenti,
+  MCP sunucusu ya da bilinmeyen skill yok. Hook çıktısı B ve C'nin hepsinde debug kaydında ayrıştırıldı
+  (`Hook UserPromptSubmit ... success` ve öneri metni); A'da hook yok. İzin reddi yok.
+- Bu üç istekte A zaten 3/3; kısaltılmış açıklamalara rağmen yerel liste yetti. Kapıda tavan etkisi riski var
+  (ön kayıttaki A ≥ %70 bildirimi bunun için).
+- 9 çağrının CLI'nın bildirdiği API karşılığı maliyeti $1,37 (model `claude-opus-5-5`).
+
+**Kapı hazırlığı (çalıştırılmadı)**
+- `experiments/phase0/gate_prompts.json`: 30 istek (15 Türkçe, 15 İngilizce), her biri farklı bir hedef skill,
+  komut gerektirmiyor. Claude yazdı; kullanıcının 50 isteğinden ayrı.
+- `check_prompts.py`: istek skill adını ya da açıklamasından herhangi bir 3 kelimelik diziyi içermiyor;
+  hedefler katalogda ve deneme turlarıyla çakışmıyor. Sonuç: geçti.
+- `analyse_gate.py`: ön kayıttaki istatistik (kesin McNemar, Holm, Newcombe yöntem 10 %97,5, +15 puan,
+  üç sonuç, tavan bildirimi). `tests/test_analyse_gate.py`: 9 test geçti (pytest, sentetik veri).
+- `run_calls.py` (genel çalıştırıcı, plan `perm`/`pilot2`/`gate`), `check_runs.py` (çağrı başı kontroller).
+- `gate_manifest.json`: katalog adlarının ve kapı dosyalarının SHA-256 özetleri.
+
+**Sonraki adım:** kullanıcıdan turdan sonraki `/usage` değeri alınacak. Kapı deneyi (90 çağrı), yanlış öneri
+yoklaması ve dinamik bağlama denemesi için onay beklenecek.

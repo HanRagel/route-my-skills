@@ -1,0 +1,58 @@
+[
+ {
+  "id": "t1",
+  "cond": "C",
+  "target": "logseq-outline",
+  "success": true,
+  "loads": [
+   {
+    "via": "Read",
+    "skill": "logseq-outline",
+    "where": "library",
+    "error": false
+   }
+  ],
+  "catalog_listed": 0,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": true,
+  "hook_parsed": true,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 2,
+  "cost_usd": 0.053329600000000005,
+  "output_tokens": 446,
+  "is_error": false
+ },
+ {
+  "id": "t1",
+  "cond": "C_norule",
+  "target": "logseq-outline",
+  "success": false,
+  "loads": [
+   {
+    "via": "Read",
+    "skill": "logseq-outline",
+    "where": "library",
+    "error": true
+   }
+  ],
+  "catalog_listed": 0,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": true,
+  "hook_parsed": true,
+  "permission_denials": 1,
+  "model": "claude-opus-5-5",
+  "num_turns": 2,
+  "cost_usd": 0.0669072,
+  "output_tokens": 395,
+  "is_error": false
+ }
+]

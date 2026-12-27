@@ -290,8 +290,8 @@ hook ya da MCP sunucusu görünmemeli. Bu sağlanmazsa kapı deneyi başlamaz.
   Kapı sonucu bu tür isteklere genellenmez; raporda ayrıca yazılır.
 
 **Not 2: library klasörünün konumu ve okuma izni** (kapı deneyinden önce eklendi)
-- Kapı deneyinde library, izinlerin üç koşulda aynı kalması için C projesinin **içinde** duruyor. Gerçek
-  kurulumda ise proje **dışında** olacak (ör. `~/.route-my-skills/library/`).
+- ~~Kapı deneyinde library, izinlerin üç koşulda aynı kalması için C projesinin **içinde** duruyor.~~ (Sapma 3
+  ile değişti: library proje dışında.) Gerçek kurulumda da proje **dışında** olacak (ör. `~/.route-my-skills/library/`).
 - Claude Code çalışma dizini dışındaki dosyaları okumak için izin ister. `-p` modunda bu istek reddedilir;
   etkileşimli modda kullanıcıya sorulur.
 - **Kurulumda ayar:** `rms install`, kullanıcı ayarlarına (`~/.claude/settings.json`) yalnızca o klasörü kapsayan
@@ -304,6 +304,22 @@ hook ya da MCP sunucusu görünmemeli. Bu sağlanmazsa kapı deneyi başlamaz.
   - (ii) `--settings` içinde okuma kuralıyla: okumanın izinsiz yapıldığı beklenir.
 
   Sonuç, kapı deneyindeki "library proje içinde" düzeneğinin gerçek kuruluma ne kadar benzediğini gösterir.
+
+**Sapma 3: library proje dışına alındı** (2026-12-27; kapı deneyinden önce, okuma izni denemesine dayanarak).
+Devam ve dur ölçütleri değişmedi.
+- **Deneme sonucu (2 çağrı, `C:\rms-phase0\library`, iki projenin de dışında):**
+  - (i) kural olmadan: model library'deki `SKILL.md`'yi okumaya çalıştı, okuma **reddedildi**
+    ("you haven't granted it yet"; `permission_denials` içinde 1 kayıt). Skill yüklenmedi.
+  - (ii) `--settings` içinde `permissions.allow: ["Read(//c/rms-phase0/library/**)"]` ile: okuma **izin
+    istenmeden yapıldı**, skill yüklendi, red yok.
+  - Windows yolunun `//c/...` biçimi böylece doğrulandı. `~` biçimi (gerçek kurulum) ayrıca denenmedi.
+- **Değişiklik:** C koşulunda library artık iki projenin de dışında (`C:\rms-phase0\library`), çünkü gerçek
+  kullanım böyle olacak. Okuma kuralı, izinler üç koşulda aynı kalsın diye **A, B ve C'nin hepsinin** ayar
+  dosyasına eklenir. A ve B'de bu klasöre işaret eden bir şey olmadığından etkisi beklenmez.
+- **Bilinen fark:** kural yalnızca `--settings` ile verildi; `rms install`'ın kullanıcı ayarlarına yazacağı
+  kural bu deneyde sınanmadı.
+- Kapı düzeneği, istekleri, analiz betiği ve dosya özetleri (SHA-256) `experiments/phase0/gate_manifest.json`
+  içinde kayıtlı. Çalıştırma anında bir özet farklıysa bu bir sapma olarak raporlanır.
 
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.

@@ -1,0 +1,241 @@
+[
+ {
+  "id": "q1",
+  "cond": "A",
+  "target": "citation-format",
+  "success": true,
+  "loads": [
+   {
+    "via": "Skill",
+    "skill": "citation-format",
+    "error": false
+   }
+  ],
+  "catalog_listed": 400,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": false,
+  "hook_parsed": false,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 3,
+  "cost_usd": 0.17306339999999998,
+  "output_tokens": 1540,
+  "is_error": false
+ },
+ {
+  "id": "q1",
+  "cond": "B",
+  "target": "citation-format",
+  "success": true,
+  "loads": [
+   {
+    "via": "Skill",
+    "skill": "citation-format",
+    "error": false
+   }
+  ],
+  "catalog_listed": 400,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": true,
+  "hook_parsed": true,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 3,
+  "cost_usd": 0.17138559999999997,
+  "output_tokens": 1514,
+  "is_error": false
+ },
+ {
+  "id": "q1",
+  "cond": "C",
+  "target": "citation-format",
+  "success": false,
+  "loads": [],
+  "catalog_listed": 0,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": true,
+  "hook_parsed": true,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 1,
+  "cost_usd": 0.06902440000000001,
+  "output_tokens": 1494,
+  "is_error": false
+ },
+ {
+  "id": "q2",
+  "cond": "A",
+  "target": "pre-mortem",
+  "success": true,
+  "loads": [
+   {
+    "via": "Skill",
+    "skill": "pre-mortem",
+    "error": false
+   }
+  ],
+  "catalog_listed": 400,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": false,
+  "hook_parsed": false,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 3,
+  "cost_usd": 0.1944314,
+  "output_tokens": 2753,
+  "is_error": false
+ },
+ {
+  "id": "q2",
+  "cond": "B",
+  "target": "pre-mortem",
+  "success": true,
+  "loads": [
+   {
+    "via": "Skill",
+    "skill": "pre-mortem",
+    "error": false
+   }
+  ],
+  "catalog_listed": 400,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": true,
+  "hook_parsed": true,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 3,
+  "cost_usd": 0.18791980000000003,
+  "output_tokens": 2556,
+  "is_error": false
+ },
+ {
+  "id": "q2",
+  "cond": "C",
+  "target": "pre-mortem",
+  "success": true,
+  "loads": [
+   {
+    "via": "Read",
+    "skill": "pre-mortem",
+    "where": "library",
+    "error": false
+   }
+  ],
+  "catalog_listed": 0,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": true,
+  "hook_parsed": true,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 3,
+  "cost_usd": 0.1310902,
+  "output_tokens": 2387,
+  "is_error": false
+ },
+ {
+  "id": "q3",
+  "cond": "A",
+  "target": "inclusive-names",
+  "success": true,
+  "loads": [
+   {
+    "via": "Skill",
+    "skill": "inclusive-names",
+    "error": false
+   }
+  ],
+  "catalog_listed": 400,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": false,
+  "hook_parsed": false,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 3,
+  "cost_usd": 0.1747726,
+  "output_tokens": 2640,
+  "is_error": false
+ },
+ {
+  "id": "q3",
+  "cond": "B",
+  "target": "inclusive-names",
+  "success": true,
+  "loads": [
+   {
+    "via": "Skill",
+    "skill": "inclusive-names",
+    "error": false
+   }
+  ],
+  "catalog_listed": 400,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": true,
+  "hook_parsed": true,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 3,
+  "cost_usd": 0.1765554,
+  "output_tokens": 2843,
+  "is_error": false
+ },
+ {
+  "id": "q3",
+  "cond": "C",
+  "target": "inclusive-names",
+  "success": true,
+  "loads": [
+   {
+    "via": "Read",
+    "skill": "inclusive-names",
+    "where": "library",
+    "error": false
+   }
+  ],
+  "catalog_listed": 0,
+  "listing_as_expected": true,
+  "leak_unknown_skills": [],
+  "leak_user_skills": 0,
+  "leak_plugins": [],
+  "leak_mcp": [],
+  "hook_expected": true,
+  "hook_parsed": true,
+  "permission_denials": 0,
+  "model": "claude-opus-5-5",
+  "num_turns": 2,
+  "cost_usd": 0.0924526,
+  "output_tokens": 1765,
+  "is_error": false
+ }
+]

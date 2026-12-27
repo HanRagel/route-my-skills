@@ -1,0 +1,9 @@
+{
+  "note": "Phase 0, second pilot: one permission-trial prompt (2 calls: without and with the read rule) and 3 pilot prompts x 3 conditions (9 calls). None needs a command to answer. Excluded from the gate; not used as gate prompts. Written by Claude.",
+  "perm_trial": {"id": "t1", "lang": "tr", "target": "logseq-outline", "text": "Haftalık toplantı notlarımı Logseq'e yapıştırabileceğim iç içe madde listesine çevir: proje iki hafta gecikti, tasarım ekibi yeni logo önerdi, bütçe onayı cuma günü."},
+  "prompts": [
+    {"id": "q1", "lang": "tr", "target": "citation-format", "text": "Makalemi bir dergiye gönderiyorum; şu üç kaynağı Chicago stiline çevir: Smith J. 2020, Deep Learning Basics, MIT Press; Yılmaz A., Kaya B. 2019, Türk Dili Dergisi 12(3) 45-60; Lee K. 2021, arXiv:2101.00001."},
+    {"id": "q2", "lang": "en", "target": "pre-mortem", "text": "We launch the new pricing page in four weeks. Pretend it is three months later and the launch was a disaster: what went wrong, and what should we do now to avoid it?"},
+    {"id": "q3", "lang": "tr", "target": "inclusive-names", "text": "Kayıt formumuzu denemek için farklı ülkelerden, kısa ve uzun, kesme işaretli ya da tek kelimelik 15 kişi adından oluşan bir liste hazırla."}
+  ]
+}
