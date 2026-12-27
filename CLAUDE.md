@@ -1,0 +1,28 @@
+# route-my-skills: proje kuralları
+
+Claude Code ve Claude masaüstü için açık kaynak, yerel ve hızlı skill yönlendirici.
+Yol haritası: `docs/PLAN.md` · Rakip analizi: `docs/RESEARCH.md` · Oturum günlüğü: `docs/GUNLUK.md`
+
+## Oturum başında
+1. `docs/GUNLUK.md` dosyasının son girdisini oku ve "Sonraki adım" kısmından devam et.
+2. `docs/PLAN.md` dosyasında hangi aşamada olduğunu kontrol et.
+
+## Oturum sonunda
+`docs/GUNLUK.md` dosyasına tarihli bir girdi ekle: ne yapıldı, ölçülen sayılar, kararlar, sonraki adım.
+PLAN.md'de değişen kararları güncelle.
+
+## Kurallar
+- **Önce ölçüm, sonra iyileştirme.** Sayı uydurma. Ölçülmemiş bir sonucu "ölçülecek" diye işaretle.
+- **Kilitli test seti** (`data/queries/test*`) ayar ya da eşik seçimi için kullanılmaz. Ayar yalnızca `dev` ile yapılır.
+- README İngilizce, ayrıca kısa bir Türkçe özet içerir. Kod, yorumlar ve değişken adları İngilizce. `docs/` içindeki
+  planlama belgeleri Türkçe olabilir.
+- Az bağımlılık. Hook yolunda yalnızca stdlib ve numpy kullanılır. Çalışma anında internet gerekmez.
+- Windows, macOS ve Linux desteklenir. Yollar için `pathlib` kullan, shell'e özgü varsayımlardan kaçın.
+- Katalog verisinde lisansa uy: yalnızca yeniden dağıtıma izin veren lisanslar; kaynak ve commit SHA'sını kaydet.
+- Sırları (API anahtarı vb.) asla depoya yazma. Anahtarlar yalnızca ortam değişkeninden okunur.
+- Testler pytest ile yazılır. Lisans MIT.
+
+## Git
+- Kimlik: `Gökhan Rauf Yangel <HanRagel@users.noreply.github.com>` (yerel repo config'inde ayarlı).
+- Her commit `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` satırıyla biter.
+- Doğrudan `main` dalına gönderilebilir.
