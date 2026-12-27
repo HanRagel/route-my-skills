@@ -15,8 +15,8 @@ def cmd_index(args):
     print(f"indexed {rep.indexed} skills from {len(roots)} folder(s) in {time.perf_counter() - t:.2f}s -> {args.index}")
     for path, reason in rep.skipped:
         print(f"skipped (frontmatter error): {path}: {reason}", file=sys.stderr)
-    for name, kept, ignored in rep.duplicates:
-        print(f"duplicate name {name!r}: kept {kept}, ignored {ignored}", file=sys.stderr)
+    for name, kept, lost in rep.shadowed:
+        print(f"shadowed: {name!r} at {lost} (Claude Code uses {kept})", file=sys.stderr)
     for path, msg in rep.warnings:
         print(f"warning: {path}: {msg}", file=sys.stderr)
     if rep.skipped:
@@ -44,7 +44,8 @@ def main(argv=None):
     ap.add_argument("--index", default=str(default_index_path()), help="index file (default: %(default)s)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     pi = sub.add_parser("index", help="index skill folders")
-    pi.add_argument("skills", nargs="*", help="skill folders (default: ~/.claude/skills and ./.claude/skills)")
+    pi.add_argument("skills", nargs="*", help="skill folders, first wins on a name clash "
+                    "(default: managed, ~/.claude/skills, then .claude/skills from here up to the git root)")
     pr = sub.add_parser("route", help="show the best skills for a request")
     pr.add_argument("query")
     pr.add_argument("-k", type=int, default=5)

@@ -29,9 +29,20 @@ def test_route_without_index(tmp_path, capsys):
     assert "run `rms index` first" in capsys.readouterr().err
 
 
-def test_duplicate_names_are_reported(tmp_path, capsys):
+def test_first_folder_wins_and_shadowed_is_reported(tmp_path, capsys):
     a, b = tmp_path / "a", tmp_path / "b"
     write(a, "same", "first")
     write(b, "same", "second")
     main(["--index", str(tmp_path / "i.json"), "index", str(a), str(b)])
-    assert "duplicate name 'same'" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "shadowed: 'same'" in err and str(b) in err
+
+
+def test_personal_beats_project_whatever_the_order(tmp_path):
+    from route_my_skills.index import SkillIndex
+    personal, project = tmp_path / "home", tmp_path / "proj"
+    write(project, "deploy", "project version")
+    write(personal, "deploy", "personal version")
+    idx, rep = SkillIndex.build([(project, "project"), (personal, "personal")])
+    assert [e["description"] for e in idx.entries] == ["personal version"]
+    assert rep.shadowed[0][2].startswith(str(project))

@@ -3,11 +3,17 @@
 A skill is a directory with a SKILL.md file. Skill roots are scanned one level deep (`<root>/<name>/SKILL.md`),
 as Claude Code does. Skills whose frontmatter cannot be parsed are not indexed; they are returned in
 `IndexReport.skipped` with the reason, so the caller can show them.
+
+Same-name skills follow Claude Code's documented precedence (code.claude.com/docs/en/skills, "Resolve skills
+that share a name", read 2026-12-28): enterprise over personal, personal over project. Among other folders
+(like `--add-dir`), the folder given first wins. The losing skills are reported in `IndexReport.shadowed`.
+Nested project skills, plugin skills (`plugin:skill`) and prefixed added-directory names are not modelled yet.
 """
 from __future__ import annotations
 
 import json
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -18,9 +24,28 @@ from .text import tokens
 INDEX_VERSION = 1
 
 
+LEVEL_RANK = {"enterprise": 0, "personal": 1, "project": 2, "other": 3}
+
+
+def managed_skills_dir():
+    """Managed (enterprise) skills folder. The Windows path is the one Claude Code 2.1.358 logs; the macOS and
+    Linux paths follow the documented managed-settings folders."""
+    if sys.platform == "win32":
+        return Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "ClaudeCode" / ".claude" / "skills"
+    if sys.platform == "darwin":
+        return Path("/Library/Application Support/ClaudeCode/.claude/skills")
+    return Path("/etc/claude-code/.claude/skills")
+
+
 def default_roots(cwd=None):
-    cwd = Path(cwd or Path.cwd())
-    return [Path.home() / ".claude" / "skills", cwd / ".claude" / "skills"]
+    """[(folder, level)]: managed, personal, then project folders from cwd up to the git root."""
+    cwd = Path(cwd or Path.cwd()).resolve()
+    roots = [(managed_skills_dir(), "enterprise"), (Path.home() / ".claude" / "skills", "personal")]
+    for d in [cwd, *cwd.parents]:
+        roots.append((d / ".claude" / "skills", "project"))
+        if (d / ".git").exists():
+            break
+    return roots
 
 
 def default_index_path():
@@ -32,7 +57,7 @@ def default_index_path():
 class IndexReport:
     indexed: int = 0
     skipped: list = field(default_factory=list)  # (path, reason)
-    duplicates: list = field(default_factory=list)  # (name, kept path, ignored path)
+    shadowed: list = field(default_factory=list)  # (name, winning path, shadowed path)
     warnings: list = field(default_factory=list)  # (path, message)
 
 
@@ -48,9 +73,10 @@ class SkillIndex:
 
     @classmethod
     def build(cls, roots):
-        idx, report, seen = cls(), IndexReport(), {}
-        for root in roots:
-            root = Path(root)
+        """roots: folders or (folder, level) pairs; level is enterprise, personal, project or other."""
+        idx, report, best = cls(), IndexReport(), {}
+        pairs = [(Path(r), "other") if not isinstance(r, tuple) else (Path(r[0]), r[1]) for r in roots]
+        for order, (root, level) in enumerate(pairs):
             if not root.is_dir():
                 continue
             for md in sorted(root.glob("*/SKILL.md")):
@@ -59,14 +85,19 @@ class SkillIndex:
                 except SkillParseError as e:
                     report.skipped.append((str(md), e.reason if not e.line else f"line {e.line}: {e.reason}"))
                     continue
-                if skill.name in seen:
-                    report.duplicates.append((skill.name, seen[skill.name], str(md)))
-                    continue
-                seen[skill.name] = str(md)
-                report.warnings += [(str(md), w) for w in skill.warnings]
-                idx.model.add(skill_fields(skill))
-                idx.entries.append({"name": skill.name, "description": skill.description, "path": str(md)})
-                report.indexed += 1
+                rank = (LEVEL_RANK[level], order)
+                old = best.get(skill.name)
+                if old is None or rank < old[0]:
+                    if old is not None:
+                        report.shadowed.append((skill.name, str(md), str(old[1].path)))
+                    best[skill.name] = (rank, skill)
+                else:
+                    report.shadowed.append((skill.name, str(old[1].path), str(md)))
+        for _, skill in sorted(best.values(), key=lambda v: (v[0], v[1].name)):
+            report.warnings += [(str(skill.path), w) for w in skill.warnings]
+            idx.model.add(skill_fields(skill))
+            idx.entries.append({"name": skill.name, "description": skill.description, "path": str(skill.path)})
+            report.indexed += 1
         return idx, report
 
     def route(self, query, k=5):
