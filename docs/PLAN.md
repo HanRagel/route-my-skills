@@ -1,12 +1,14 @@
 # route-my-skills: Tasarım ve Yol Haritası
 
-Durum: **taslak v2, onay bekliyor** (2026-12-27). Kaynaklar ve alıntılar `docs/RESEARCH.md` dosyasında.
+Durum: **v2.1: yalnızca Aşama 0 onaylandı** (2026-12-27). Sonraki aşamalar kapı sonucundan sonra konuşulacak. Kaynaklar ve alıntılar `docs/RESEARCH.md` dosyasında.
 
 ## 0. Verilen kararlar
 - Dil: **Python** (onaylandı).
 - Library modu: skill'ler **ayrı bir klasörde** tutulacak (onaylandı).
 - `claude -p` yalnızca küçük deneylerde kullanılacak. Her seferinde istek sayısı kullanıcıya söylenip **onay alınacak**.
-- Kullanıcı **50 test isteği** yazacak. Bunlar kilitli son test setine girer ve ayar için kullanılmaz.
+- Kullanıcı **50 test isteği** yazacak (**25 Türkçe, 25 İngilizce**). Bunlar kilitli son test setine girer ve ayar için
+  kullanılmaz. Örnek skill listesini ben hazırlarım, istekleri yazmam.
+- `claude -p`: Aşama 0 deneme turu için **15 çağrı onaylandı**. 90 çağrılık kapı deneyi ayrıca onaya sunulacak.
 
 ## 1. Durum değerlendirmesi: farkımız nerede kaldı?
 
@@ -46,8 +48,8 @@ Hâlâ açık ve katkı yapabileceğimiz alanlar (ayrıntısı RESEARCH §3):
 - **Token kazancı varsaydığımızdan küçük olabilir.** Yerel listede açıklamalar bağlam penceresinin %1'iyle
   sınırlı, yani maliyet bir yerde düzleşiyor. Büyük kataloglarda maliyeti asıl adlar oluşturuyor, çünkü adlar
   her zaman listede. Varsayılan ayarlarda asıl kazanç token değil, kalite olabilir. §4.5'teki eğri bunu gösterecek.
-- **30 istekle yalnızca büyük etkiler görülebilir.** 30 istekte eşleştirilmiş ikili sonuçlar ve McNemar testi,
-  kabaca 20–25 puanlık bir farkı yakalayabilir. Kapı ölçütü buna göre konuldu (§5).
+- **30 istekle yalnızca büyük etkiler görülebilir.** Tek karşılaştırmada kesin McNemar için en az 6-0 uyumsuz çift
+  (+20 puan) gerekir. Holm düzeltmesi ve iki bakışla bu sınır yaklaşık +23–27 puana çıkar (§5.0).
 - **SkillRet kod lisansı doğrulanamadı.** `LICENSE` dosyası 404 veriyor; yalnızca README ve rozette Apache-2.0
   yazıyor. Veri lisansı veri kartında açık. Kodlarını kullanmayacağız, yalnızca veriyi indireceğiz.
 
@@ -219,28 +221,92 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
 
 | Aşama | İçerik | Çıkış ölçütü |
 |---|---|---|
-| **0. Keşif ve devam/dur kapısı** | (a) Windows'ta hook soğuk başlatma süresi ve aday embedding modellerinin CPU gecikmesi. (b) `Read` ve dinamik bağlama davranışı. (c) **Benimseme deneyi** (aşağıda). | Kapı sonucu `GUNLUK.md`'de; mod ve model kararı verilmiş |
+| **0. Keşif ve devam/dur kapısı** | §5.0: ölçümler, 15 çağrılık deneme, ön kayıtlı kapı deneyi, dinamik bağlama denemesi | Devam, dur ya da belirsiz sonucu `GUNLUK.md`'de |
 | **1. MVP** | Ayrıştırıcı, artımlı indeks, BM25F + embedding + RRF, `rms index` ve `rms route`, pytest. Ayar yalnızca train havuzunda. | Testler geçiyor; SkillRet BM25 sayısı yeniden üretilmiş |
 | **2. Benchmark** | §4.1–4.6: eklenti setleri, taban çizgileri, güven aralıkları, gövde deneyi, oturum token eğrisi. | Kilitli setlerde rapor |
 | **3. Hook entegrasyonu** | `rms install`, Aşama 0'da seçilen modlar, tekrar önermeme kuralı, takip mesajları, kullanım sayacı. Uçtan uca tekrar ölçüm (onaylı). | Benimseme oranı güven aralığıyla raporlanmış |
 | **4. MCP yedeği** | `search_skills(query, k)` | Claude Code ve masaüstünde çalışıyor |
 | **5. Yayın** | README (EN + TR özet; rakip karşılaştırması dürüst), CI, MIT, PyPI ve eklenti pazarı, depo public | Temiz bir makinede tek komutla kurulum |
 
-**Aşama 0 benimseme deneyi**
-- Katalog: SkillRet train havuzundan 300 skill, geçici bir test projesine kurulur. Bu boyutta listeleme bütçesi
-  aşılır, yani gerçekçi bir baskı durumudur.
-  - Kişisel skill'lerin karışmaması için yalıtım yöntemi önce doğrulanacak.
-- İstekler: train havuzundaki skill'lerden türetilmiş **30 kısa istek**. Senin 50 isteğine dokunulmaz.
-- Koşullar, her istek her koşulda bir kez:
-  - A: yerel liste, hook yok
-  - B: A + assist hook
-  - C: library + hook
-  - Toplam **90 `claude -p` çağrısı**. Başlamadan önce bu sayıyı sana söyleyip onay alacağım.
-- Ölçüm: doğru skill yüklendi mi? Yani Skill aracı çağrıldı ya da doğru `SKILL.md` okundu mu
-  (stream-json'dan otomatik çıkarılır).
-- **Devam ölçütü:** B ile A arasındaki fark **≥ +15 puan ve tek yönlü kesin McNemar p < 0,05** olmalı.
-  C, A'dan kötü olmamalı.
-- **Dur ölçütü:** B − A < +15 puan ya da anlamlı değil → tasarım değişir (§5.1). Sonuç ne olursa olsun yayınlanır.
+### 5.0 Aşama 0 (yalnızca bu aşama onaylandı; sonraki aşamalar kapı sonucundan sonra konuşulacak)
+
+**Sıra**
+1. `claude -p` gerektirmeyen ölçümler:
+   - Windows'ta hook başlatma süresi.
+   - Embedding adaylarının CPU gecikmesi, yükleme süresi ve belleği.
+2. **Deneme turu:** 5 istek × 3 koşul (A, B, C) = **15 çağrı** (onaylandı). Amaç düzeneği doğrulamaktır:
+   yalıtım, bütçe aşımı, yükleme tespiti. **Sonuçları kapı hesabına katılmaz.**
+3. Kullanıcıya abonelik kotasından ne kadar gittiği sorulur, **ardından durulur**.
+4. Kapı deneyi (90 çağrı) ve isteğe bağlı ek denemeler (yanlış öneri, dinamik bağlama) için **ayrı onay** alınır.
+
+**Ön kayıt.** Aşağıdaki ölçütler, istek listesi ve analiz betiği kapı deneyinden önce commit'lenir ve deneyden
+sonra değiştirilmez. Sapma olursa raporda ayrıca yazılır.
+
+**Test kataloğu**
+- SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.
+- **Liste bütçesini aşacak boyutta** olur; boyut deneme turunda debug kaydındaki bütçe uyarısıyla doğrulanır.
+- Kapı isteklerinin hedef skill'lerinin **bir kısmının açıklaması düşmüş** olmalı (hedef: yaklaşık yarısı).
+  Hangi açıklamaların düştüğü çalıştırmadan önce belirlenip kaydedilir. Sonuçlar "açıklama var" ve
+  "açıklama düştü" katmanlarında ayrı raporlanır.
+- **Yalıtım:**
+  - `--restricted` (kullanıcı ve proje ayar dosyaları yok sayılır, Bash ve diğer komut çalıştıran araçlar kapalı)
+  - `--strict-mcp-config`
+  - hook'lar yalnızca `--settings` ile verilir
+  - `--disallowedTools Write Edit NotebookEdit`
+  - `--no-session-persistence`
+
+  Listede gerçekte hangi skill'lerin olduğu `system/init` olayından kaydedilir. Kişisel ya da eklenti
+  skill'i sızarsa raporda yazılır.
+
+**Koşullar** (her istek her koşulda bir kez; aynı model; model adı kaydedilir)
+- **A:** yerel liste, hook yok.
+- **B (assist):** A + hook.
+- **C (library):** skill'ler Claude Code klasörlerinin dışında ayrı bir klasörde durur; hook ad, özet ve
+  `SKILL.md` yolunu verir.
+
+**Öneri doğruluğu ile benimseme ayrı ölçülür.**
+- Kapı deneyinde öneriler **elle doğru verilir** (oracle). Hook, doğru skill'i 1. sırada, aynı katalogdan en
+  yakın 2 komşuyla birlikte, olgu cümlesi biçiminde ekler. Böylece kapı **yalnızca benimsemeyi** ölçer.
+- Router'ın doğru skill'i önerip önermediği (öneri doğruluğu) Aşama 2'de, model çağrısı olmadan ayrıca ölçülür.
+- **Yanlış öneri denemesi** (betimsel, kapıya girmez): 5 istekte hook yalnızca makul ama yanlış 3 skill önerir.
+  Model önerilen yanlış skill'i yüklüyor mu, yoksa doğrusunu mu buluyor? 5 çağrı, ayrı onayla.
+
+**Ölçüm**
+- Başarı: çalıştırma sırasında doğru skill yüklendi. Skill aracı o adla çağrıldıysa ya da o `SKILL.md` `Read`
+  ile okunduysa başarı sayılır; tespit stream-json'dan otomatik yapılır.
+- İkincil ölçümler: herhangi bir skill yüklendi mi, yanlış skill yüklendi mi.
+
+**İstatistik ve üç sonuç**
+- İki karşılaştırma yapılır: B ve A, C ve A. Eşleştirilmiş ikili sonuçlar iki yönlü kesin McNemar testiyle sınanır.
+- **Çoklu karşılaştırma:** Holm düzeltmesi.
+- **İki bakış:** n=30'da aile α = 0,025; örnek büyütülürse n=60'ta aile α = 0,025 (toplam 0,05, bakışlar
+  arası Bonferroni).
+- Güven aralıkları: eşleştirilmiş fark için Newcombe (Wilson skor, yöntem 10), Bonferroni ile mod başına %97,5.
+- **Devam (moda özgü):** o modun Holm'a göre anlamlı olması **ve** gözlenen farkın ≥ +15 puan olması. Hangi mod
+  geçerse tasarım o modla sürer.
+- **Dur:** iki modun da güven aralığı üst sınırı < +15 puan. Yani anlamlı bir etki dışlanmış demektir.
+  Tasarım değişir (§5.1) ve sonuç yayınlanır.
+- **Belirsiz:** ne devam ne dur. Örneği 30 yeni istekle n=60'a büyütmek için **kullanıcıdan onay istenir**
+  (90 çağrı daha). Yeni istekler de önceden commit'lenir.
+- Gereken en küçük uyumsuz çift sayısı (karşı yönde 0 çift varken):
+
+  | Durum | Tek karşılaştırma, α 0,05 | Holm 1. sıra (α/4 = 0,0125) | Holm 2. sıra (α/2 = 0,025) |
+  |---|---|---|---|
+  | n=30, 1. bakış | 6-0 (+20 puan) | 8-0 (+26,7 puan) | 7-0 (+23,3 puan) |
+
+  Yani bu tasarımla n=30'da anlamlılık için en az yaklaşık **+23–27 puanlık** net fark gerekir. Daha küçük
+  etkiler "belirsiz" çıkar.
+- **Tavan ve taban etkisi:** A'nın başarısı ≥ %70 ise tavan etkisi olarak raporlanır, çünkü kazanılabilecek alan
+  < 30 puandır. A = %0 ise "açıklama düştü" katmanında modelin skill'i bulamadığı ayrıca not edilir.
+
+**Dinamik bağlama denemesi** (yalnızca geçici, git'li bir test projesinde; ayrı onayla, yaklaşık 6 çağrı)
+Kaydedilecekler:
+- **Aynı turda görünme:** hook'un kopyaladığı skill o turda çağrılabiliyor mu?
+- **git kirlenmesi:** `git status`; `.git/info/exclude` ile önlenebiliyor mu?
+- **Ad çakışması:** mevcut bir skill ile aynı adlı bir skill bağlanınca ne oluyor?
+- **Temizlik:** oturum sonunda bağlanan skill'ler siliniyor mu, çökme sonrası artık kalıyor mu?
+- **Önbelleğe etkisi:** iki turlu bir oturumda stream-json `usage` alanındaki `cache_creation` ve `cache_read`
+  değerleri. Liste değişince önbellek bozuluyor mu?
 
 ### 5.1 Kapı geçilemezse alternatifler
 1. **Dinamik bağlama:** öneri yerine skill'i yerel listeye anlık sokmak; model yerel seçim davranışını kullanır.
@@ -249,7 +315,6 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
 3. **Yalnızca benchmark:** projeyi ölçülmüş negatif sonuç ve Türkçe/çok turlu benchmark eklentisi olarak yayınlamak.
 
 ## 6. Senden beklenen
-- Bu taslağın onayı.
-- 50 isteğin kaçının Türkçe olacağı. İsteklerin hangi skill'ler için yazılacağını sana eval havuzundan bir
-  örnek liste olarak ben vereceğim.
-- Aşama 0'daki 90 çağrılık deney için onay: yalnızca o aşamaya gelince sorulacak.
+- Deneme turundan (15 çağrı) sonra: abonelik kotasından ne kadar gittiği.
+- Sonra ayrı onaylar: kapı deneyi (90 çağrı), yanlış öneri denemesi (5) ve dinamik bağlama denemesi (yaklaşık 6).
+- 50 istek: 25 Türkçe ve 25 İngilizce, senin yazımın. Örnek skill listesi `data/user_queries/SKILL_LIST.md` dosyasında.
