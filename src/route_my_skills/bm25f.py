@@ -19,6 +19,7 @@ class BM25F:
         self.lengths = []  # list of {field: int}
         self.df = Counter()
         self.postings = {}  # term -> list of doc ids
+        self.total_len = {f: 0 for f in self.fields}  # running sums, so the average length costs O(fields)
 
     def add(self, field_tokens):
         """field_tokens: {field: [tokens]}. Returns the document id."""
@@ -26,6 +27,8 @@ class BM25F:
         tfs = {f: Counter(field_tokens.get(f, [])) for f in self.fields}
         self.docs.append(tfs)
         self.lengths.append({f: sum(c.values()) for f, c in tfs.items()})
+        for f in self.fields:
+            self.total_len[f] += self.lengths[-1][f]
         for t in set().union(*tfs.values()):
             self.df[t] += 1
             self.postings.setdefault(t, []).append(doc_id)
@@ -33,7 +36,7 @@ class BM25F:
 
     def _avg(self):
         n = max(len(self.docs), 1)
-        return {f: (sum(l[f] for l in self.lengths) / n) or 1.0 for f in self.fields}
+        return {f: (self.total_len[f] / n) or 1.0 for f in self.fields}
 
     def scores(self, query_tokens):
         """Return {doc_id: score} for documents that share at least one term with the query."""
