@@ -142,3 +142,21 @@ sıralamaya hafif bir öncel (prior) olarak girer. Veri yalnızca yerelde kalır
 ## Dürüstlük notu
 Recall@5 ≥ %99 hedefi, birbirine çok benzeyen skill'lerin bulunduğu 1.000+ skill'lik bir katalogda iddialı.
 Hedef tutmazsa gerçek sayıyı ve hata analizini yayınlayacağız.
+
+## 7. Otomasyon (GitHub Actions)
+
+Actions, GitHub'ın kendi sunucularında çalışır: bilgisayar kapalıyken de işler ve Claude token'ı harcamaz.
+
+| İş | Durum | Ne bekliyor |
+|---|---|---|
+| Kaynak depoları izleme (`upstream-snapshot.yml`) | Kuruldu, her gece 01:17 (İstanbul) | — |
+| Testler | Henüz yok | Aşama 1: paket iskeleti ve ilk pytest testleri |
+| Benchmark | Henüz yok | Aşama 2: tek komutluk koşucu, katalog ve istek seti |
+
+- İzleme sonucu `main` dalına değil `upstream-data` dalına yazılır. Yalnızca `SKILL.md` yolları, içerik
+  hash'leri, commit SHA'sı ve lisans dosyalarının yolları tutulur; skill metni kopyalanmaz. Katalog toplayıcı
+  hangi skill'in değiştiğini buradan okuyabilir. İzlenen depolar `.github/upstream-sources.txt` dosyasındadır.
+- **Kota:** GitHub Free, private depolar için ayda 12 $ kullanım içerir. Linux dakikası 0,006 $ (≈ 2.000 dakika),
+  Windows 0,010 $, macOS 0,062 $. Bu yüzden testler her push'ta yalnızca Linux'ta, Windows ve macOS'ta ise
+  seyrek (ör. haftalık) çalışmalı. Public depolarda standart sunucular ücretsizdir.
+  Kaynak: https://docs.github.com/en/billing/concepts/product-billing/github-actions (2026-12-27).

@@ -1,0 +1,55 @@
+name: Upstream snapshot
+
+# Tracks new and changed skills in the upstream repositories without using any Claude tokens.
+# Results go to the `upstream-data` branch, so they never collide with work on `main`.
+on:
+  schedule:
+    - cron: "17 1 * * *" # before the 02:00 work window, and off the busy top of the hour
+      timezone: "Europe/Istanbul"
+  workflow_dispatch:
+  pull_request: # dry run: builds the snapshot but does not push it
+    paths:
+      - .github/workflows/upstream-snapshot.yml
+      - .github/scripts/snapshot-upstream.sh
+      - .github/upstream-sources.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-snapshot-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Open the data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git ls-remote --heads origin upstream-data)" ]; then
+            git fetch --depth 1 origin upstream-data
+            git worktree add -B upstream-data "$RUNNER_TEMP/data" FETCH_HEAD
+          else
+            git worktree add --orphan -b upstream-data "$RUNNER_TEMP/data"
+          fi
+
+      - name: Build the snapshot
+        id: snapshot
+        run: .github/scripts/snapshot-upstream.sh .github/upstream-sources.txt "$RUNNER_TEMP/data/upstream"
+
+      # Runs even if one repository failed, so the others are still saved.
+      - name: Publish changes
+        if: ${{ !cancelled() && steps.snapshot.outcome != 'skipped' && github.event_name != 'pull_request' }}
+        working-directory: ${{ runner.temp }}/data
+        run: |
+          git add upstream
+          if git diff --cached --quiet; then
+            echo "No upstream changes."
+          else
+            git commit --quiet -m "data: upstream snapshot $(TZ=Europe/Istanbul date +%F)"
+            git push origin upstream-data
+          fi

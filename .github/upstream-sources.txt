@@ -1,0 +1,6 @@
+# Public skill repositories tracked every night, one owner/repo per line.
+# Being listed here does not mean the licence allows redistribution.
+anthropics/skills
+obra/superpowers
+addyosmani/agent-skills
+ComposioHQ/awesome-claude-skills
