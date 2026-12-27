@@ -201,3 +201,52 @@ olarak yazıldı). Library'nin gerçek kurulumda proje dışında olacağı ve b
 
 **Sonraki adım:** kullanıcıdan turdan sonraki `/usage` değeri alınacak. Kapı deneyi (90 çağrı), yanlış öneri
 yoklaması ve dinamik bağlama denemesi için onay beklenecek.
+
+## 2026-12-27 — Oturum 8: Anasayfa temizliği (yalnızca not) ve ölçek yoklaması
+
+**Kullanım:** 11 çağrılık turdan (okuma izni ve ikinci deneme) sonra haftalık `/usage` %63 (önce %62).
+Ölçek yoklamasından sonraki değer soruldu.
+
+**Başka bir iş:** kullanıcının başka bir deposunda geçmiş temizliği yapıldı. Bu depoyla ilgisi yok; ayrıntı
+burada tutulmuyor.
+
+**Ölçek yoklaması** (keşif; kapıya katılmaz; PLAN §5.0'a çağrılardan önce yazıldı, `f458a84`)
+- Katalog: SkillRet train havuzundan 3.000 skill (tohum 20261227; 400'lük katalog bunun alt kümesi). 548 skill'in
+  frontmatter'ı temizlendi, 37'sinden `` !` `` satırları silindi.
+- İstekler: `experiments/phase0/scale_prompts.json`, 8 istek (4 Türkçe, 4 İngilizce), 4'ü zor (katalogda
+  TF-IDF benzerliği ≥ 0,70 olan bir eş var). `check_prompts.py`'den geçti.
+- Yalnızca A (hook yok), 8 çağrı. Çalıştırıcı `run_scale.py`, özet `check_scale.py` (kapı dosyalarına dokunulmadı).
+
+| İstek | Tür | Hedef | Sonuç |
+|---|---|---|---|
+| s1 (tr) | zor | feature-flags | skill yok, doğrudan cevap |
+| s2 (tr) | zor | visual-regression-testing | skill yok, projede dosya aradı, genel cevap |
+| s3 (tr) | normal | brand-archetype-selection | Skill aracı ✔ |
+| s4 (tr) | normal | awareness-analyzer | Skill aracı ✔ |
+| s5 (en) | zor | cold-email-sequence-generator | Skill aracı ✔ |
+| s6 (en) | zor | stride-analysis-patterns | skill yok; boş projede kod aradı, analizi yazmadı |
+| s7 (en) | normal | cucumber-gherkin | Skill aracı ✔ |
+| s8 (en) | normal | pricing-strategy | Skill aracı ✔ |
+
+- A: **5/8** (Wilson %95 GA %31–%86). Yanlış ya da benzer skill hiçbir çağrıda yüklenmedi.
+- Liste: 3.014 skill kayıtlı (2.994 katalog + yerleşikler; 6 skill YAML hatasıyla yok sayıldı). Uyarı:
+  `3014 skills, 720870 chars > 30000 budget`. Kaç açıklamanın kaldığı debug kaydında yok.
+- İlk isteğin bağlamı ~40.800 token. Katalogsuz taban çizgisi (tanı (a), 14.414 token) çıkarılınca listenin
+  payı **~26.000 token** (tahmin; 400 skill'de ~9.200). 3.014 adın kendisi 47.800 karakter; yani bu boyutta
+  liste neredeyse yalnızca adlardan oluşuyor ve adlar bütçeye tabi değil gibi görünüyor (çıkarım).
+- Bağlam penceresi 1.000.000, model `claude-opus-5-5`. Maliyet (CLI, API karşılığı) $2,78, çağrı başına $0,31–$0,42.
+
+**200 bin token'lık pencerede bütçe** (belgeden hesap, çağrı yok)
+- Belge: bütçe bağlam penceresinin %1'i; ayrıca 8.000 karakterlik bir "fallback" var (yalnızca sayfa özetinden,
+  birebir doğrulanmadı). Karakter/token dönüşümü belgede yok.
+- Gözlenen: 1M pencerede bütçe 30.000 karakter. %1 = 10.000 token olduğuna göre Claude Code ~3 karakter/token
+  kullanıyor (çıkarım).
+- 200K pencerede: %1 = 2.000 token ≈ **6.000 karakter**, yani bütçe 5 kat küçülür. 8.000 karakterlik değer bir
+  alt sınırsa bütçe 8.000 karakter olur (3,75 kat küçülme). Hangisinin geçerli olduğu ölçülmedi.
+- Etki: 400 skill'de açıklama başına ~15–20 karakter kalır; 3.000 skill'de açıklamalara pratikte yer kalmaz.
+  Bizim deneylerimiz (1M pencere) yerel liste için cömert durum.
+
+**Öneri:** kurala göre A ≤ 5 → kapı 3.000 skill'de planlanmalı (Sapma 4 olarak, onaydan sonra). Tahmini
+API karşılığı maliyet 90 çağrı için: 3.000'de ~$24 (A ve B ~$0,35, C ~$0,11 çağrı başına), 400'de ~$14.
+
+**Sonraki adım:** kullanıcıdan `/usage` değeri ve kapı boyutu kararı alınacak.

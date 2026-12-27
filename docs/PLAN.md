@@ -341,6 +341,18 @@ bu denemeyle değişmez.
   - A 8'de 5 ya da daha az: kapı bu boyutta yapılmak üzere planlanır.
   - A 8'de 6: belirsiz; seçenekler maliyetiyle sunulur.
   - 8 istek yalnızca kaba bir yön verir (ör. 7/8 için %95 güven aralığı kabaca %53–%98).
+- **Sonuç** (çağrılardan sonra eklendi; özet `experiments/phase0/results/scale_summary.json`):
+  - A 8'de **5** (%62,5; Wilson %95 GA %31–%86). Normal hedeflerin 4'ü de, zor hedeflerin 4'ünden 1'i yüklendi.
+  - Başarısız 3 çağrıda hiç skill yüklenmedi; yanlış ya da benzer skill yüklenmedi. Biri (STRIDE isteği) boş
+    projede kod aradı ve analizi yazmadı.
+  - Liste: 3.014 skill kayıtlı, uyarı `3014 skills, 720870 chars > 30000 budget`. İlk isteğin bağlamı yaklaşık
+    40.800 token; katalogsuz taban çizgisine göre listenin payı yaklaşık 26.000 token (tahmin). 400 skill'de bu
+    yaklaşık 9.200 token'dı. Bağlam penceresi 1.000.000, model `claude-opus-5-5`.
+  - 6 skill'in frontmatter'ı YAML hatasıyla yok sayıldı (hedeflerden ve 400'lük katalogdan hiçbiri değil).
+  - CLI'nın bildirdiği API karşılığı maliyet $2,78 (çağrı başına $0,31–$0,42).
+- **Öneri (karar kullanıcının; kapı dosyaları ve ölçütleri değişmedi):** kurala göre A ≤ 5 olduğundan kapı bu
+  boyutta (3.000) planlanmalı. Bu, manifestteki 400'lük katalogdan sapma olur; çalıştırmadan önce Sapma 4 olarak
+  yazılması ve onaylanması gerekir. Ayrıntı ve maliyet tahmini GUNLUK'ta.
 
 **Test kataloğu**
 - SkillRet train havuzundan seçilir. Geçici bir test projesinde (`.claude/skills/`) kurulur.
