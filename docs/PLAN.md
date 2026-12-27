@@ -474,6 +474,19 @@ Kaydedilecekler:
 - **Önbelleğe etkisi:** iki turlu bir oturumda stream-json `usage` alanındaki `cache_creation` ve `cache_read`
   değerleri. Liste değişince önbellek bozuluyor mu?
 
+**Sınırlama: hook'suz (A) oran deneyden deneye değişti** (2026-12-27, kapıdan sonra yazıldı)
+- Aynı 3.000 skill'lik katalog, aynı model ve düzenekle A: ölçek yoklamasında **5/8**, kapıda **6/30**.
+  400 skill'de ise ikinci deneme turunda 3/3 idi. Yani A'nın başarısı istek setine çok duyarlı.
+- **Olası neden (tahmin, ölçülmedi):**
+  - Kapı istekleri, Sapma 4 gereği cevap için gereken her şeyi içeriyor. Bu, modelin skill'e başvurmadan doğrudan
+    cevap vermesini kolaylaştırıyor olabilir; kapıda A'nın başarısız 24 çağrısının 21'i tek turda doğrudan cevap verdi.
+  - Yoklama isteklerinin bir kısmı daha açık uçluydu ve daha "skill'lik" bir iş tarif ediyordu.
+  - Kapı istekleri skill adını ve açıklama ifadelerini bilerek içermiyor; 3.000 skill'de liste neredeyse yalnızca
+    adlardan oluştuğu için eşleşme ipucu daha az.
+  - Örneklem küçük (8 ve 30 istek); fark kısmen rastlantı olabilir.
+- **Sonuç:** kapıdaki +63 puanlık fark bu istek setine ve bu düzeneğe özgüdür; gerçek kullanımdaki farkın büyüklüğü
+  için bir tahmin değildir.
+
 ### 5.1 Kapı geçilemezse alternatifler
 1. **Dinamik bağlama:** öneri yerine skill'i yerel listeye anlık sokmak; model yerel seçim davranışını kullanır.
 2. **Liste düzenleyici:** `SessionStart` anında proje bağlamına göre hangi skill'lerin açıklamasıyla
