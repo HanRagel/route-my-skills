@@ -411,3 +411,22 @@ benimseme değil, getirme.**
 `[embeddings]` ek grubunda; temel sürüm yalnızca stdlib.
 
 **Sonraki adım:** PR gözden geçirilecek. Türkçe getirme açığı ve gövde indeksleme deneyi sonraki aşamanın konusu.
+
+## 2026-12-28 — Oturum 13 (bulut, gece): PR 4 birleşti, getirme deneyleri hazırlandı ama çalıştırılamadı
+
+- PR 4 (`phase1-mvp`) Linux ve Windows CI'ı yeşilken `main`'e birleştirildi. Kapı tablosu düzeltildi: BM25F hedefi
+  30'da 6, hedef ya da ikizini 30'da 7 kez ilk 3'e koyuyor. Windows'ta yönlendirilmiş çıktının eski kod sayfasında
+  çökmesi de düzeltildi.
+- **Hiçbir getirme deneyi gerçek veride çalışmadı.** SkillRet verisi ve çeviri modeli Hugging Face'te; bulut ortamının
+  ağ izni bu siteyi kapsamıyor. Yeni ölçüm sayısı yok.
+- Betikler hazır, yalnızca uydurma veriyle çalıştığı denendi: `experiments/phase2/fields.py` (ilk 10/20, gövde alanı,
+  Türkçe alan, uzun istek kuralı) ve `translate_catalog.py` (gerçek modelle denenmedi).
+- Çalıştırmadan önce sabitlenen kurallar:
+  - Ayar 1.000 ayrı train isteğinde, rapor Aşama 1'in 2.000 isteğinde ve kısa TR/EN setinde. Eval havuzu okunmaz.
+  - Bir değişiklik, R@5 farkının %95 aralığı en az bir rapor setinde sıfırın üstündeyse ve hiçbirinde sıfırın altında
+    değilse eklenir.
+  - Kapının 30 isteği en sonda bir kez ölçülür. Türkçe alan ayarsızdır, İngilizce alanların ağırlığını alır.
+  - SkillRet istekleri gövdeden üretildiği için gövde alanının kazancı bu veride şişebilir.
+
+**Sonraki adım:** Hugging Face erişimi açılınca çeviri modelinin lisansını doğrula, `fields.py run`, ardından bir kez
+`fields.py gate`.
