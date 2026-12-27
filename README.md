@@ -9,7 +9,7 @@
 
 > [!IMPORTANT]
 > This project is in its research phase. **There is nothing to install yet.** The repository currently holds the
-> design, the prior-art review, and the experiments that decide whether the router is worth building.
+> design, the prior-art review, and the experiments behind the decision to build the router.
 
 ## The problem
 
@@ -47,12 +47,12 @@ evidence on that is weak (see [Related work](#related-work)), so we test it firs
 
 | Phase | Goal | Status |
 |---|---|---|
-| **0. Go / no-go** | Do suggestions change which skill the model loads? | **In progress** |
-| 1. MVP | Parser, incremental index, hybrid search, CLI | Depends on phase 0 |
-| 2. Benchmark | Baselines, Turkish, no-skill, conflict and multi-turn sets | Depends on phase 0 |
-| 3. Hook integration | Installer, session awareness, end-to-end measurement | Depends on phase 0 |
-| 4. MCP fallback | A single `search_skills` tool | Depends on phase 0 |
-| 5. Release | Packages and documentation | Depends on phase 0 |
+| **0. Go / no-go** | Do suggestions change whether the model loads the right skill? | **Passed** on 2026-12-27 ([result](#does-the-model-use-the-suggestions)) |
+| 1. MVP | Parser, incremental index, hybrid search, CLI | Next, not started |
+| 2. Benchmark | Baselines, Turkish, no-skill, conflict and multi-turn sets | Planned |
+| 3. Hook integration | Installer, session awareness, end-to-end measurement | Planned |
+| 4. MCP fallback | A single `search_skills` tool | Planned |
+| 5. Release | Packages and documentation | Planned |
 
 ## Results so far
 
@@ -61,35 +61,40 @@ deviation in [`docs/PLAN.md`](docs/PLAN.md) (section 5.0, in Turkish).
 
 ### Does the model use the suggestions?
 
-The go/no-go experiment compares two conditions on the same 30 requests, with a 3,000-skill catalog. Success means
-that the correct skill, or an equivalent accepted in advance, was loaded.
+**Yes, when the suggestions are correct.** The go/no-go experiment compared two conditions on the same 30 requests,
+with a 3,000-skill catalog. Success means that the correct skill, or an equivalent accepted in advance, was loaded.
 
 | Condition | Normal targets | Near-duplicate targets | Total |
 |---|---|---|---|
-| Library + hook suggestion | 14 / 15 | 11 / 15 | **25 / 30** |
-| Native listing, no hook | pending | pending | **pending** |
+| Native listing, no hook | 3 / 15 | 3 / 15 | **6 / 30** (20%) |
+| Library + hook suggestion | 14 / 15 | 11 / 15 | **25 / 30** (83%) |
 
-<!-- GATE-RESULT: when stage 2 is finished, fill in the row above and add the paired difference, its confidence
-     interval, the McNemar p-value and the go / stop / inconclusive outcome here. -->
+The difference is **+63 percentage points** (97.5% CI +37 to +78; exact McNemar p = 3.8 × 10⁻⁶). In 19 requests only
+the library condition succeeded, and in none did only the native listing succeed. The pre-registered outcome is **go**.
 
-**There is no comparative result yet, so these numbers do not show that the hook helps.** Please read them with
-these limits in mind:
+**What this result does not show:**
 
-- **It is an upper bound.** Suggestions were written by hand, and the correct skill was always listed first. A real
-  router will sometimes be wrong.
-- **The mix is artificial.** Half of the targets were chosen because they have near-duplicates, so the total does not
+- **It is an upper bound, not the accuracy of a router.** Suggestions were written by hand, and the correct skill was
+  always listed first. A real router will sometimes be wrong, and we have not measured how often.
+- **The mix is artificial.** Half of the targets were chosen because they have near-duplicates, so the totals do not
   represent everyday use.
-- **It measures loading, not answer quality.** In all five misses, the model answered directly without reading any
-  skill.
-- **The scope is narrow.** It covers one model (`claude-opus-5-5`), one run per request, and only tasks that need no
-  shell commands.
+- **It measures loading, not answer quality.** In most misses, the model answered directly without loading a skill.
+  Those answers may still have been good.
+- **The scope is narrow.** It covers one model (`claude-opus-5-5`) with a 1M-token context window, one Claude Code
+  version, one run per request, and only tasks that need no shell commands.
+- **The native rate may depend on how requests are written.** In an earlier probe with the same catalog size but 8
+  different requests, the native listing succeeded in 5 of 8, compared with 6 of 30 here.
+- **Two things changed at once.** The library condition both adds a suggestion and removes the long listing. This
+  experiment cannot separate the two effects.
 
-An earlier exploratory probe ran the native listing on 8 *different* requests with the same catalog size, and the
-correct skill loaded in 5 (95% CI 31–86%). It was used to choose the catalog size and cannot be compared with the
-table above.
+As an exploratory observation that was not pre-registered, the first request used about 15,700 tokens of context with
+the library and 40,800 with the native listing. Savings over a whole session have not been measured.
 
-Data: [`gate_C_summary.json`](experiments/phase0/results/gate_C_summary.json) ·
-[`scale_summary.json`](experiments/phase0/results/scale_summary.json)
+Data: [decision](experiments/phase0/results/gate_decision_look1.json) ·
+[native runs](experiments/phase0/results/gate_A_summary.json) ·
+[library runs](experiments/phase0/results/gate_C_summary.json) ·
+[token use](experiments/phase0/results/gate_exploratory_costs.json) ·
+[earlier probe](experiments/phase0/results/scale_summary.json)
 
 ### Is a local hook fast enough?
 
@@ -127,7 +132,7 @@ left the pass rate about the same (65.8% against 65.5%).
 
 What we hope to add:
 
-- a paired measurement of whether suggestions are actually used, with confidence intervals
+- a paired measurement of whether suggestions are actually used, with confidence intervals (first result above)
 - Turkish as well as English
 - session awareness: no repeated suggestions, and sensible handling of short follow-ups such as "continue"
 - a local service that starts and stops by itself, with no example prompts to write
@@ -137,9 +142,8 @@ The projects were reviewed on 2026-12-27. Details, sources and unverified items 
 
 ## Roadmap
 
-If phase 0 succeeds, the next step is the MVP, followed by a benchmark against BM25, embedding-only search,
-meta-router and SkillRoute. If it fails, the negative result and the benchmark extensions will still be published,
-and the design will change. The full plan is in [`docs/PLAN.md`](docs/PLAN.md) (Turkish).
+Phase 0 passed, so the next step is the MVP. After that comes a benchmark against BM25, embedding-only search,
+meta-router and SkillRoute, which will show how often a real router suggests the right skill. The full plan is in [`docs/PLAN.md`](docs/PLAN.md) (Turkish).
 
 ## Repository layout
 
@@ -166,11 +170,14 @@ python -m pytest tests
 bir yönlendirici projesidir. Skill'ler ayrı bir kütüphanede durur. Mesaj gönderildiğinde yerel bir hook uygun birkaç
 skill'i bulup bağlama ekler, model de gerekeni okur.
 
-**Proje araştırma aşamasında ve henüz kurulabilir bir sürüm yok.** Önce şu soruya yanıt arıyoruz: Model, kendisine
-önerilen skill'i gerçekten kullanıyor mu?
+**Proje araştırma aşamasında ve henüz kurulabilir bir sürüm yok.** İlk sorumuz şuydu: Model, kendisine önerilen
+skill'i gerçekten kullanıyor mu?
 
-- 3.000 skill'lik katalogda, öneriler elle doğru verildiğinde doğru skill 30 istekten 25'inde yüklendi.
-- Önerisiz karşılaştırma turu henüz sonuçlanmadı. Bu yüzden önerinin fayda sağladığını **şimdilik söyleyemeyiz**.
+- 3.000 skill'lik katalogda doğru skill, öneriyle 30 istekten 25'inde, önerisiz yerel listeyle 6'sında yüklendi.
+  Deneyden önce yazılan ölçütlere göre karar: **devam**.
+- Bu bir **üst sınır**: Öneriler elle doğru verildi, isteklerin yarısı bilerek zor seçildi. Ölçülen şey skill'in
+  yüklenmesi, cevabın kalitesi değil. Deney tek modelle ve 1M token'lık bağlam penceresiyle yapıldı.
+- Gerçek yönlendiricinin doğru skill'i ne sıklıkla önereceği **henüz ölçülmedi**.
 - Yerel servisteki arama hesabı p95 4,7 ms, Node istemcisiyle hook'un tamamı p95 63 ms sürüyor (tek bir Windows
   bilgisayarda ölçüldü).
 
