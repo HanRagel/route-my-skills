@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    name: pytest (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the package and its test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Run the tests
+        run: python -m pytest -q
+      - name: Check that the router works end to end
+        shell: bash
+        run: |
+          mkdir -p sample/pdf-tools
+          printf -- '---\nname: pdf-tools\ndescription: Extract text and tables from PDF files\n---\nbody\n' > sample/pdf-tools/SKILL.md
+          python -m route_my_skills --index ci-index.json index sample
+          python -m route_my_skills --index ci-index.json route "pull the tables out of this pdf" --json

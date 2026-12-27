@@ -1,0 +1,1012 @@
+{
+ "set": "phase 0 gate prompts (30), 3,000-skill catalog; evaluation only, no tuning",
+ "rows": [
+  {
+   "id": "g01",
+   "lang": "tr",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "document-conversion",
+     "android-dev-core",
+     "docs-admin"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "regulatory-review-checklist",
+     "session-management"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "docs-admin",
+     "document-conversion",
+     "gemini-review"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g02",
+   "lang": "tr",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "competenties",
+     "ln-200-scope-decomposer",
+     "tech-advisor"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "react-tanstack-senior",
+     "igniter"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "tech-advisor",
+     "docs-admin",
+     "document-conversion"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g03",
+   "lang": "tr",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "sharing-skills",
+     "gemini-review",
+     "ddd-feature"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "skriptoteket-frontend-specialist",
+     "nodejs-backend"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "docs-admin",
+     "conversion-diagnostic-kit",
+     "gemini-review"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g04",
+   "lang": "tr",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "editorial-card-generator",
+     "multi-presence",
+     "discover-product"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "configuration-patterns",
+     "go-sync-primitives",
+     "docs-admin"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "coding-css",
+     "bootstrap-product",
+     "css"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g05",
+   "lang": "tr",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "sharing-skills",
+     "gemini-review",
+     "proxmox"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "obsidian-travel",
+     "planner"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "obsidian-travel",
+     "gemini-review",
+     "deciduous"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g06",
+   "lang": "tr",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "sharing-skills",
+     "gemini-review",
+     "proxmox"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "configuration-patterns",
+     "skill-authoring"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "gemini-review",
+     "docs-admin",
+     "sharing-skills"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g07",
+   "lang": "tr",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "sharing-skills",
+     "gemini-review",
+     "scientific-writing"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "mvv-synthesis",
+     "docs-admin",
+     "session-management"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "hybrid": {
+    "top3": [
+     "mvv-synthesis",
+     "sharing-skills",
+     "docs-admin"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   }
+  },
+  {
+   "id": "g08",
+   "lang": "tr",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "sharing-skills",
+     "gemini-review",
+     "large-500-800ms"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "startup-financial-modeling",
+     "pm-pr-workflow"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "react-web",
+     "ui-ux-pro-max",
+     "performance"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g09",
+   "lang": "en",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "flow-next-plan",
+     "a11y-specialist",
+     "directed-interval"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "td-seasonal-decompose",
+     "weekly-checkin",
+     "startup-business-analyst-market-opportunity"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "boltz",
+     "gemini-review",
+     "deal-review"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g10",
+   "lang": "en",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "escape-room-balance-engineer",
+     "language-agnostic-puzzle-designer",
+     "game-builder"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "e5": {
+    "top3": [
+     "language-agnostic-puzzle-designer",
+     "design-language",
+     "multi-presence"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "hybrid": {
+    "top3": [
+     "language-agnostic-puzzle-designer",
+     "design-language",
+     "escape-room-balance-engineer"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   }
+  },
+  {
+   "id": "g11",
+   "lang": "en",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "rabbitmq-master",
+     "service-connect",
+     "synopsis"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "rabbitmq-master",
+     "go-sync-primitives",
+     "k8s-reviewer"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "rabbitmq-master",
+     "cloudflare-queues",
+     "service-connect"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g12",
+   "lang": "en",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "skill-name",
+     "diagnose-with-must-gather",
+     "database-first"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "match",
+     "digital-brain"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "match",
+     "identity-resolution",
+     "contact-hunter"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g13",
+   "lang": "en",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "policy-runner",
+     "research-questions",
+     "pysam"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "weekly-checkin",
+     "td-diff"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "docs-admin",
+     "ci-integration-automated-policy-enforcement",
+     "policy-runner"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g14",
+   "lang": "en",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "fantasy-lineup-optimizer",
+     "forecast-modeling",
+     "cfo-wizard"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "e5": {
+    "top3": [
+     "fantasy-lineup-optimizer",
+     "weekly-checkin",
+     "docs-admin"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "hybrid": {
+    "top3": [
+     "fantasy-lineup-optimizer",
+     "configuration-patterns",
+     "injury-report-tracker"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   }
+  },
+  {
+   "id": "g15",
+   "lang": "en",
+   "kind": "normal",
+   "bm25f": {
+    "top3": [
+     "story-traceability",
+     "zepto-automation",
+     "user-story-mapping"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "e5": {
+    "top3": [
+     "story-traceability",
+     "story-planning",
+     "onboard-customer"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "hybrid": {
+    "top3": [
+     "story-traceability",
+     "story-planning",
+     "conflict-detection"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   }
+  },
+  {
+   "id": "g16",
+   "lang": "tr",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "gemini-review",
+     "sharing-skills",
+     "proxmox"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "project-setup-expert",
+     "skriptoteket-frontend-specialist"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "tech-advisor",
+     "gemini-review",
+     "discover-protocols"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g17",
+   "lang": "tr",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "ux-expert",
+     "inventory-management",
+     "seo-aeo-geo-master"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "sql-pro",
+     "sqlc"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "document-conversion",
+     "postgres",
+     "onboard-customer"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g18",
+   "lang": "tr",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "hero-story",
+     "sharing-skills",
+     "gemini-review"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "document-conversion",
+     "docs-admin",
+     "configuration-patterns"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "gemini-review",
+     "heroui",
+     "editorial-card-generator"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g19",
+   "lang": "tr",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "music-release-post-generator",
+     "sharing-skills",
+     "agent-database-administrator"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "static-data",
+     "pest-testing-setup"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "docs-admin",
+     "gemini-review",
+     "service-connect"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g20",
+   "lang": "tr",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "recipe-from-url",
+     "url-gen",
+     "r-development"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "react-tanstack-senior",
+     "gemini-review"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "python",
+     "kieran-python-reviewer",
+     "skill-bibtex-tool"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g21",
+   "lang": "tr",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "sms-adapters",
+     "mermaid-syntax",
+     "music-release-post-generator"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": true
+   },
+   "e5": {
+    "top3": [
+     "docs-admin",
+     "ghe-thread-manager",
+     "deepinit"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "mermaid-skill",
+     "atlas-quick",
+     "mermaid-syntax"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": true
+   }
+  },
+  {
+   "id": "g22",
+   "lang": "tr",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "shirushi",
+     "review-game-log",
+     "grey-haven-database-conventions"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "db-initializer",
+     "docs-admin",
+     "go-sync-primitives"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "ghe-status",
+     "model-researcher",
+     "vespertide"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g23",
+   "lang": "en",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "documentation-updater",
+     "eas-update-setup",
+     "import-pulumi"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "ghe-thread-manager",
+     "handler-work-tracker-linear",
+     "gemini-review"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "docusaurus-documentation",
+     "runs-index",
+     "ghe-thread-manager"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g24",
+   "lang": "en",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "apple-reminders",
+     "conflict-detection",
+     "zepto-automation"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "documentation-updater",
+     "story-planning",
+     "crud-skill"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "story-planning",
+     "conflict-detection",
+     "documentation-updater"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g25",
+   "lang": "en",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "author-profile",
+     "pr-author-agent",
+     "claude-md-author"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "api-architecture",
+     "graphql-reviewer",
+     "graphql"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "graphql-reviewer",
+     "lang-graphql-dev",
+     "api-architecture"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": true
+   }
+  },
+  {
+   "id": "g26",
+   "lang": "en",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "docs-retrieval",
+     "cloudflare-troubleshooting",
+     "go-concurrency-patterns"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "e5": {
+    "top3": [
+     "go-sync-primitives",
+     "go-concurrency",
+     "koan-bootstrap"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": true
+   },
+   "hybrid": {
+    "top3": [
+     "goroutine-patterns",
+     "go-concurrency-patterns",
+     "go-containers"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   }
+  },
+  {
+   "id": "g27",
+   "lang": "en",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "blazemeter-usage-billing",
+     "python-gotchas",
+     "api-endpoint"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "gemini-review",
+     "docs-admin",
+     "ln-713-pip-upgrader"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "gemini-review",
+     "testing-assistant",
+     "django"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g28",
+   "lang": "en",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "playwright-page-objects",
+     "b2c-page-designer",
+     "add-protected-page"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "e5": {
+    "top3": [
+     "playwright-page-objects",
+     "playwright-example",
+     "pest-testing-setup"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "hybrid": {
+    "top3": [
+     "playwright-page-objects",
+     "playwright-e2e-patterns",
+     "playwright-example"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   }
+  },
+  {
+   "id": "g29",
+   "lang": "en",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "confluence-server",
+     "site-architecture",
+     "literal-answers"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "e5": {
+    "top3": [
+     "agent-creator",
+     "session-management",
+     "archive-workflow"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   },
+   "hybrid": {
+    "top3": [
+     "confluence-server",
+     "architecture-compliance",
+     "mo-arch"
+    ],
+    "target_in_top3": false,
+    "target_or_twin_in_top3": false
+   }
+  },
+  {
+   "id": "g30",
+   "lang": "en",
+   "kind": "hard",
+   "bm25f": {
+    "top3": [
+     "bootstrap-forms",
+     "state-changes",
+     "bootstrap-content"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "e5": {
+    "top3": [
+     "bootstrap-forms",
+     "bootstrap-content",
+     "docs-admin"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   },
+   "hybrid": {
+    "top3": [
+     "bootstrap-forms",
+     "bootstrap-content",
+     "state-changes"
+    ],
+    "target_in_top3": true,
+    "target_or_twin_in_top3": true
+   }
+  }
+ ],
+ "summary": {
+  "bm25f_en": {
+   "n": 15,
+   "target_in_top3": 6,
+   "target_or_twin_in_top3": 6
+  },
+  "bm25f_tr": {
+   "n": 15,
+   "target_in_top3": 0,
+   "target_or_twin_in_top3": 1
+  },
+  "bm25f_all": {
+   "n": 30,
+   "target_in_top3": 6,
+   "target_or_twin_in_top3": 7
+  },
+  "e5_en": {
+   "n": 15,
+   "target_in_top3": 5,
+   "target_or_twin_in_top3": 6
+  },
+  "e5_tr": {
+   "n": 15,
+   "target_in_top3": 1,
+   "target_or_twin_in_top3": 1
+  },
+  "e5_all": {
+   "n": 30,
+   "target_in_top3": 6,
+   "target_or_twin_in_top3": 7
+  },
+  "hybrid_en": {
+   "n": 15,
+   "target_in_top3": 6,
+   "target_or_twin_in_top3": 7
+  },
+  "hybrid_tr": {
+   "n": 15,
+   "target_in_top3": 1,
+   "target_or_twin_in_top3": 2
+  },
+  "hybrid_all": {
+   "n": 30,
+   "target_in_top3": 7,
+   "target_or_twin_in_top3": 9
+  }
+ }
+}

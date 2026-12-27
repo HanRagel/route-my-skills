@@ -1,0 +1,44 @@
+{
+ "note": "SkillRet eval pool (v1.1, revision a050ad233a504a43135bafe8cdf45574052b5729), used once per method for reproduction only (user decision, 2026-12-28). No tuning. bm25s 0.2.14.",
+ "paper_reported": {
+  "ndcg@5": 49.31,
+  "ndcg@10": 51.69,
+  "ndcg@15": 52.75,
+  "recall@5": 53.03,
+  "recall@10": 59.41,
+  "recall@15": 62.92,
+  "completeness@5": 38.21,
+  "completeness@10": 44.56,
+  "completeness@15": 47.93
+ },
+ "reproduced_paper_bm25": {
+  "method": "paper",
+  "skills": 6006,
+  "queries": 4392,
+  "seconds": 6.93,
+  "ndcg@5": 49.31,
+  "recall@5": 53.03,
+  "completeness@5": 38.21,
+  "ndcg@10": 51.69,
+  "recall@10": 59.41,
+  "completeness@10": 44.56,
+  "ndcg@15": 52.75,
+  "recall@15": 62.92,
+  "completeness@15": 47.93
+ },
+ "ours_bm25f_name_description": {
+  "method": "bm25f",
+  "skills": 6006,
+  "queries": 4392,
+  "seconds": 44.03,
+  "ndcg@5": 62.39,
+  "recall@5": 65.45,
+  "completeness@5": 50.73,
+  "ndcg@10": 64.83,
+  "recall@10": 71.95,
+  "completeness@10": 58.7,
+  "ndcg@15": 65.8,
+  "recall@15": 75.09,
+  "completeness@15": 62.66
+ }
+}
