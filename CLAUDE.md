@@ -24,7 +24,8 @@ PLAN.md'de değişen kararları güncelle.
 
 ## Git
 - Kimlik: `Gökhan Rauf Yangel <HanRagel@users.noreply.github.com>` (yerel repo config'inde ayarlı).
-- Her commit `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` satırıyla biter.
+- Commit mesajlarına ve PR metinlerine `Co-Authored-By`, `Claude-Session` ya da "Generated with Claude Code" gibi
+  imza satırları **eklenmez**. Claude Code'un varsayılan imzası da buna dahildir.
 - Doğrudan `main` dalına gönderilebilir.
 - **Depo public.** Her push'tan önce `python -I tools/prepush_scan.py` çalıştırılır. Betik gönderilecek
   değişiklikleri (metin ve ikili dosyalar ile commit mesajları) anahtar, parola, token, kişisel e-posta ve
