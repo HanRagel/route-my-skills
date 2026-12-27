@@ -1,0 +1,605 @@
+{
+ "note": "Short English/Turkish request set for phase 1. SYNTHETIC: the 100 source queries come from the SkillRet train pool (single-target queries, seed 20261229, disjoint from the 2,000-query sample), and Claude wrote both the short English rewrite and the Turkish version; the Turkish is Claude's own translation, not a native speaker's. Each item is at most 25 words and does not contain its target skill's name. Six source queries whose target name is a very common word (test, docker, cli, ess, know:install) were replaced with spare queries from the same seed, because a short request cannot avoid those words naturally. Three further queries were dropped for the same reason (targets named plan and check) or because their target already appeared.",
+ "items": [
+  {
+   "query_id": "q-train-023193",
+   "target": "codegen-bug-fix",
+   "en": "Issue 482 says our log aggregator loses entries under load, a data race on a shared slice. Fix it, writing a failing test first.",
+   "tr": "482 numaralı kayıt, günlük toplayıcımızın yük altında satır kaybettiğini söylüyor; paylaşılan dilimde yarış var. Önce başarısız bir sınama yazarak düzelt."
+  },
+  {
+   "query_id": "q-train-037177",
+   "target": "frontend-developer",
+   "en": "Build a collaborative whiteboard component for our React dashboard: infinite canvas panning, multi-touch on mobile, and live cursors over WebSocket.",
+   "tr": "React panomuz için ortak çalışılan bir beyaz tahta bileşeni kur: sonsuz tuval kaydırma, mobilde çoklu dokunuş ve WebSocket ile canlı imleçler."
+  },
+  {
+   "query_id": "q-train-019360",
+   "target": "session-start-hook",
+   "en": "Our cloud dev environment starts without installing dependencies or setting the database URL. Set up something that runs automatically when a session begins.",
+   "tr": "Bulut geliştirme ortamımız bağımlılıkları kurmadan ve veritabanı adresini ayarlamadan açılıyor. Oturum başlarken kendiliğinden çalışacak bir düzenek kur."
+  },
+  {
+   "query_id": "q-train-048707",
+   "target": "go-nil-interface",
+   "en": "In Go, my function returns a declared *CustomError variable and the caller's error check fires even on success. Why, and how do I fix it?",
+   "tr": "Go'da işlevim tanımlanmış bir *CustomError değişkeni döndürüyor ve çağıran taraftaki hata denetimi başarıda bile tetikleniyor. Nedeni ne, nasıl düzeltirim?"
+  },
+  {
+   "query_id": "q-train-019636",
+   "target": "python-fastapi",
+   "en": "Scaffold a production inventory API in Python: layered directory structure, async PostgreSQL with SQLAlchemy, and a full JWT authentication flow.",
+   "tr": "Python'da üretime hazır bir stok API'si kur: katmanlı klasör yapısı, SQLAlchemy ile eşzamansız PostgreSQL ve eksiksiz bir JWT kimlik doğrulama akışı."
+  },
+  {
+   "query_id": "q-train-058046",
+   "target": "Versioning Strategy",
+   "en": "Design URL path prefixes so we can ship breaking changes to our API without disrupting mobile clients on the old release, plus a deprecation plan.",
+   "tr": "Eski sürümdeki mobil istemcileri bozmadan API'mizde kırıcı değişiklik yapabilmek için adres ön ekleri tasarla; bir de kullanımdan kaldırma planı yaz."
+  },
+  {
+   "query_id": "q-train-012486",
+   "target": "finishing-a-development-branch",
+   "en": "We finished the feature branch for our Django backend. Check the suite passes and no TODOs remain, then help me close it out.",
+   "tr": "Django arka ucumuzdaki özellik dalını bitirdik. Sınamaların geçtiğini ve açık iş kalmadığını denetle, sonra dalı kapatmama yardım et."
+  },
+  {
+   "query_id": "q-train-003288",
+   "target": "tasks",
+   "en": "The technical plan is final. Before coding, turn spec.md and plan.md into dependency-ordered user stories with acceptance criteria.",
+   "tr": "Teknik plan bitti. Kodlamaya başlamadan spec.md ve plan.md dosyalarını bağımlılık sırasına dizilmiş kullanıcı öyküleri ve kabul ölçütlerine dönüştür."
+  },
+  {
+   "query_id": "q-train-053963",
+   "target": "Anomaly Detection",
+   "en": "I have 50,000 sensor readings from our production line and threshold alerts miss intermittent quality problems. Write Python that finds the unusual readings.",
+   "tr": "Üretim hattımızdan 50.000 algılayıcı ölçümüm var ve eşik uyarıları aralıklı kalite sorunlarını kaçırıyor. Olağandışı ölçümleri bulan bir Python betiği yaz."
+  },
+  {
+   "query_id": "q-train-051790",
+   "target": "optimize-throttles",
+   "en": "Nightly batch jobs delay our morning dashboards by 40 minutes. Review last week's limit statistics and propose better values for the production ruleset.",
+   "tr": "Gecelik toplu işler sabah panolarımızı 40 dakika geciktiriyor. Geçen haftanın sınır istatistiklerini incele ve üretim kural kümesi için daha iyi değerler öner."
+  },
+  {
+   "query_id": "q-train-018436",
+   "target": "repomix-explorer",
+   "en": "Summarise our 150k-line Python and TypeScript monorepo cheaply: which files handle authentication, and what is the overall project structure?",
+   "tr": "150 bin satırlık Python ve TypeScript tek depomuzu ucuza özetle: kimlik doğrulamayı hangi dosyalar yapıyor ve projenin genel yapısı nasıl?"
+  },
+  {
+   "query_id": "q-train-058923",
+   "target": "generating-ovn-topology",
+   "en": "Draw our current OVN-Kubernetes network layout: logical switches, routers and pod ports with their IP and MAC addresses.",
+   "tr": "Şu anki OVN-Kubernetes ağ yerleşimimizi çiz: mantıksal anahtarlar, yönlendiriciler ve kapsül bağlantı noktaları, IP ve MAC adresleriyle birlikte."
+  },
+  {
+   "query_id": "q-train-005699",
+   "target": "rama-gay-clojure",
+   "en": "For my Mastodon-scale Red Planet Labs backend, write the Clojure module that maps S-expression nesting depth to trit-based hex colours for visual debugging.",
+   "tr": "Mastodon ölçeğindeki Red Planet Labs arka ucum için, görsel hata ayıklamada S-ifadesi iç içe derinliğini üçlü tabanlı renk kodlarına eşleyen Clojure modülünü yaz."
+  },
+  {
+   "query_id": "q-train-007940",
+   "target": "netbox-powerdns-integration",
+   "en": "Provision a Kubernetes master node at the matrix site through Terraform, allocating its address in our IPAM and creating the DNS record.",
+   "tr": "Matrix sahasındaki bir Kubernetes ana düğümünü Terraform ile kur; adresini IPAM'imizden ayır ve alan adı kaydını oluştur."
+  },
+  {
+   "query_id": "q-train-062959",
+   "target": "flowmvi",
+   "en": "I'm moving a legacy Orbit MVI container to the newer Kotlin library. Set up a store whose plugin pipeline logs intents and retries failed updates.",
+   "tr": "Eski bir Orbit MVI kabını yeni Kotlin kütüphanesine taşıyorum. Eklenti hattı niyetleri günlükleyen ve başarısız güncellemeleri yeniden deneyen bir depo kur."
+  },
+  {
+   "query_id": "q-train-038258",
+   "target": "covenant-patterns",
+   "en": "Refactor our multi-agent orchestration script so it fails at startup when required tools are missing, with no fallbacks, and uses deterministic identifiers.",
+   "tr": "Çok etmenli düzenleme betiğimizi, gerekli araçlar yokken açılışta hata verecek, yedek yola sapmayacak ve belirlenimci kimlikler kullanacak biçimde yeniden düzenle."
+  },
+  {
+   "query_id": "q-train-047449",
+   "target": "tune-workloads",
+   "en": "Our nightly ETL keeps landing in the default queue instead of the high-throughput one because legacy scripts omit the query band. Analyse and reconfigure.",
+   "tr": "Gecelik ETL işimiz, eski betikler sorgu bandını ayarlamadığı için yüksek verimli kuyruk yerine varsayılan kuyruğa düşüyor. İncele ve yeniden yapılandır."
+  },
+  {
+   "query_id": "q-train-018712",
+   "target": "Enterprise RBAC Models",
+   "en": "Design a multi-tenant permission system where rights are inherited down organisation, team and project levels. Give me the SQL schema and checks.",
+   "tr": "Hakların kuruluş, takım ve proje katmanları boyunca miras alındığı çok kiracılı bir yetki sistemi tasarla. SQL şemasını ve denetimleri ver."
+  },
+  {
+   "query_id": "q-train-039071",
+   "target": "mobile-app-testing",
+   "en": "Our iOS Detox login check fails 20 percent of the time on the device farm because of timing. Make the waits robust.",
+   "tr": "iOS Detox giriş sınamamız, zamanlama yüzünden aygıt çiftliğinde her beş denemenin birinde başarısız oluyor. Bekleme davranışını sağlamlaştır."
+  },
+  {
+   "query_id": "q-train-043765",
+   "target": "strategy-translator",
+   "en": "I have a markdown document describing a mean-reversion trading plan with Bollinger Bands, RSI, position sizing and stop losses. Turn it into code.",
+   "tr": "Bollinger bantları, RSI, pozisyon büyüklüğü ve zarar durdurma kurallarıyla ortalamaya dönüş işlem planımı anlatan bir markdown belgem var. Bunu koda dönüştür."
+  },
+  {
+   "query_id": "q-train-029453",
+   "target": "TDD Methodology",
+   "en": "Add a Python helper that parses ISO 8601 durations into seconds, strictly red-green-refactor: start with the failing case.",
+   "tr": "ISO 8601 sürelerini saniyeye çeviren bir Python yardımcısı ekle; kırmızı-yeşil-yeniden düzenle döngüsüne sıkıca uy, başarısız durumdan başla."
+  },
+  {
+   "query_id": "q-train-055379",
+   "target": "sonoscli",
+   "en": "My speakers won't appear on my Mac and grouping the living room with the kitchen gives 'no route to host'. Check network privacy settings.",
+   "tr": "Hoparlörlerim Mac'imde görünmüyor ve oturma odasıyla mutfağı gruplayınca 'no route to host' hatası alıyorum. Ağ gizlilik ayarlarını denetle."
+  },
+  {
+   "query_id": "q-train-011797",
+   "target": "Docs Indexing Strategy",
+   "en": "We're adding retrieval-based search over scattered Markdown files for our Python and Node services. Design the taxonomy and metadata for indexing them.",
+   "tr": "Python ve Node hizmetlerimizin dağınık Markdown dosyaları üzerinde getirme tabanlı arama kuruyoruz. Bunları dizinlemek için sınıflandırmayı ve üstveriyi tasarla."
+  },
+  {
+   "query_id": "q-train-007818",
+   "target": "canvas-assignment-design",
+   "en": "Help me design a peer-review task for my graphic design course, grounded in learning science, where students critique each other's branding projects.",
+   "tr": "Grafik tasarım dersim için, öğrencilerin birbirinin marka projelerini eleştirdiği, öğrenme bilimine dayanan bir akran değerlendirme ödevi tasarlamama yardım et."
+  },
+  {
+   "query_id": "q-train-036183",
+   "target": "customer-feedback-analyzer",
+   "en": "Synthesise our quarter's research: exit interviews, 450 support tickets, an NPS score of 28 and 200 feature requests. Find the patterns.",
+   "tr": "Bu çeyreğin araştırmasını birleştir: ayrılma görüşmeleri, 450 destek kaydı, 28'lik NPS puanı ve 200 özellik isteği. Örüntüleri bul."
+  },
+  {
+   "query_id": "q-train-062574",
+   "target": "meteora",
+   "en": "Write a TypeScript script for a Solana launchpad that graduates projects from an anti-bot alpha vault into a concentrated liquidity pool.",
+   "tr": "Solana'da projeleri bot karşıtı bir alfa kasasından yoğunlaştırılmış likidite havuzuna geçiren bir fırlatma rampası için TypeScript betiği yaz."
+  },
+  {
+   "query_id": "q-train-046391",
+   "target": "trakt",
+   "en": "Pull my last 15 watched episodes and tell me whether I've already seen the season finale of any of those shows.",
+   "tr": "En son izlediğim 15 bölümü getir ve bu dizilerden herhangi birinin sezon finalini izleyip izlemediğimi söyle."
+  },
+  {
+   "query_id": "q-train-040780",
+   "target": "managing-session-continuity",
+   "en": "I'm stopping work on the payment gateway migration tonight. Save the open tasks, recent progress and our architecture decisions so tomorrow continues smoothly.",
+   "tr": "Ödeme ağ geçidi göçü işine bu gece ara veriyorum. Açık işleri, son ilerlemeyi ve mimari kararlarımızı kaydet ki yarın sorunsuz devam edeyim."
+  },
+  {
+   "query_id": "q-train-053648",
+   "target": "brevo",
+   "en": "Check whether our Early Access mailing list exists, create it if not, add the new beta testers, then draft a welcome campaign.",
+   "tr": "Erken Erişim posta listemiz var mı denetle, yoksa oluştur, yeni deneme kullanıcılarını ekle, sonra bir hoş geldin kampanyası taslağı yaz."
+  },
+  {
+   "query_id": "q-train-045725",
+   "target": "git-workflow-patterns",
+   "en": "After squashing 40 commits with an interactive rebase, my force pushes to the shared staging branch keep causing trouble. Analyse my history and habits.",
+   "tr": "Etkileşimli yeniden temellendirmeyle 40 işlemeyi birleştirdikten sonra, ortak hazırlık dalına yaptığım zorlamalı göndermeler sorun çıkarıyor. Geçmişimi ve alışkanlıklarımı incele."
+  },
+  {
+   "query_id": "q-train-007327",
+   "target": "research",
+   "en": "Before migrating our React 18 app to React 19 and Next.js 15, look up the official documentation on breaking changes in server components.",
+   "tr": "React 18 uygulamamızı React 19 ve Next.js 15'e taşımadan önce, sunucu bileşenlerindeki kırıcı değişiklikler için resmî belgelere bak."
+  },
+  {
+   "query_id": "q-train-057073",
+   "target": "nodejs-backend",
+   "en": "Scaffold an order processing service in Express and TypeScript with strict domain boundaries: pure business logic separated from the database layer.",
+   "tr": "Express ve TypeScript ile, saf iş mantığı veritabanı katmanından ayrılmış, kesin alan sınırları olan bir sipariş işleme hizmeti kur."
+  },
+  {
+   "query_id": "q-train-045929",
+   "target": "wiring",
+   "en": "I wrote a 400-line orchestrator in isolation and fear it's dead code. Check the entry point is registered and trace the call graph.",
+   "tr": "400 satırlık bir düzenleyiciyi tek başına yazdım ve ölü kod olmasından korkuyorum. Giriş noktasının kayıtlı olduğunu denetle ve çağrı çizgesini izle."
+  },
+  {
+   "query_id": "q-train-007850",
+   "target": "api-design-fundamentals",
+   "en": "For our new public inventory service, help us choose between REST, GraphQL and gRPC; mobile clients need specific nested fields.",
+   "tr": "Yeni herkese açık stok hizmetimiz için REST, GraphQL ve gRPC arasında seçim yapmamıza yardım et; mobil istemciler belirli iç içe alanlara ihtiyaç duyuyor."
+  },
+  {
+   "query_id": "q-train-020811",
+   "target": "OVS Database and Flow Analysis",
+   "en": "From the sosreport we collected, examine the Open vSwitch configuration and flow tables for drop flows on non-internal tables, and link them to pods.",
+   "tr": "Topladığımız sosreport'tan Open vSwitch yapılandırmasını ve akış tablolarını incele; iç olmayan tablolardaki düşürme akışlarını bul ve kapsüllerle ilişkilendir."
+  },
+  {
+   "query_id": "q-train-061501",
+   "target": "map-reduce",
+   "en": "Our monolithic payment router must support three new regional rules but is untestable. Generate several distinct approaches in parallel, then compare them.",
+   "tr": "Tek parça ödeme yönlendiricimiz üç yeni bölgesel kuralı desteklemeli ama sınanamıyor. Koşut olarak birkaç ayrı yaklaşım üret, sonra karşılaştır."
+  },
+  {
+   "query_id": "q-train-028496",
+   "target": "gpui-components",
+   "en": "Build a Zed-style command palette in Rust with fuzzy search and live completions triggered by a slash, using the popup menu and input crate.",
+   "tr": "Rust'ta Zed tarzı bir komut paleti kur: eğik çizgiyle açılan, bulanık arama ve canlı tamamlama yapan bir açılır menü ve giriş bileşeni kullan."
+  },
+  {
+   "query_id": "q-train-011317",
+   "target": "land-adopt-expand-blueprint",
+   "en": "Our enterprise account is stuck in the pilot phase. Write a phased success plan that maps the economic and technical stakeholders toward full adoption.",
+   "tr": "Kurumsal müşterimiz pilot aşamada takıldı. Ekonomik ve teknik karar vericileri tam benimsemeye doğru eşleyen, aşamalı bir başarı planı yaz."
+  },
+  {
+   "query_id": "q-train-055031",
+   "target": "nativewind-patterns",
+   "en": "In Expo, build a reusable settings screen that toggles light and dark mode and lays out correctly on both iOS and Android, using Tailwind classes.",
+   "tr": "Expo'da, açık ve koyu kip arasında geçiş yapan, iOS ve Android'de düzgün yerleşen, Tailwind sınıflarıyla yazılmış yeniden kullanılabilir bir ayarlar ekranı kur."
+  },
+  {
+   "query_id": "q-train-039550",
+   "target": "pydantic-ai-common-pitfalls",
+   "en": "Registering a database lookup as an agent tool raises a UserError about RunContext annotations, with the decorator and without it. What am I doing wrong?",
+   "tr": "Veritabanı aramasını etmen aracı olarak kaydederken RunContext açıklamalarıyla ilgili UserError alıyorum; süsleyiciyle de süsleyicisiz de oluyor. Neyi yanlış yapıyorum?"
+  },
+  {
+   "query_id": "q-train-035899",
+   "target": "fix-review-issues",
+   "en": "Resolve the critical and high findings from the automated review of our authentication module, skipping any that clash with our project rules.",
+   "tr": "Kimlik doğrulama modülümüzün otomatik incelemesindeki kritik ve yüksek bulguları gider; proje kurallarımızla çelişenleri atla."
+  },
+  {
+   "query_id": "q-train-060156",
+   "target": "mhc",
+   "en": "My 1200-layer JAX transformer collapses with standard residual connections. Implement a layer that replaces the identity skip with a learned manifold-constrained mapping.",
+   "tr": "1200 katmanlı JAX dönüştürücüm standart artık bağlantılarla çöküyor. Birim atlamayı öğrenilmiş, manifold kısıtlı bir eşlemeyle değiştiren bir katman gerçekle."
+  },
+  {
+   "query_id": "q-train-051449",
+   "target": "flask",
+   "en": "Scaffold a Python microservice with the application factory pattern: a paginated products endpoint, SQLAlchemy on PostgreSQL and JWT authentication.",
+   "tr": "Uygulama fabrikası kalıbıyla bir Python mikro hizmeti kur: sayfalanmış ürün uç noktası, PostgreSQL üzerinde SQLAlchemy ve JWT kimlik doğrulama."
+  },
+  {
+   "query_id": "q-train-056726",
+   "target": "query-language",
+   "en": "Report total pipeline value and opportunity counts by status for our Dealflow list, but only groups with at least five deals, with company details.",
+   "tr": "Dealflow listemiz için duruma göre toplam fırsat değerini ve sayısını raporla; yalnızca en az beş anlaşması olan gruplar, şirket ayrıntılarıyla birlikte."
+  },
+  {
+   "query_id": "q-train-030914",
+   "target": "implementation-plans",
+   "en": "Before we move our Node monolith to Go services, write a short executable plan, starting with whether our PostgreSQL schema supports the needed JSONB operations.",
+   "tr": "Node tek parçamızı Go hizmetlerine taşımadan önce kısa ve uygulanabilir bir plana ihtiyacım var; PostgreSQL şemamızın gereken JSONB işlemlerini desteklediğinden başla."
+  },
+  {
+   "query_id": "q-train-015167",
+   "target": "benchmarking",
+   "en": "Write tests/benchmarks/test_vector_search.py comparing the new implementation against the production baseline at 10k, 100k and 1M rows.",
+   "tr": "tests/benchmarks/test_vector_search.py dosyasını yaz: yeni gerçeklemeyi üretimdeki taban çizgisiyle 10 bin, 100 bin ve 1 milyon satırda karşılaştırsın."
+  },
+  {
+   "query_id": "q-train-038853",
+   "target": "awareness-analyzer",
+   "en": "For AI code reviewers, judge how aware our audience is of the problem and how saturated the market is, from competitor pages and our copy.",
+   "tr": "Yapay zekâ kod gözden geçiricileri için, rakip sayfalarından ve kendi metnimizden yola çıkarak kitlemizin sorunun ne kadar farkında olduğunu ve pazarın doygunluğunu değerlendir."
+  },
+  {
+   "query_id": "q-train-041787",
+   "target": "similarity-led",
+   "en": "Check our replacement engine's comparison logic for a tricky case: a Cree XPERED-L1-FKA against another XPERED variant with metadata-driven specifications.",
+   "tr": "Yedek parça motorumuzun karşılaştırma mantığını zor bir durumda denetle: Cree XPERED-L1-FKA ile üstveriye dayalı belirtimleri olan başka bir XPERED türevi."
+  },
+  {
+   "query_id": "q-train-022217",
+   "target": "opensaas-migration",
+   "en": "We're moving a KeystoneJS blog to the OpenSaaS Stack with our file structure intact. Guide me through removing the old packages and rewriting imports.",
+   "tr": "KeystoneJS blogunu dosya yapımızı koruyarak OpenSaaS Stack'e taşıyoruz. Eski paketleri kaldırma ve içe aktarmaları yeniden yazma adımlarında bana yol göster."
+  },
+  {
+   "query_id": "q-train-027346",
+   "target": "concatenative",
+   "en": "Implement a Python class that runs a Forth-like program string where data flows only through a stack, with no variables.",
+   "tr": "Verinin yalnızca yığın üzerinden aktığı, değişken kullanmayan Forth benzeri bir program dizgesini çalıştıran bir Python sınıfı gerçekle."
+  },
+  {
+   "query_id": "q-train-009934",
+   "target": "skill-creator",
+   "en": "Turn our recurring microservice onboarding workflow (security scan, schema validation, deployment manifests) into something Claude can reuse, following a structured process.",
+   "tr": "Yinelenen mikro hizmet dâhil etme akışımızı (güvenlik taraması, şema doğrulama, dağıtım bildirimleri) Claude'un yeniden kullanabileceği bir şeye, yapılandırılmış bir süreçle dönüştür."
+  },
+  {
+   "query_id": "q-train-026200",
+   "target": "analyzing-liquidity-pools",
+   "en": "Compare the ETH/USDC pools on Uniswap V3, Curve and Balancer by total value locked, daily volume and fee tiers for our treasury.",
+   "tr": "Hazinemiz için Uniswap V3, Curve ve Balancer'daki ETH/USDC havuzlarını kilitli toplam değer, günlük hacim ve ücret katmanlarına göre karşılaştır."
+  },
+  {
+   "query_id": "q-train-057062",
+   "target": "ZX FFI Reference",
+   "en": "On the ZX console, make a character loaded from ROM follow the camera with a delay, applying Y-up translation and rotation through the transform stack.",
+   "tr": "ZX konsolunda, ROM'dan yüklenen bir karakteri gecikmeli olarak kameranın peşinden götür; dönüşüm yığınıyla Y yukarı öteleme ve döndürme uygula."
+  },
+  {
+   "query_id": "q-train-022157",
+   "target": "AEM Block Reusability",
+   "en": "Before we code a product comparison component for our Edge Delivery site, check whether an existing collection already provides something similar.",
+   "tr": "Edge Delivery sitemiz için ürün karşılaştırma bileşenini kodlamadan önce, var olan bir derlemede benzeri bulunuyor mu diye denetle."
+  },
+  {
+   "query_id": "q-train-012286",
+   "target": "learning-language-level-calibration",
+   "en": "Our onboarding docs are written for advanced English speakers and the vocabulary is too dense for the international team. Assess and recalibrate the reading level.",
+   "tr": "Dâhil etme belgelerimiz ileri düzey İngilizce konuşanlara göre yazılmış ve söz varlığı uluslararası takım için fazla yoğun. Okuma düzeyini değerlendir ve yeniden ayarla."
+  },
+  {
+   "query_id": "q-train-000267",
+   "target": "redaction-tool",
+   "en": "Add a case file number type like CF-2024-001 to our masking patterns in lib/redaction/patterns.ts, and extend the tests.",
+   "tr": "lib/redaction/patterns.ts içindeki gizleme örüntülerimize CF-2024-001 gibi bir dava dosyası numarası türü ekle ve sınamaları genişlet."
+  },
+  {
+   "query_id": "q-train-017179",
+   "target": "tmdb",
+   "en": "Build a science fiction marathon for this weekend: the top five trending titles from the last two years rated above 7.8, excluding horror.",
+   "tr": "Bu hafta sonu için bilim kurgu maratonu hazırla: son iki yılın en çok ilgi gören, puanı 7,8 üstündeki beş yapımı, korku türünü eleyerek seç."
+  },
+  {
+   "query_id": "q-train-051962",
+   "target": "project-context",
+   "en": "Load the rules that apply to our European and Asian deployment zones, then audit the services directory for modules that violate them.",
+   "tr": "Avrupa ve Asya dağıtım bölgelerimize uygulanan kuralları yükle, sonra services klasörünü bunları çiğneyen modüller için denetle."
+  },
+  {
+   "query_id": "q-train-054230",
+   "target": "gradle-expert",
+   "en": "My macOS packaging task fails with UnsatisfiedLinkError for missing secp256k1 bindings while Android works. Audit the module's source set dependencies.",
+   "tr": "macOS paketleme görevim eksik secp256k1 bağlantıları yüzünden UnsatisfiedLinkError veriyor, Android'de ise sorun yok. Modülün kaynak kümesi bağımlılıklarını denetle."
+  },
+  {
+   "query_id": "q-train-046763",
+   "target": "compatibility-testing",
+   "en": "Our checkout breaks on iOS Safari and Android Chrome. Run a parallel suite across the latest browsers and devices with Playwright and BrowserStack.",
+   "tr": "Ödeme akışımız iOS Safari ve Android Chrome'da bozuluyor. Playwright ve BrowserStack ile en yeni tarayıcı ve aygıtlarda koşut bir sınama kümesi çalıştır."
+  },
+  {
+   "query_id": "q-train-054726",
+   "target": "maplibre-camera",
+   "en": "When a marker is clicked, fly the map cinematically to that location, setting the pitch to 45 degrees and rotating the bearing toward it.",
+   "tr": "Bir imlece tıklandığında haritayı o konuma sinematik biçimde uçur; eğimi 45 dereceye getir ve yönü oraya doğru döndür."
+  },
+  {
+   "query_id": "q-train-014356",
+   "target": "kirby-content-migration",
+   "en": "Rename hero_image_url to featured_banner across all landing page templates in English and French, only for published pages, without overwriting edited alt text.",
+   "tr": "Tüm açılış sayfası şablonlarında hero_image_url alanını featured_banner olarak yeniden adlandır; yalnızca yayımlanmış sayfalarda ve düzenlenmiş alternatif metinleri bozmadan."
+  },
+  {
+   "query_id": "q-train-014360",
+   "target": "applesauce-core",
+   "en": "For a Nostr feed viewer, set up a reactive timeline combining notes and reposts from selected authors, caching events in a store.",
+   "tr": "Bir Nostr akış görüntüleyicisi için, seçili yazarların notlarını ve yeniden paylaşımlarını birleştiren tepkisel bir zaman çizelgesi kur; olayları bir depoda önbellekle."
+  },
+  {
+   "query_id": "q-train-035477",
+   "target": "task-create",
+   "en": "Create a structured file for the database sharding initiative, linked to story 402, breaking the billing migration into trackable items with criteria.",
+   "tr": "Veritabanı parçalama girişimi için 402 numaralı öyküye bağlı yapılandırılmış bir dosya oluştur; faturalama göçünü ölçütleriyle izlenebilir parçalara böl."
+  },
+  {
+   "query_id": "q-train-036439",
+   "target": "presentations",
+   "en": "Write a script that staggers the build of three trend lines by 0.15 seconds, fades out last quarter's data, and applies slow in-out easing.",
+   "tr": "Üç eğilim çizgisinin belirmesini 0,15 saniye aralıkla sıralayan, geçen çeyreğin verisini soldurarak kaldıran ve yavaş giriş-çıkış yumuşatması uygulayan bir betik yaz."
+  },
+  {
+   "query_id": "q-train-013557",
+   "target": "operational-excellence",
+   "en": "Finance wants last month's Kubernetes spend by cost centre, and we must validate disaster recovery readiness before the board meeting. Help configure both.",
+   "tr": "Finans geçen ayın Kubernetes harcamasını masraf merkezine göre istiyor ve kurul toplantısından önce olağanüstü durum kurtarma hazırlığını doğrulamalıyız. İkisini de yapılandırmama yardım et."
+  },
+  {
+   "query_id": "q-train-057460",
+   "target": "skill-validation-gf3",
+   "en": "Write a validation script for our modular repository that enforces a GF(3) conservation law across role triads with deterministic colour assignment.",
+   "tr": "Modüler depomuz için, rol üçlüleri boyunca belirlenimci renk ataması yaparak GF(3) korunum yasasını dayatan bir doğrulama betiği yaz."
+  },
+  {
+   "query_id": "q-train-033225",
+   "target": "theme-creation",
+   "en": "Scaffold a Savoy look for our boutique hotel chain: inherit the default, register a gold and navy palette, and set up layout directories.",
+   "tr": "Butik otel zincirimiz için Savoy görünümünü kur: varsayılandan devral, altın ve lacivert renk paletini kaydet ve yerleşim klasörlerini oluştur."
+  },
+  {
+   "query_id": "q-train-031030",
+   "target": "academic-task-planner",
+   "en": "I uploaded the PDF for my Cibercultura course assignment four. Extract the deliverables into a markdown checklist; I start next Monday.",
+   "tr": "Cibercultura dersimin dördüncü ödevinin PDF'ini yükledim. Teslim edilecekleri markdown onay listesine çıkar; önümüzdeki pazartesi başlıyorum."
+  },
+  {
+   "query_id": "q-train-025828",
+   "target": "ln-200-scope-decomposer",
+   "en": "For our new fintech analytics platform, automate the whole breakdown from scope to epics to stories as Linear tickets, discovering the team identifier automatically.",
+   "tr": "Yeni finans teknolojisi analiz platformumuz için kapsamdan destanlara ve öykülere kadar tüm ayrıştırmayı Linear kayıtları olarak otomatikleştir; takım kimliğini kendiliğinden bul."
+  },
+  {
+   "query_id": "q-train-050162",
+   "target": "gemini-review",
+   "en": "I finished a cross-service authentication refactor touching five files and about 180 lines. Get a second model's opinion before I open the pull request.",
+   "tr": "Beş dosyaya ve yaklaşık 180 satıra dokunan hizmetler arası kimlik doğrulama düzenlemesini bitirdim. Çekme isteğini açmadan önce başka bir modelin görüşünü al."
+  },
+  {
+   "query_id": "q-train-061534",
+   "target": "group-sequential-methods",
+   "en": "Design a three-look oncology trial with interim analyses at 33, 67 and 100 percent of events, using alpha spending in R.",
+   "tr": "Olayların yüzde 33, 67 ve 100'ünde ara çözümleme yapılan üç bakışlı bir onkoloji denemesi tasarla; R'de alfa harcama yaklaşımını kullan."
+  },
+  {
+   "query_id": "q-train-044091",
+   "target": "sfh-viz",
+   "en": "Produce a visualisation package for my Hilbert curve fractal horn prototype, including a 3D render showing the internal cross-section.",
+   "tr": "Hilbert eğrili fraktal boru örneğim için bir görselleştirme paketi üret; iç kesiti gösteren üç boyutlu bir görüntü de olsun."
+  },
+  {
+   "query_id": "q-train-036186",
+   "target": "Nodes Credentials Patterns",
+   "en": "Our custom n8n node must support an API key for sandbox and OAuth2 with token refresh for production. Generate the credential types.",
+   "tr": "Özel n8n düğümümüz kum havuzu için API anahtarını, üretim için belirteç yenilemeli OAuth2'yi desteklemeli. Kimlik bilgisi türlerini üret."
+  },
+  {
+   "query_id": "q-train-039944",
+   "target": "b2c-logging",
+   "en": "Our nightly product feed export to the ERP needs its own named log file in Salesforce B2C Commerce, separate from the main application log.",
+   "tr": "ERP'ye giden gecelik ürün akışı dışa aktarımımız, Salesforce B2C Commerce'de ana uygulama günlüğünden ayrı, kendi adlı günlük dosyasına ihtiyaç duyuyor."
+  },
+  {
+   "query_id": "q-train-060666",
+   "target": "dna-insert",
+   "en": "Design forward and reverse primers to insert a 42 bp linker between the NcoI and XhoI sites of our pET-28a vector.",
+   "tr": "pET-28a vektörümüzün NcoI ve XhoI bölgeleri arasına 42 baz çiftlik bir bağlayıcı eklemek için ileri ve geri başlatıcıları tasarla."
+  },
+  {
+   "query_id": "q-train-009560",
+   "target": "clickup",
+   "en": "Create a task in the Q4 Launch list titled 'Finalize API documentation', assign it to Sarah, mark it urgent and due next Friday.",
+   "tr": "Q4 Launch listesinde 'API belgelerini tamamla' başlıklı bir görev oluştur, Sarah'ya ata, ivedi olarak işaretle ve önümüzdeki cumaya tarihle."
+  },
+  {
+   "query_id": "q-train-020900",
+   "target": "terraform-infra-ops",
+   "en": "Our deployment fails because the state backend is misconfigured after adding a Cloudflare Pages site and bucket. Check the settings under ops/infra.",
+   "tr": "Bir Cloudflare Pages sitesi ve kovası ekledikten sonra durum arka ucu yanlış yapılandırıldığı için dağıtımımız başarısız oluyor. ops/infra altındaki ayarları denetle."
+  },
+  {
+   "query_id": "q-train-055841",
+   "target": "test-strategy",
+   "en": "Before any code is written for the payment reconciliation service, produce a strategy document enforcing our 60/30/10 pyramid and coverage rules.",
+   "tr": "Ödeme mutabakat hizmeti için tek satır kod yazılmadan önce, 60/30/10 piramidimizi ve kapsam kurallarımızı dayatan bir strateji belgesi üret."
+  },
+  {
+   "query_id": "q-train-005199",
+   "target": "tidying",
+   "en": "Before I add an OAuth2 provider to UserSessionManager, the tangled inline validation and scattered error handling scare me. Apply Kent Beck's small structural improvements first.",
+   "tr": "UserSessionManager'a OAuth2 sağlayıcısı eklemeden önce, karmaşık satır içi doğrulama ve dağınık hata işleme beni korkutuyor. Önce Kent Beck'in küçük yapısal iyileştirmelerini uygula."
+  },
+  {
+   "query_id": "q-train-018053",
+   "target": "grpo",
+   "en": "Set up group relative policy optimisation with unsloth and trl, tracking reasoning length and self-questioning, with mixed precision variables set before import.",
+   "tr": "unsloth ve trl ile grup göreli ilke eniyilemesini kur; akıl yürütme uzunluğunu ve kendine soru sormayı izle, karışık duyarlık değişkenlerini içe aktarmadan önce ayarla."
+  },
+  {
+   "query_id": "q-train-011669",
+   "target": "codex-iterative-fix",
+   "en": "Our pipeline is red: the payment service integration tests fail with timeouts and assertion mismatches. Loop automatically until they pass.",
+   "tr": "İş hattımız kırmızı: ödeme hizmetinin bütünleşme sınamaları zaman aşımı ve doğrulama uyuşmazlıklarıyla başarısız oluyor. Geçene kadar kendiliğinden döngüye gir."
+  },
+  {
+   "query_id": "q-train-053700",
+   "target": "Obsidian Workflows & Second Brain Methodology",
+   "en": "I'm drowning in daily notes. Design a sustainable system that captures raw ideas into an inbox and enforces a weekly processing routine.",
+   "tr": "Günlük notlarımda boğuluyorum. Ham fikirleri bir gelen kutusuna alan ve haftalık işleme alışkanlığı dayatan sürdürülebilir bir düzen tasarla."
+  },
+  {
+   "query_id": "q-train-013389",
+   "target": "ml-pipeline-automation",
+   "en": "Our daily retraining workflow fails silently when the upstream sensor times out and the cross-task value is None. Add robust retries and Slack alerts.",
+   "tr": "Günlük yeniden eğitim akışımız, yukarı akıştaki algılayıcı zaman aşımına uğrayıp görevler arası değer boş geldiğinde sessizce başarısız oluyor. Sağlam yeniden deneme ve Slack uyarısı ekle."
+  },
+  {
+   "query_id": "q-train-002284",
+   "target": "quota-setting-calculator",
+   "en": "Sales wants to move from top-down to hybrid targets next year. Build a calculator using historical attainment and 12 percent market growth.",
+   "tr": "Satış, gelecek yıl yukarıdan aşağı hedeflerden karma modele geçmek istiyor. Geçmiş gerçekleşmeleri ve yüzde 12 pazar büyümesini kullanan bir hesaplayıcı kur."
+  },
+  {
+   "query_id": "q-train-048486",
+   "target": "BPM Transformation Partner",
+   "en": "Assess our 300-person healthcare provider at an ad-hoc process level with no dedicated team, and outline an 18-month roadmap to a managed state.",
+   "tr": "300 kişilik sağlık kuruluşumuzu, özel bir takımı olmayan ve süreçleri gelişigüzel bir düzeyde değerlendir; yönetilen bir duruma giden 18 aylık yol haritası çiz."
+  },
+  {
+   "query_id": "q-train-021188",
+   "target": "analytic-functions",
+   "en": "For my homework, rigorously verify that f(z) = z^2 + 1 is differentiable at z = 1 using the Cauchy-Riemann equations.",
+   "tr": "Ödevim için f(z) = z^2 + 1 işlevinin z = 1 noktasında türevlenebilir olduğunu Cauchy-Riemann denklemleriyle kesin biçimde doğrula."
+  },
+  {
+   "query_id": "q-train-023008",
+   "target": "learned-skills-index",
+   "en": "Build a multi-tenant billing engine with proration: the PostgreSQL schema with row-level security, the Node service enforcing isolation, and record what you learn.",
+   "tr": "Oransal faturalama yapan çok kiracılı bir motor kur: satır düzeyi güvenlikli PostgreSQL şeması, yalıtımı uygulayan Node hizmeti ve öğrendiklerinin kaydı."
+  },
+  {
+   "query_id": "q-train-030848",
+   "target": "implementing-query-pagination",
+   "en": "Users see duplicate and missing posts in our live activity feed because we page by offset while new data arrives. Move to cursors in Prisma.",
+   "tr": "Canlı etkinlik akışımızda, yeni veri gelirken konum kaydırmayla sayfaladığımız için kullanıcılar yinelenen ve eksik gönderiler görüyor. Prisma'da imleç tabanlı yönteme geç."
+  },
+  {
+   "query_id": "q-train-020225",
+   "target": "slim-skill-creator",
+   "en": "Orchestrate the whole creation workflow for a compliance audit capability for our fintech clients: define requirements and dependencies, then generate and integrate it.",
+   "tr": "Finans teknolojisi müşterilerimiz için uyumluluk denetimi yeteneğinin tüm oluşturma akışını yönet: gereksinimleri ve bağımlılıkları tanımla, sonra üret ve bütünleştir."
+  },
+  {
+   "query_id": "q-train-003459",
+   "target": "threat-modeling",
+   "en": "For our multi-tenant platform where tenants upload sensitive financial documents, run a STRIDE analysis of the data flow between client, API and storage.",
+   "tr": "Kiracıların duyarlı finansal belgeler yüklediği çok kiracılı platformumuzda, istemci, API ve depolama arasındaki veri akışı için STRIDE çözümlemesi yap."
+  },
+  {
+   "query_id": "q-train-041811",
+   "target": "decision-graph-analyzer",
+   "en": "After a schema migration our decision graph may be corrupted. Run a health check for orphaned stances and invalid similarity scores.",
+   "tr": "Bir şema göçünden sonra karar çizgemiz bozulmuş olabilir. Sahipsiz duruşlar ve geçersiz benzerlik puanları için bir sağlık denetimi çalıştır."
+  },
+  {
+   "query_id": "q-train-010897",
+   "target": "word-template-generator",
+   "en": "Export our Q3 investor material as a native .docx built directly from OOXML, so legal can sign off on the formatting.",
+   "tr": "Üçüncü çeyrek yatırımcı malzememizi, biçimlendirmeyi hukuk onaylayabilsin diye doğrudan OOXML'den kurulmuş yerel bir .docx olarak dışa aktar."
+  },
+  {
+   "query_id": "q-train-046794",
+   "target": "google-workspace",
+   "en": "Turn my Q3 performance review markdown into a document in Drive, insert a bar chart of the summary data on page two, then schedule it.",
+   "tr": "Üçüncü çeyrek başarım değerlendirmemi markdown'dan Drive'da bir belgeye çevir, özet verinin çubuk grafiğini ikinci sayfaya ekle, sonra zamanla."
+  },
+  {
+   "query_id": "q-train-026052",
+   "target": "agent-creator",
+   "en": "Walk me through creating a security audit helper that scans our Python microservices for hardcoded secrets and insecure dependencies before merges.",
+   "tr": "Birleştirmelerden önce Python mikro hizmetlerimizi koda gömülü sırlar ve güvensiz bağımlılıklar için tarayan bir güvenlik denetimi yardımcısı oluşturmada bana yol göster."
+  },
+  {
+   "query_id": "q-train-012168",
+   "target": "python-regression-statistics",
+   "en": "My housing price model shows severe heteroskedasticity and extreme outliers skewing the coefficients. Help me diagnose and fix the regression.",
+   "tr": "Konut fiyatı modelim ciddi değişen varyans ve katsayıları çarpıtan uç değerler gösteriyor. Bağlanımı tanılamama ve düzeltmeme yardım et."
+  },
+  {
+   "query_id": "q-train-018218",
+   "target": "component-development",
+   "en": "Build a port scanning service that wraps nmap in a container, taking targets and a port range, with dynamic ports and retry policies.",
+   "tr": "nmap'i bir kapsayıcıda saran, hedefleri ve bağlantı noktası aralığını alan, devingen bağlantı noktaları ve yeniden deneme ilkeleri olan bir tarama hizmeti kur."
+  },
+  {
+   "query_id": "q-train-042422",
+   "target": "gabb-code-navigation",
+   "en": "In a 500-line file I cannot find where validate_input_stream is defined or which helper structures it uses. Preview the layout first, then locate it.",
+   "tr": "500 satırlık bir dosyada validate_input_stream işlevinin nerede tanımlandığını ve hangi yardımcı yapıları kullandığını bulamıyorum. Önce dosyanın yerleşimine bak, sonra bul."
+  },
+  {
+   "query_id": "q-train-020472",
+   "target": "mermaid-diagram-generator",
+   "en": "Visualise our investigation-to-specification flow: a request hits triage, which routes either to a quick fix or a deep-dive path with two parallel agents.",
+   "tr": "İnceleme-belirtim akışımızı görselleştir: istek önce ayrıştırmaya gelir, oradan ya hızlı düzeltmeye ya da iki koşut etmenli derinlemesine araştırma yoluna gider."
+  },
+  {
+   "query_id": "q-train-044269",
+   "target": "implementation-planner",
+   "en": "Our requirements for moving the reporting monolith to event-sourced services are too vague to code. Read research.md, find the missing integration points, and plan.",
+   "tr": "Raporlama tek parçasını olay kaynaklı hizmetlere taşıma gereksinimlerimiz kodlamaya başlayamayacak kadar belirsiz. research.md dosyasını oku, eksik bütünleşme noktalarını bul ve planla."
+  }
+ ]
+}

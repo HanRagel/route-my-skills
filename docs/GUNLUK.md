@@ -348,3 +348,61 @@ $9,46 (sınır $13).
   karışık; gövde deneyi ayrıca yapılacak (PLAN §4.4). Bu sonuçla ayar yapılmayacak.
 
 **Sonraki adım:** kullanıcının onayıyla 5. madde (e5-small int8 + RRF, train havuzunda karşılaştırma).
+
+## 2026-12-28 — Oturum 12: hibrit karşılaştırması, kısa TR/EN seti, CI
+
+**Kullanım:** bir önceki turdan sonra haftalık `/usage` %68. Bu oturumda da `claude -p` çağrısı yok.
+Eval havuzuna dokunulmadı; bütün ölçümler train havuzunda.
+
+**Kod notları**
+- `BM25F` artık alan uzunluğu toplamlarını eklerken biriktiriyor; ortalama her sorguda yeniden hesaplanmıyor.
+- Aynı adlı skill'ler artık belgedeki önceliğe göre çözülüyor (kurumsal > kişisel > proje; diğer klasörlerde önce
+  verilen kazanır) ve gölgede kalanlar `rms index` çıktısında bildiriliyor. Kaynak:
+  code.claude.com/docs/en/skills, "Resolve skills that share a name" (28.12.2026). İç içe proje skill'leri,
+  eklenti ad alanları (`eklenti:skill`) ve `--add-dir` ön ekleri henüz modellenmedi.
+
+**Üç yöntem, SkillRet train havuzu, 2.000 istek** (tohum 20261228; `results/compare_train_2000.json`)
+
+| Yöntem | R@1 | R@3 | R@5 | MRR | gecikme p50 | p95 |
+|---|---|---|---|---|---|---|
+| BM25F | 31,17 | 43,55 | 48,16 | 63,14 | 13,7 ms | 22,9 ms |
+| e5-small int8 | 17,87 | 25,29 | 29,10 | 38,23 | 12,4 ms | 17,6 ms |
+| RRF hibrit | 28,33 | 39,03 | 44,06 | 58,34 | 26,5 ms | 39,2 ms |
+
+Eşleştirilmiş farklar (%95 önyükleme aralığı, 10.000 yeniden örnekleme): hibrit − BM25F R@5 **−4,10
+[−5,42; −2,77]**; e5 − BM25F R@5 −19,06 [−20,68; −17,42]. Yani hibrit BM25F'in **altında** ve aralık sıfırı
+içermiyor.
+
+**Kısa TR/EN seti** (`experiments/phase1/short_en_tr.json`, `results/compare_short_en_tr.json`)
+- 100 istek, train havuzundan tek hedefli sorgulardan seçildi (tohum 20261229), 2.000'lik örnekle çakışmıyor.
+  **Set sentetiktir:** kısa İngilizce hâlleri de Türkçe çevirileri de Claude yazdı; çeviri anadil konuşucusu
+  işi değil. Her istek en çok 25 kelime ve hedefin adını içermiyor.
+
+| | BM25F R@5 | e5 R@5 | hibrit R@5 | hibrit − BM25F R@5 (%95 GA) |
+|---|---|---|---|---|
+| İngilizce | 49 | 26 | 43 | −6,0 [−13,0; +1,0] |
+| Türkçe | 18 | 5 | 20 | +2,0 [−5,0; +9,0] |
+
+- **Karar (ön kurala göre): embedding eklenmiyor.** Hibrit İngilizcede BM25F'i geçmiyor (fark negatif),
+  Türkçede de anlamlı biçimde geçmiyor (aralık sıfırı içeriyor). Çok dilli e5 Türkçe açığını kapatmadı.
+- **Ayrı ve önemli bulgu:** katalog İngilizce olduğu için Türkçe istekler her üç yöntemde de çok daha kötü
+  (R@5: 18 / 5 / 20, İngilizcede 49 / 26 / 43). Türkçe desteği için başka bir yol gerekiyor; bu, sonraki
+  aşamanın konusu.
+- Niceleme suçlu değil: int8 ile fp32, 2.200 skill'lik bir alt kümede neredeyse aynı (R@5 39,17'ye 39,58).
+
+**Kapı isteklerinde gerçek yönlendirici** (`results/gate_prompts_retrieval.json`; yalnızca değerlendirme, ayar yok)
+
+| Yöntem | EN ilk 3 | TR ilk 3 | Toplam (hedef ya da kabul edilen ikiz) |
+|---|---|---|---|
+| BM25F | 6/15 | 0/15 | 7/30 |
+| e5 | 5/15 | 1/15 | 7/30 |
+| hibrit | 6/15 | 1/15 | 9/30 |
+
+Kapıdaki 25/30'luk benimseme oranı elle doğru verilen önerilerle elde edilmişti. Gerçek yönlendirici bu
+isteklerde hedefi ilk 3'e yalnızca 30'da 7 (BM25F) koyabiliyor. **Darboğaz benimseme değil, getirme.**
+
+**CI ve paketleme:** `.github/workflows/tests.yml` testleri Linux ve Windows'ta, Python 3.10 ve 3.13 ile
+çalıştırıyor ve `rms index` / `rms route` için küçük bir uçtan uca adım içeriyor. Embedding bağımlılıkları
+`[embeddings]` ek grubunda; temel sürüm yalnızca stdlib.
+
+**Sonraki adım:** PR gözden geçirilecek. Türkçe getirme açığı ve gövde indeksleme deneyi sonraki aşamanın konusu.
