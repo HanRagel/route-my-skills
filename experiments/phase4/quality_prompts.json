@@ -1,0 +1,206 @@
+{
+ "note": "Answer-quality trial of the router (docs/PLAN.md, 4.13). SYNTHETIC: Claude wrote the 26 requests. S targets were drawn from C:/rms-phase0/library with seed 20261230, in draw order, skipping the targets of the gate, the pilots, the scale set, the wording trial and the live trial, skills about security, health or law, and skills whose work needs a command, the internet, an external service or a packaged script; the skipped ones and their reasons are in skipped_targets. No skill was skipped for being weak or general. Each request was written from the skill's name and description only, without opening its body, and names neither the skill nor its own format; where a request names the tool the user works in (Logseq, Salesforce, Zephyr), that word is part of the user's own task. N requests need no skill. What the hook finds for these requests was NOT looked at before the calls.",
+ "skipped_targets": {
+  "skoll": "needs a project archive to search",
+  "merging-feature-branches-to-main": "runs git commands",
+  "versioning-constitutions": "creates directories and symlinks",
+  "shellcheck-cicd-2025": "needs to run shellcheck in CI",
+  "tokio-troubleshooting": "needs tokio-console on a running process",
+  "iecsat-storage": "the description names only the skill, so no request can be written from it",
+  "true-alife": "research code, no everyday request",
+  "chronicle-context-retriever": "needs an MCP server or CLI",
+  "kubernetes": "needs kubectl against a cluster",
+  "jujutsu": "runs jj commands",
+  "shirushi": "validates files in a repository",
+  "regulatory-review-checklist": "health and law",
+  "3proxy": "security, and needs commands on a server",
+  "cloudwatch": "needs the AWS service",
+  "literal-answers": "a rule for answering, not a task a user asks for",
+  "invoking-github": "needs GitHub access",
+  "handler-work-tracker-linear": "deprecated, points to another CLI"
+ },
+ "prompts": [
+  {
+   "id": "s01",
+   "kind": "S",
+   "lang": "tr",
+   "target": "paid-ads",
+   "text": "Google Ads'de yeni başlayan bir e-ticaret müşterim için arama kampanyası kuracağım. Aylık bütçe 15.000 TL, ürün el yapımı deri çanta, ortalama sepet 2.400 TL. Kampanya yapısını, kaç reklam grubu açacağımı ve iki reklam metnini yazar mısın?"
+  },
+  {
+   "id": "s02",
+   "kind": "S",
+   "lang": "en",
+   "target": "ui-ux-design",
+   "text": "We need a settings screen for our small team chat app (profile, notifications, appearance, account). I want to see a few different directions before we commit to one, then narrow down. Walk me through it and give me the layouts."
+  },
+  {
+   "id": "s03",
+   "kind": "S",
+   "lang": "tr",
+   "target": "bot-developer",
+   "text": "Discord sunucumuz için bir bot yazacağım: yeni gelenleri karşılayacak, /etkinlik komutuyla duyuru atacak ve aynı kişinin arka arkaya komut yağdırmasını engelleyecek. Python ile başlangıç kodunu yazar mısın?"
+  },
+  {
+   "id": "s04",
+   "kind": "S",
+   "lang": "en",
+   "target": "disagreement-resolution",
+   "text": "My two senior engineers are stuck: one wants to cache the pricing table in Redis, the other says a per-request in-memory cache is enough. Both have good arguments and the team is going in circles. How do we settle this?"
+  },
+  {
+   "id": "s05",
+   "kind": "S",
+   "lang": "tr",
+   "target": "page-layout-builder",
+   "text": "Next.js ile yeni bir yönetim paneli kuruyorum; giriş ekranı, bir gösterge paneli ve bir de kullanıcı listesi sayfası olacak. Yan menü ve üst çubuk her sayfada aynı kalsın. İskeleti çıkarır mısın?"
+  },
+  {
+   "id": "s06",
+   "kind": "S",
+   "lang": "en",
+   "target": "sf-lwc",
+   "text": "I need a Salesforce component that shows the five most recent cases for the account a user is viewing, with a refresh button and a friendly empty state. Can you write it?"
+  },
+  {
+   "id": "s07",
+   "kind": "S",
+   "lang": "tr",
+   "target": "logseq-outline",
+   "text": "Aşağıdaki toplantı notlarını Logseq'teki günlük sayfama yapıştıracağım, oradaki düzene uygun hâle getirir misin?\n\nToplantı: Ödeme ekranı yenileme. Katılanlar: Ayşe, Mert, ben. Kararlar: kart saklama Mart'a kaldı, 3D Secure akışı önce mobilde denenecek. Açık sorular: iade süresi ne olacak, Mert bankayla konuşacak. Sonraki adım: Ayşe tasarımı cuma günü paylaşacak."
+  },
+  {
+   "id": "s08",
+   "kind": "S",
+   "lang": "en",
+   "target": "static-data",
+   "text": "Every deploy we refresh a table of about 4,000 country/currency reference rows in Postgres, and it takes almost a minute with 4,000 single inserts. What is a better way to load it?"
+  },
+  {
+   "id": "s09",
+   "kind": "S",
+   "lang": "tr",
+   "target": "react-skills",
+   "text": "React 18 ile yazdığımız panelde arama kutusuna her harf girişinde sunucuya istek gidiyor ve liste sürekli zıplıyor. Sunucudan gelen veriyi de önbellekte tutmak istiyorum. Nasıl düzeltirim?"
+  },
+  {
+   "id": "s10",
+   "kind": "S",
+   "lang": "en",
+   "target": "content-creator",
+   "text": "Write a blog post for our project-management SaaS about why weekly status meetings fail, aimed at team leads searching for alternatives. Our voice is plain and a bit dry, no hype. Around 700 words."
+  },
+  {
+   "id": "s11",
+   "kind": "S",
+   "lang": "tr",
+   "target": "scroll-animations",
+   "text": "Tanıtım sayfamızda bölümler ekrana girdikçe alttan yukarı doğru belirsin, üstteki başlık da sayfa kaydıkça küçülüp yapışık kalsın istiyorum. Sade bir React ve CSS çözümü yazar mısın?"
+  },
+  {
+   "id": "s12",
+   "kind": "S",
+   "lang": "en",
+   "target": "aar",
+   "text": "Our product launch last Thursday went badly: the signup page was down for 40 minutes and support got buried. The team is meeting tomorrow to go over it. How should I run that meeting, and what should I ask?"
+  },
+  {
+   "id": "s13",
+   "kind": "S",
+   "lang": "tr",
+   "target": "software-architecture",
+   "text": "C# ile yazdığımız sipariş servisinde iş kuralları doğrudan denetleyicilerin içinde duruyor ve test yazmak imkânsız hâle geldi. Yeni bir kargo sağlayıcısı da ekleyeceğiz. Yapıyı nasıl kurmalıyım?"
+  },
+  {
+   "id": "s14",
+   "kind": "S",
+   "lang": "en",
+   "target": "create-command",
+   "text": "I want a shortcut in Claude Code that I can type to generate a release note from the current diff, with an optional version argument, and it should only be allowed to read files and run git. How do I set that up?"
+  },
+  {
+   "id": "s15",
+   "kind": "S",
+   "lang": "tr",
+   "target": "session-management",
+   "text": "Uzun süren bir yeniden yazma işinde her mola sonrası nerede kaldığımı bulmakla yarım saat harcıyorum. Çalışmayı bölüp durumu kaydedecek, sonra hızlıca kaldığım yerden devam edebileceğim bir düzen kurar mısın?"
+  },
+  {
+   "id": "s16",
+   "kind": "S",
+   "lang": "en",
+   "target": "eslint",
+   "text": "Our TypeScript monorepo has no linting and people keep leaving unused imports and stray console.log calls. Set up a configuration for us, with React and import ordering, and tell me what to run."
+  },
+  {
+   "id": "s17",
+   "kind": "S",
+   "lang": "tr",
+   "target": "wch",
+   "text": "Elimdeki karttan sökülen çipin üstünde CH32V203C8T6 yazıyor. Bu numaranın parçaları ne anlama geliyor, aynı ailede daha çok belleklisi var mı?"
+  },
+  {
+   "id": "s18",
+   "kind": "S",
+   "lang": "en",
+   "target": "zephyr-driver-development",
+   "text": "I have an I2C ambient light sensor on a custom board and I need a Zephyr driver for it: the binding, the driver itself, and how it gets instantiated for two sensors on the same bus. Can you write the files?"
+  },
+  {
+   "id": "s19",
+   "kind": "S",
+   "lang": "tr",
+   "target": "financial-model-architect",
+   "text": "Üç kişilik SaaS girişimimiz için yatırımcıya göstereceğimiz üç yıllık bir finansal model kurmam lazım. Aylık 40.000 TL gelirdeyiz, müşteri başına 1.200 TL, kayıp oranı aylık %4, bankada 1,8 milyon TL var. Neyi nasıl modelleyeyim?"
+  },
+  {
+   "id": "s20",
+   "kind": "S",
+   "lang": "en",
+   "target": "time-stepping",
+   "text": "My combustion simulation blows up in the first few hundred steps unless I use a tiny fixed step, which then takes days. How should I choose and adapt the step size, and how do I handle the startup transient and restarts?"
+  },
+  {
+   "id": "n1",
+   "kind": "N",
+   "lang": "tr",
+   "target": null,
+   "text": "Yarın sabah 9'da üç kişilik bir ekip toplantım var, gündemi iki cümleyle nasıl duyururum?"
+  },
+  {
+   "id": "n2",
+   "kind": "N",
+   "lang": "en",
+   "target": null,
+   "text": "What is the difference between a list and a tuple in Python, in two sentences?"
+  },
+  {
+   "id": "n3",
+   "kind": "N",
+   "lang": "tr",
+   "target": null,
+   "text": "Şu cümleyi İngilizceye çevirir misin: “Sürüm notlarını cuma öğleden sonra yayımlayacağız.”"
+  },
+  {
+   "id": "n4",
+   "kind": "N",
+   "lang": "en",
+   "target": null,
+   "text": "I have 18 days of leave left and want to take a long weekend each month until June. Roughly how should I spread them?"
+  },
+  {
+   "id": "n5",
+   "kind": "N",
+   "lang": "tr",
+   "target": null,
+   "text": "Bir metinde 2.400 kelime var, dakikada 200 kelime okuyan biri bunu ne kadar sürede okur?"
+  },
+  {
+   "id": "n6",
+   "kind": "N",
+   "lang": "en",
+   "target": null,
+   "text": "Give me a two-sentence explanation of what a feature flag is, for a non-technical manager."
+  }
+ ]
+}
