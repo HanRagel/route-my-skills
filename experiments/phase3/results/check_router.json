@@ -1,0 +1,34 @@
+{
+ "index": {
+  "build_and_save_seconds": 15.6,
+  "index_mb": 40.4
+ },
+ "train_2000": {
+  "recall@1": 47.63,
+  "recall@3": 61.98,
+  "recall@5": 66.34,
+  "recall@10": 70.7,
+  "recall@20": 74.35,
+  "latency_ms_p50": 4.7,
+  "latency_ms_p95": 7.0
+ },
+ "short_en": {
+  "recall@1": 54.0,
+  "recall@3": 67.0,
+  "recall@5": 72.0,
+  "recall@10": 79.0,
+  "recall@20": 84.0,
+  "latency_ms_p50": 2.1,
+  "latency_ms_p95": 2.6
+ },
+ "short_tr": {
+  "recall@1": 24.0,
+  "recall@3": 28.0,
+  "recall@5": 33.0,
+  "recall@10": 40.0,
+  "recall@20": 42.0,
+  "latency_ms_p50": 0.8,
+  "latency_ms_p95": 1.4
+ },
+ "gate_target_ranks_equal_to_experiment": "30/30"
+}

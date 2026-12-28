@@ -501,7 +501,8 @@ Kaydedilecekler:
   NDCG@10 64,83 (makalenin BM25'i 51,69). Gövde metni indekslenmiyor; gövde deneyi §4.4'te duruyor.
 - **Gövde deneyi yapıldı** (2026-12-28, train havuzu, `experiments/phase2/`): tam gövde alanı (ağırlık 0,1) ve istekte her
   kelimeyi bir kez saymak R@5'i 48,2'den 66,3'e, kısa TR setinde 18'den 33'e, kapı isteklerinde ilk 3'ü (ikizlerle)
-  7/30'dan 13/30'a çıkardı. Yönlendiriciye eklenmesi kullanıcı kararını bekliyor. Türkçe çeviri alanı her istekte
+  7/30'dan 13/30'a çıkardı. Kullanıcı onayıyla yönlendiriciye eklendi; indeks artık SQLite dosyası,
+  yalnızca stdlib, 10.123 skill'de yönlendirme p95 7,0 ms. Türkçe çeviri alanı her istekte
   aranınca İngilizceyi bozdu; yalnızca Türkçe isteklerde +7 puan [0; 14], kanıtlanmadı. Kazanç SkillRet'te şişkin olabilir.
 
 ### 5.1 Kapı geçilemezse alternatifler
