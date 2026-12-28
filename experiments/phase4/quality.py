@@ -328,7 +328,9 @@ def answer_row(pid, arm, path):
             "library_reads_denied": denied, "permission_denials": len(res.get("permission_denials") or []),
             "mcp": [m.get("status") for m in (init.get("mcp_servers") or [])],
             "tool_offered": TOOL in (init.get("tools") or []), "model": init.get("model"),
-            "trace_in_answer": bool(re.search(r"route-my-skills|search_skills|rms-phase0", answer, re.I)),
+            # Our own names, or the library path. The folder the call runs in also sits under rms-phase0 and the
+            # model may quote it, and some requests are about writing a SKILL.md: neither is a trace of the router.
+            "trace_in_answer": bool(re.search(r"route-my-skills|search_skills|rms-phase0[/\\]library", answer, re.I)),
             "answer_chars": len(answer), "turns": res.get("num_turns"),
             "input_tokens": (usage.get("input_tokens") or 0) + (usage.get("cache_read_input_tokens") or 0)
             + (usage.get("cache_creation_input_tokens") or 0),

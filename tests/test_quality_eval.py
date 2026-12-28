@@ -87,6 +87,15 @@ def test_a_skill_md_mention_is_not_a_router_trace(tmp_path):
     assert quality.answer_row("s14", "none", f)["trace_in_answer"] is False
 
 
+def test_quoting_the_working_folder_is_not_a_router_trace(tmp_path):
+    """The folder a call runs in sits under the same root as the library, and the model may quote it."""
+    f = tmp_path / "answers" / "s16_none.jsonl"
+    write_stream(f, r"The checkout I can see (C:\rms-phase0\quality-work\project_none) has no source files.")
+    assert quality.answer_row("s16", "none", f)["trace_in_answer"] is False
+    write_stream(f, r"I read C:\rms-phase0\library\eslint\SKILL.md for this.")
+    assert quality.answer_row("s16", "none", f)["trace_in_answer"] is True
+
+
 def test_the_budget_keeps_room_for_the_most_expensive_call_of_the_phase(tmp_path):
     assert quality.phase_cost(tmp_path, "answers", 0.35) == 0.35
     write_stream(tmp_path / "answers" / "s01_router.jsonl", "a", cost=0.3)
