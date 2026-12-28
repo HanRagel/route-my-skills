@@ -693,6 +693,7 @@ işareti için önerinin "gerekmiyorsa yok say" tarafını güçlendirmeyi ya da
 - **Bulgu:** SkillRet'in çok hedefli isteklerinde ilgisiz etiketler var; arama tek hedefli isteklerle ölçülmeli.
 - Aşama 1 ve 2 betiklerinde k1 1,2'ye sabitlendi, böylece eski sayılar yeniden üretilebilir. Aşama 3 betikleri gönderilen
   ağırlıkları kullanır; eski sonuçları kendi commit'lerinde üretilir. PLAN'daki "5. Yol haritası" başlığı geri kondu.
-- 119 test geçti. `claude -p` çağrısı yok.
+- §4.13'ün 20 S isteğinde (kural önce commit'lendi, `7dc6036`) hedef ilk 5'te 11 → 11, ilk 3'te 7 → 9: birleştirme öneriliyor.
+- 152 test geçti. `claude -p` çağrısı yok.
 
 **Sonraki adım:** birleştirme (kullanıcı onayıyla), ardından Windows'ta `git pull`, `rms index` ve hook süresi ölçümü.
