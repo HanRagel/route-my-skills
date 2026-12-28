@@ -475,3 +475,33 @@ Sonra daha büyük bir Türkçe setle Türkçe alanı ve ilk 10 adayla modelin d
 
 **Sonraki adım:** daha büyük bir Türkçe setle "yalnızca Türkçe isteklerde çeviri alanı" denemesi; ayrıca modele 10 aday
 verildiğinde doğru skill'i seçip seçmediğinin ölçümü (`claude -p` gerektirir, kullanıcı onayıyla).
+
+## 2026-12-28 — Oturum 15 (Windows): hook öncesi süre ölçümü, sınır aşıldı
+
+- Dal `phase3-hook`. Kullanıcı koşulu: `rms route` Windows'ta p95 < 150 ms ise servis yazılmadan hook'a geçilir, değilse
+  durulur. **Sonuç: p95 309–357 ms, sınır aşıldı.** Hook yazılmadı; seçenek kararı kullanıcıda.
+- Ölçüm (`experiments/phase3/measure_cli.py`, `results/route_windows.json`; Windows 11, 3.000 skill, 100'er çalıştırma,
+  süreç başlatma dahil; ikinci tur, ilk turda p95 289–328 ms):
+
+| Python | `rms route` p50 / p95 | boş açılış p50 / p95 |
+|---|---|---|
+| Microsoft Store 3.10 | 292 / 309 ms | 130 / 144 ms |
+| venv 3.10 (`python -m`) | 323 / 339 ms | 170 / 179 ms |
+| venv 3.10 (`rms.exe`) | 341 / 357 ms | |
+
+- **Neden:** indeksi açma ve arama süreç içinde yalnızca p50 6,6, p95 10,2 ms. Gerisi Python'un açılışı ve modül yükleme
+  (`dataclasses`, `argparse`, `pathlib`, `json`).
+- **Tek seferlik yoklama** (50'şer çalıştırma, tek istek, prototip kod, depoda değil; p50 / p95):
+
+| Yol | Süre |
+|---|---|
+| Store 3.10, en az import, `-I -S` | 154 / 171 ms |
+| python.org 3.13, bugünkü `rms route` | 137 / 164 ms |
+| python.org 3.13, en az import, `-S` | 75 / 88 ms |
+| Node 22, `node:sqlite` ile doğrudan arama | 101 / 113 ms |
+
+  3.13 kurulumu bu bilgisayarda bozuk (`python.exe` ile `Lib` ayrı klasörlerde); yalnızca `PYTHONHOME` verilerek ölçüldü.
+- `rms index` varsayılan klasörlerde 0 skill buldu: `~/.claude/skills` altındakiler `synced/<kimlik>/<ad>` biçiminde iç içe,
+  yönlendirici yalnızca bir düzey tarıyor.
+
+**Sonraki adım (kullanıcı kararı):** hangi yolla hızlandırılacağı seçilecek; sonra hook, eşik, günlük ve kurulum.
