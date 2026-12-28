@@ -229,11 +229,12 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
 
 ### 4.7 Hook'un ilk sürümü: kararlar (2026-12-28)
 - **Süre sınırı bu sürüm için p95 200 ms** (kullanıcı kararı; önceki koşul 150 ms). Gerekçe:
-  - Sürenin çoğu bizim kodumuz değil: Store Python'u hiçbir iş yapmadan p95 98 ms sürüyor.
+  - Sürenin çoğu bizim kodumuz değil: Store Python'u hiçbir iş yapmadan p95 97 ms sürüyor.
   - Kullanıcı Python'u şimdi yeniden kurmayacak; hook'un bilgisayardaki Store Python'uyla çalışması isteniyor.
   - 150 ms için servis ya da ikinci bir dil (Node) gerekirdi. İkisi de bu aşamada bakım yükünü haklı çıkarmıyor.
   - python.org Python'uyla kaba prototip p95 88 ms verdi; daha hızlı yol kod değişmeden açık.
-- **Ölçülen:** hook p95 163 ms, uzun yapıştırmada 179 ms (3.000 skill, 200'er çalıştırma). Sınırın altında.
+- **Ölçülen** (yeni başlatma satırıyla, Oturum 17): hook p95 155 ms, uzun yapıştırmada 176 ms (3.000 skill, 200'er
+  çalıştırma). Sınırın altında. Eski başlatmayla 163 ve 179 ms idi.
 - **Servis yok.** §3'teki servis tasarımı bu sürümde geçerli değil: embedding kullanılmadığı için modeli bellekte tutmaya
   gerek kalmadı. İndeks SQLite'tan doğrudan okunuyor.
 - **Güven eşiği yok.** Dört basit sinyalin hiçbiri önceden yazılan ölçütü geçmedi (`experiments/phase3/threshold.py`).

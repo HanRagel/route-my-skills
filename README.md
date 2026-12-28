@@ -148,14 +148,13 @@ skills, Python 3.10 from the Microsoft Store, 200 runs each.
 
 | Message | p50 | p95 |
 |---|---|---|
-| Short request (about 150 characters) | 155 ms | **163 ms** |
-| Long paste (13,000 characters) | 169 ms | 179 ms |
-| Python alone, doing nothing | 92 ms | 98 ms |
+| Short request (about 150 characters) | 141 ms | **155 ms** |
+| Long paste (13,000 characters) | 159 ms | 176 ms |
+| Python alone, doing nothing | 87 ms | 97 ms |
 
 Our limit for this version is 200 ms at p95. Most of the time is the start of Python, and a rough test with Python from
 python.org took about half as long. A suggestion adds about 300 tokens to a message (p95 315, estimated as
 characters / 4).
-These times are from before a small change to how the hook is started; they will be measured again on the same laptop.
 
 Data: [short requests](experiments/phase3/results/hook_windows.json) ·
 [long paste](experiments/phase3/results/hook_windows_long.json) ·
@@ -279,7 +278,7 @@ skill'i gerçekten kullanıyor mu?
   yüklenmesi, cevabın kalitesi değil. Deney tek modelle ve 1M token'lık bağlam penceresiyle yapıldı.
 - Gerçek yönlendirici aynı 30 istekte doğru skill'i ilk üçe **9 kez** koyabildi (önceden kabul edilen
   eşdeğerlerle 13). Türkçe 15 istekte bu sayı yalnızca 2 (eşdeğerlerle 3). Şu anki öncelik bu.
-- Hook'un tamamı, Python'un açılışı dahil, 3.000 skill'de p95 163 ms sürüyor (tek bir Windows bilgisayarda, Microsoft
+- Hook'un tamamı, Python'un açılışı dahil, 3.000 skill'de p95 155 ms sürüyor (tek bir Windows bilgisayarda, Microsoft
   Store Python'uyla). Mesaj başına yaklaşık 300 token ekliyor.
 - Skill gerekmeyen mesajları ayıracak güvenilir bir eşik bulunamadı. Hook bu mesajlarda da öneri verebiliyor.
 

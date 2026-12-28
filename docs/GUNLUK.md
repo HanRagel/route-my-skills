@@ -591,3 +591,22 @@ gerçek yönlendirici önerileriyle karşılaştırmak (`claude -p` gerektirir, 
 - **Ölçülecek:** yeni başlatma satırıyla Windows süresi. README ve PLAN'daki 163 / 179 ms eski başlatmayla ölçüldü.
 
 **Sonraki adım:** Windows'ta hook'u yeniden kurup `measure_hook.py` ile süreyi ölçmek; sonra birleştirme (kullanıcı onayıyla).
+
+## 2026-12-28 — Oturum 17 (Windows): yeni başlatma satırıyla süre
+
+- Library indeksi yeniden oluşturuldu (2.994 skill; 6'sının frontmatter'ı bozuk), hook `C:\rms-phase0\proj_hook` projesine yeni
+  başlatma satırıyla, `--log` olmadan yeniden kuruldu.
+- **Süre** (`measure_hook.py`, 200'er çalıştırma, aynı bilgisayar ve Store Python'u; istekler önceki ölçümle aynı, uzun yapıştırma
+  README'nin o günkü 13.446 karakterlik hâli, commit `1f445fe`):
+
+| | p50 | p95 | en çok | önceki p95 |
+|---|---|---|---|---|
+| kısa istekler | 140,9 ms | **154,9 ms** | 191,6 ms | 163,1 ms |
+| uzun yapıştırma | 159,3 ms | 175,5 ms | 187,0 ms | 178,8 ms |
+| Python'un boş açılışı (kısa istek turu) | 86,6 ms | 96,7 ms | 101,3 ms | 98,1 ms |
+
+- 200 ms sınırının altında; yeni başlatma satırı ölçülebilir bir yavaşlama getirmedi. Fark bir hızlanma kanıtı sayılmaz: iki ölçüm
+  ayrı zamanlarda yapıldı ve boş açılış da bu turda biraz daha hızlıydı.
+- README'deki yeniden ölçüm notu silindi. `claude -p` çağrısı yok.
+
+**Sonraki adım:** PR 7'nin birleştirilmesi (kullanıcı onayıyla).
