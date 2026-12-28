@@ -107,7 +107,22 @@ points, 95% CI −5.4 to −2.8), so the router uses keywords only.
 Turkish is the largest gap. On 100 short requests written in both languages, the top five contained the correct skill
 for 49 in English and 18 in Turkish, because the catalog is in English. Claude wrote this set, so treat it as synthetic.
 
-Data: [2,000 requests](experiments/phase1/results/compare_train_2000.json) ·
+**Searching the skill bodies helps the most.** This is measured in an experiment and is not in the router yet:
+
+| Setting | 2,000 requests, top 5 | Short English, top 5 | Short Turkish, top 5 | 30 go/no-go requests, top 3 |
+|---|---|---|---|---|
+| Current router (name + description) | 48.2% | 49% | 18% | 7 / 30 |
+| With the skill body, each request word counted once | **66.3%** | **72%** | **33%** | **13 / 30** |
+
+The last column counts equivalents accepted in advance (6 and 9 without them). SkillRet requests were generated from the
+skill bodies, so the gain on the first three sets is probably inflated.
+
+Translating the catalog to Turkish with a local model helped Turkish requests but clearly hurt English ones. Searching
+the translation only for Turkish requests looks promising (+7 points, 95% CI 0 to +14) but is not proven.
+
+Data: [body, Turkish and long-request experiments](experiments/phase2/results/fields_run.json) ·
+[follow-up](experiments/phase2/results/followup_run.json) · [final 30 requests](experiments/phase2/results/gate_final.json) ·
+[2,000 requests](experiments/phase1/results/compare_train_2000.json) ·
 [short set](experiments/phase1/results/compare_short_en_tr.json) ·
 [go/no-go requests](experiments/phase1/results/gate_prompts_retrieval.json)
 
@@ -157,7 +172,7 @@ The projects were reviewed on 2026-12-27. Details, sources and unverified items 
 
 ## Roadmap
 
-The next step is better retrieval, above all for Turkish requests. After that comes a benchmark against BM25,
+The next step is to add body search to the router, then to improve Turkish retrieval. After that comes a benchmark against BM25,
 embedding-only search, meta-router and SkillRoute. The full plan is in [`docs/PLAN.md`](docs/PLAN.md) (Turkish).
 
 ## Repository layout
@@ -169,7 +184,7 @@ embedding-only search, meta-router and SkillRoute. The full plan is in [`docs/PL
 | [`docs/GUNLUK.md`](docs/GUNLUK.md) | Work log with every measurement (Turkish) |
 | [`experiments/phase0/`](experiments/phase0) | Experiment harness, prompts, analysis and result summaries |
 | [`experiments/phase1/`](experiments/phase1) | Retrieval comparisons and results |
-| [`experiments/phase2/`](experiments/phase2) | Scripts for the next retrieval experiments, not run on real data yet |
+| [`experiments/phase2/`](experiments/phase2) | Retrieval experiments: skill body, Turkish translation, long requests |
 | [`src/route_my_skills/`](src/route_my_skills) | The router: parser, index, search and command line |
 | [`tests/`](tests) | Tests for the router and the statistical analysis |
 
@@ -196,7 +211,8 @@ skill'i gerçekten kullanıyor mu?
 - Bu bir **üst sınır**: Öneriler elle doğru verildi, isteklerin yarısı bilerek zor seçildi. Ölçülen şey skill'in
   yüklenmesi, cevabın kalitesi değil. Deney tek modelle ve 1M token'lık bağlam penceresiyle yapıldı.
 - Gerçek yönlendirici aynı 30 istekte doğru skill'i ilk üçe yalnızca **6 kez** koyabildi (önceden kabul edilen
-  eşdeğerlerle 7), Türkçe 15 istekte ise hiç koyamadı (eşdeğerlerle 1). Şu anki öncelik bu.
+  eşdeğerlerle 7), Türkçe 15 istekte ise hiç koyamadı (eşdeğerlerle 1). Skill gövdesini de aramak bunu deneyde
+  eşdeğerlerle **13**'e çıkardı; bu değişiklik yönlendiriciye henüz eklenmedi.
 - Yerel servisteki arama hesabı p95 4,7 ms, Node istemcisiyle hook'un tamamı p95 63 ms sürüyor (tek bir Windows
   bilgisayarda ölçüldü).
 

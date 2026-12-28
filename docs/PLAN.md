@@ -499,6 +499,10 @@ Kaydedilecekler:
   **öneri doğruluğu**, benimseme değil.
 - **SkillRet BM25 yeniden üretimi:** makalenin 9 sayısının 9'u da birebir tuttu; bizim BM25F'imiz aynı veride
   NDCG@10 64,83 (makalenin BM25'i 51,69). Gövde metni indekslenmiyor; gövde deneyi §4.4'te duruyor.
+- **Gövde deneyi yapıldı** (2026-12-28, train havuzu, `experiments/phase2/`): tam gövde alanı (ağırlık 0,1) ve istekte her
+  kelimeyi bir kez saymak R@5'i 48,2'den 66,3'e, kısa TR setinde 18'den 33'e, kapı isteklerinde ilk 3'ü (ikizlerle)
+  7/30'dan 13/30'a çıkardı. Yönlendiriciye eklenmesi kullanıcı kararını bekliyor. Türkçe çeviri alanı her istekte
+  aranınca İngilizceyi bozdu; yalnızca Türkçe isteklerde +7 puan [0; 14], kanıtlanmadı. Kazanç SkillRet'te şişkin olabilir.
 
 ### 5.1 Kapı geçilemezse alternatifler
 1. **Dinamik bağlama:** öneri yerine skill'i yerel listeye anlık sokmak; model yerel seçim davranışını kullanır.

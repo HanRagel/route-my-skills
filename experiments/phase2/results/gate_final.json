@@ -1,0 +1,471 @@
+{
+ "set": "phase 0 gate prompts, scored once with the final settings; no tuning",
+ "summary": {
+  "bm25f_en": {
+   "n": 15,
+   "target_top3": 6,
+   "target_top5": 6,
+   "target_top10": 6,
+   "target_top20": 7,
+   "target_or_twin_top3": 6,
+   "target_or_twin_top5": 6,
+   "target_or_twin_top10": 7,
+   "target_or_twin_top20": 9
+  },
+  "bm25f_tr": {
+   "n": 15,
+   "target_top3": 0,
+   "target_top5": 1,
+   "target_top10": 2,
+   "target_top20": 4,
+   "target_or_twin_top3": 1,
+   "target_or_twin_top5": 1,
+   "target_or_twin_top10": 2,
+   "target_or_twin_top20": 5
+  },
+  "body_once_en": {
+   "n": 15,
+   "target_top3": 7,
+   "target_top5": 9,
+   "target_top10": 10,
+   "target_top20": 13,
+   "target_or_twin_top3": 10,
+   "target_or_twin_top5": 10,
+   "target_or_twin_top10": 11,
+   "target_or_twin_top20": 13
+  },
+  "body_once_tr": {
+   "n": 15,
+   "target_top3": 2,
+   "target_top5": 4,
+   "target_top10": 4,
+   "target_top20": 6,
+   "target_or_twin_top3": 3,
+   "target_or_twin_top5": 5,
+   "target_or_twin_top10": 5,
+   "target_or_twin_top20": 7
+  }
+ },
+ "rows": [
+  {
+   "id": "g01",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g02",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g03",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": 16,
+   "target_or_twin_rank": 16
+  },
+  {
+   "id": "g04",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": 11,
+   "target_or_twin_rank": 11
+  },
+  {
+   "id": "g05",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g06",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g07",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g08",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g09",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g10",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 2,
+   "target_or_twin_rank": 2
+  },
+  {
+   "id": "g11",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 12,
+   "target_or_twin_rank": 12
+  },
+  {
+   "id": "g12",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g13",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g14",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g15",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g16",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": 21,
+   "target_or_twin_rank": 21
+  },
+  {
+   "id": "g17",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g18",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": 14
+  },
+  {
+   "id": "g19",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g20",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": 8,
+   "target_or_twin_rank": 8
+  },
+  {
+   "id": "g21",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": 4,
+   "target_or_twin_rank": 2
+  },
+  {
+   "id": "g22",
+   "lang": "tr",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g23",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g24",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": 14
+  },
+  {
+   "id": "g25",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 55,
+   "target_or_twin_rank": 9
+  },
+  {
+   "id": "g26",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 3,
+   "target_or_twin_rank": 3
+  },
+  {
+   "id": "g27",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g28",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g29",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 31,
+   "target_or_twin_rank": 31
+  },
+  {
+   "id": "g30",
+   "lang": "en",
+   "method": "bm25f",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g01",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": 86,
+   "target_or_twin_rank": 86
+  },
+  {
+   "id": "g02",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g03",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": 5,
+   "target_or_twin_rank": 5
+  },
+  {
+   "id": "g04",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": 20,
+   "target_or_twin_rank": 20
+  },
+  {
+   "id": "g05",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g06",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g07",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g08",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g09",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 17,
+   "target_or_twin_rank": 17
+  },
+  {
+   "id": "g10",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g11",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 2,
+   "target_or_twin_rank": 2
+  },
+  {
+   "id": "g12",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 28,
+   "target_or_twin_rank": 28
+  },
+  {
+   "id": "g13",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g14",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 3,
+   "target_or_twin_rank": 3
+  },
+  {
+   "id": "g15",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 3,
+   "target_or_twin_rank": 3
+  },
+  {
+   "id": "g16",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": 59,
+   "target_or_twin_rank": 38
+  },
+  {
+   "id": "g17",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": 3,
+   "target_or_twin_rank": 3
+  },
+  {
+   "id": "g18",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": null,
+   "target_or_twin_rank": 2
+  },
+  {
+   "id": "g19",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": null,
+   "target_or_twin_rank": null
+  },
+  {
+   "id": "g20",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g21",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": 5,
+   "target_or_twin_rank": 4
+  },
+  {
+   "id": "g22",
+   "lang": "tr",
+   "method": "body_once",
+   "target_rank": 18,
+   "target_or_twin_rank": 18
+  },
+  {
+   "id": "g23",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g24",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 12,
+   "target_or_twin_rank": 2
+  },
+  {
+   "id": "g25",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 5,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g26",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  },
+  {
+   "id": "g27",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 7,
+   "target_or_twin_rank": 7
+  },
+  {
+   "id": "g28",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 4,
+   "target_or_twin_rank": 3
+  },
+  {
+   "id": "g29",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 17,
+   "target_or_twin_rank": 14
+  },
+  {
+   "id": "g30",
+   "lang": "en",
+   "method": "body_once",
+   "target_rank": 1,
+   "target_or_twin_rank": 1
+  }
+ ]
+}

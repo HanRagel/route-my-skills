@@ -11,14 +11,12 @@ import time
 from pathlib import Path
 
 MAX_CHARS = 400
-BATCH = 256
+BATCH = 1024
 
 
 def load(path):
-    text = Path(path).read_text(encoding="utf-8")
-    if str(path).endswith(".jsonl"):
-        return [json.loads(l) for l in text.splitlines() if l.strip()]
-    return json.loads(text)["skills"]
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(l) for l in f if l.strip()] if str(path).endswith(".jsonl") else json.load(f)["skills"]
 
 
 def main():
@@ -28,11 +26,11 @@ def main():
     skills, model, out = load(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     skills = skills[:int(sys.argv[4])] if len(sys.argv) > 4 else skills
     src, tgt = (spm.SentencePieceProcessor(model_file=str(model / f"{s}.spm")) for s in ("source", "target"))
-    tr = ctranslate2.Translator(str(model), device="cpu", compute_type="int8", intra_threads=4)
+    tr = ctranslate2.Translator(str(model), device="cpu", compute_type="int8", inter_threads=4, intra_threads=1)
 
     def translate(texts):
         toks = [src.encode(t, out_type=str) + ["</s>"] for t in texts]
-        res = tr.translate_batch(toks, beam_size=1, max_batch_size=4096, batch_type="tokens", max_decoding_length=200)
+        res = tr.translate_batch(toks, beam_size=1, max_batch_size=1024, batch_type="tokens", max_decoding_length=200)
         return [tgt.decode(r.hypotheses[0]) for r in res]
 
     done = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
