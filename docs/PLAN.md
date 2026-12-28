@@ -325,6 +325,30 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Sınırlar:** istekler özel biçimin adını açıkça söylüyor (Locque, VibeFlow, OCTAVE…); bu, skill açmayı kolaylaştırır. Yanlış
   adaylar da konuyla çok ilgisizdi. Kol başına tek çalıştırma. Kaba bir işaret, kanıt değil.
 
+### 4.10 İngilizce anahtar kelime denemesi: ön kayıt (2026-12-28, çağrılardan önce yazıldı)
+`search_skills` aracı fikri için kod öncesi küçük bir deneme (Adım 1). Aracın kendisi yazılmaz.
+- **Soru:** Claude, Türkçe isteklere İngilizce anahtar kelime yazarsa bugünkü arama doğru skill'i daha sık bulur mu?
+- **Veri:** `experiments/phase1/short_en_tr.json` içindeki 100 Türkçe istek, dosya sırasıyla 25'erlik 4 grup. Model yalnızca
+  numarayı ve Türkçe metni görür; hedef, İngilizce metin ve katalog gösterilmez. Kapının 30 isteği kullanılmaz.
+- **Çağrılar** (`experiments/phase3/keywords.py`): en fazla 4 `claude -p`, `claude-opus-5-6`, `harness.py`'deki temiz ortam ve
+  yalıtım, depo dışında boş klasör, hook yok, bütün araçlar kapalı (`--tools ""`). İstek başına 3–8 İngilizce anahtar
+  kelime, yalnızca JSON. Tekrar yok.
+- **Geçersiz satır:** eksik, liste olmayan, 3–8 dolu metin içermeyen satır "bulunamadı" sayılır. JSON'un çevresindeki tek bir
+  kod bloğu işareti kabul edilir. Bozuk JSON'da 25 satırın tamamı "bulunamadı" olur.
+- **İlk çağrıdan sonra** yalnızca biçim ve maliyet kontrol edilir, arama sonucuna bakılmaz. Durma: çağrı hatası, 25 satırdan
+  20'den azının geçerli olması ya da maliyetin 0,125 doları aşması (4 çağrı 0,50 dolara sığmaz).
+- **Maliyet sınırı:** harcanan ile en pahalı çağrının toplamı 0,50 doları aşacaksa yeni çağrı yapılmaz.
+- **Ölçüm:** `check_router.py` ile aynı 10.123 skill'lik SkillRet train indeksi ve `src/` araması, ayar değişikliği yok. Sorgu,
+  kelimelerin boşlukla birleştirilmiş hâlidir. Eski sayılar çağrılardan önce doğrulandı: ilk 5 / ilk 10 Türkçe 33 / 40,
+  İngilizce 72 / 79.
+- **Rapor:** ilk 5 ve ilk 10, Türkçe metne göre fark, 10.000 tekrarlı eşleştirilmiş bootstrap ile %95 aralık, kazanılan ve
+  kaybedilen istek sayısı.
+- **Karar kuralı (ilk 5 farkı):** en az +20 puan **ve** aralığın altı +10'un üstünde ise "devam". +10'dan az ise "dur". Diğer
+  durumlar "belirsiz". 4 çağrı tamamlanmazsa karar verilmez.
+- **Sınırlar:** set sentetik; Türkçe metinler Claude'un İngilizceden çevirisi, bu yüzden geri çevrilmeleri gerçek
+  kullanıcı isteklerinden kolay olabilir. SkillRet istekleri skill gövdelerinden üretildi. İstekler tek tek değil toplu verilir.
+  Deneme, Claude'un aracı gerçekten çağırıp çağırmayacağını ölçmez.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
