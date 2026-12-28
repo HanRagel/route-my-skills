@@ -387,7 +387,35 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Ölçülmedi:** Claude aracı kendiliğinden çağırıyor mu, çağırınca doğru skill'i açıyor mu, ek token maliyeti ne.
   Sıradaki deney bu.
 
-## 5. Yol haritası
+### 4.12 search_skills canlı denemesi: ön kayıt (2026-12-28, çağrılardan önce yazıldı)
+**Kaba bir işaret arıyoruz, kanıt değil:** 16 istek, kol başına tek çalıştırma, istekleri Claude yazdı.
+- **Soru:** Claude, Türkçe isteklerde `search_skills` aracını kendiliğinden çağırıyor mu ve doğru skill'i açıyor mu?
+- **İstekler** (`experiments/phase3/live_prompts.json`, hepsi `looks_turkish` kuralından geçiyor, hiçbiri hedefin skill
+  adını yazmıyor): **A (8)** hedef hook'un ilk 5'inde yok; **B (4)** hedef ilk 5'te; **C (4)** skill gerekmiyor.
+  Hedefler library'den 20261229 seed'iyle çekildi; kapı, pilotlar ve metin denemesinin hedefleri ile güvenlik, sağlık,
+  hukuk konulu ve komutsuz kullanılamayan skill'ler atlandı (atlananlar ve nedenleri istek dosyasında). Kapının 30
+  isteği kullanılmadı. A istekleri İngilizce aramayla önceden denenmedi. Her hedefin kabul edilen ikizleri çağrılardan
+  önce yazıldı.
+- **Kollar:** *araçlı* = gerçek hook `--search` ile ve `rms` MCP sunucusu (`--mcp-config`, `--strict-mcp-config`);
+  *araçsız* = gerçek hook `--search` olmadan, sunucu yok. A iki kolda, B ve C yalnızca araçlı kolda: 16 + 4 + 4 = **24
+  çağrı**. A'da iki kol art arda, önce çalışan kol dönüşümlü. Model `claude-opus-5-6`, geri kalan her şey
+  `harness.py`'deki gibi; ayrı ve temiz bir proje, izinler yalnızca library için `Read` ve `mcp__rms__search_skills`.
+  `~/.claude.json` ve kişisel ayarlar kullanılmaz.
+- **Sınırlar:** tekrar yok. Harcanan ile o ana kadarki en pahalı çağrının toplamı 4 doları aşacaksa yeni çağrı yapılmaz.
+- **Düzenek kontrolü:** ilk 2 çağrıdan sonra durulup bakılır: sunucu bağlandı mı, araç modele göründü mü, hook tam bir
+  kez ulaştı mı, izin reddi var mı? Sorun varsa deney durur ve kullanıcıya sorulur. Her çağrıda teslim, izin, yükleme
+  ya da çağrı hatası olursa betik kendisi durur.
+- **Ölçüm** (`experiments/phase3/live.py`, çağrı başına ayrı): araç çağrıldı mı, kaç kez, hangi kelimelerle; doğru
+  skill dönen adaylarda mı ve kaçıncı sırada; doğru skill (ya da ikizi, ayrıca belirtilir) hatasız açıldı mı; hedef
+  olmayan bir skill açıldı mı; tur, token ve maliyet.
+- **Karar kuralı:** *devam* = A'da araç en az 6/8 istekte çağrıldı **ve** doğru skill araçsız kola göre en az 3 istekte
+  daha fazla açıldı **ve** B ile C'de toplam gereksiz çağrı en fazla 2/8. *Yönlendirme çalışmıyor* = A'da araç en fazla
+  3/8 istekte çağrıldı. Diğer durumlar *belirsiz*. Sonucu gördükten sonra kural ya da istekler değiştirilmez.
+- **Bilinen sapma:** B istekleri kullanıcının çalıştığı aracın ya da biçimin adını içeriyor (Windsurf, org-mode, design
+  doc, pytest); bir hedefin ilk 5'e girmesini bugünkü arama ancak böyle sağlıyor. A istekleri içermiyor. Yani B ve A
+  yalnızca "hedef ilk 5'te mi" bakımından değil, isteğin kendisi bakımından da farklı.
+
+
 
 | Aşama | İçerik | Çıkış ölçütü |
 |---|---|---|

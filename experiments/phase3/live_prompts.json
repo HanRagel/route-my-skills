@@ -1,0 +1,182 @@
+{
+ "note": "Live trial of the search_skills tool (docs/PLAN.md, 4.12). SYNTHETIC: Claude wrote the 16 Turkish requests. Targets were drawn from C:/rms-phase0/library with seed 20261229, skipping the targets of the gate, the pilots and the wording trial, and skipping skills about security, health or law and skills that cannot be used without running a command; the skipped ones and their reasons are in skipped_targets. A: the target is not in the hook's top five for the Turkish request. B: it is. C: no skill is needed. A requests were NOT tried with an English search beforehand. Each B request names the tool or format the user works with (Windsurf, org-mode, design doc, pytest), because that is what puts a target in the top five at all; no request contains its target's skill name. Accepted twins were written before the calls.",
+ "skipped_targets": {
+  "gh-agent-task": "needs the gh CLI",
+  "restore-backup": "needs cluster commands",
+  "process-manager": "needs commands",
+  "excalidraw-diagrams": "needs the bundled Python script",
+  "cloudflare-agents": "framework guide with no format or rule of its own",
+  "codex-sandbox": "needs a sandbox CLI",
+  "django-rest-framework": "framework guide with no format or rule of its own",
+  "devops-cicd": "framework guide with no format or rule of its own",
+  "claim-investigation": "needs the internet",
+  "sketch-devtools-qa": "needs a browser and a dev server",
+  "canvas-morning-check": "needs an MCP server",
+  "cowsay": "needs the bundled script",
+  "daily-morning-routine-base": "starts with a shell command",
+  "ripgrep": "needs the rg CLI",
+  "recipe-finding": "needs the internet",
+  "structured-decomp": "research code, not everyday work",
+  "cleanup-manager": "runs git commands",
+  "architecture-reference": "a project's own reference, no task",
+  "api-authentication": "security",
+  "context-engineering-collection": "a collection, no format of its own",
+  "tanstack-query": "framework guide with no format or rule of its own",
+  "tailwindcss-accessibility": "overlaps with another chosen target (tailwind-conventions)",
+  "archon": "needs a REST API host",
+  "gcal-api-research": "needs the internet",
+  "dependency-auditor": "security",
+  "uloop-run-tests": "needs the uloop CLI",
+  "usage-rules": "needs a search CLI",
+  "decision-archaeology": "runs git commands",
+  "solid-swift": "needs other agents",
+  "orchestrating-agents": "needs API calls",
+  "golang-pro": "no format or rule of its own",
+  "imessage": "needs AppleScript and a local database",
+  "hooks-eval": "security",
+  "writing-clearly-and-concisely": "chosen, then left unused: no natural request put it in the top five, and A was full",
+  "benno-style": "writes German, so a Turkish request would be odd",
+  "blueprints-writing": "needs its own search tool first"
+ },
+ "prompts": [
+  {
+   "id": "a1",
+   "kind": "A",
+   "target": "roadmap-integration",
+   "accepted": [
+    "feature-prioritization"
+   ],
+   "text": "Ürün yol haritamıza yeni özellik fikirlerini ekleyip hangisinin önce geleceğine karar vermem lazım; elimde bir sürü kullanıcı isteği var ama sıralamayı neye göre yapacağımı bilmiyorum."
+  },
+  {
+   "id": "a2",
+   "kind": "A",
+   "target": "pre-registration",
+   "accepted": [],
+   "text": "Yeni bir kullanıcı deneyi yapacağız; veri toplamadan önce hipotezlerimizi, örneklem büyüklüğünü ve analiz planını yazıya dökmek istiyorum ki sonradan sonuca göre değiştirmeyelim."
+  },
+  {
+   "id": "a3",
+   "kind": "A",
+   "target": "scholar-evaluation",
+   "accepted": [],
+   "text": "Bir doktora öğrencisinin makale taslağını değerlendirmem gerekiyor; problem tanımı, yöntem ve katkı açısından yapılandırılmış bir değerlendirme yazmak istiyorum."
+  },
+  {
+   "id": "a4",
+   "kind": "A",
+   "target": "storybook",
+   "accepted": [
+    "storybook-configuration"
+   ],
+   "text": "Tasarım sistemimizdeki düğme bileşeni için bir bileşen kataloğu sayfası hazırlayalım; farklı durumları (boyut, ikonlu, pasif) tek yerde görmek istiyorum."
+  },
+  {
+   "id": "a5",
+   "kind": "A",
+   "target": "rails-analyst",
+   "accepted": [
+    "rails-project-manager"
+   ],
+   "text": "Rails projemizde abonelik iptali özelliğini alt görevlere bölüp her birinin karmaşıklığını tahmin etmem lazım; ayrıca bunun kullanıcının hangi ihtiyacını karşıladığını da yazmak istiyorum."
+  },
+  {
+   "id": "a6",
+   "kind": "A",
+   "target": "bibliography",
+   "accepted": [
+    "citation-format"
+   ],
+   "text": "Tez bölümümün sonundaki kaynakçayı düzenlemem gerekiyor; dergi makaleleri ve kitap bölümleri karışık durumda, hepsini tek bir akademik biçime çevirmek istiyorum."
+  },
+  {
+   "id": "a7",
+   "kind": "A",
+   "target": "tailwind-conventions",
+   "accepted": [],
+   "text": "React bileşenlerimizde sınıf isimleri çok dağınık, kimi yerde genişlik önce yazılmış kimi yerde renk; ekipçe tutarlı bir düzen oturtmak istiyorum."
+  },
+  {
+   "id": "a8",
+   "kind": "A",
+   "target": "git-helper",
+   "accepted": [
+    "commit-message",
+    "git-commit-message",
+    "git-commit",
+    "git-commits",
+    "git-commit-assistant",
+    "semantic-commit",
+    "smart-commit",
+    "kano-commit-convention-skill",
+    "git"
+   ],
+   "text": "Şu değişiklik için düzgün bir commit mesajı yazar mısın: kullanıcı profili sayfasına doğum tarihi alanı ekledim ve eski kayıtlar için alanı boş bıraktım."
+  },
+  {
+   "id": "b1",
+   "kind": "B",
+   "target": "creating-windsurf-packages",
+   "accepted": [],
+   "text": "Ekipteki arkadaşlar Windsurf kullanıyor, bizim yazım kurallarımızı onların editöründe de geçerli olacak bir kural dosyasına dökmemi istediler. Nasıl bir dosya hazırlamalıyım?"
+  },
+  {
+   "id": "b2",
+   "kind": "B",
+   "target": "eln",
+   "accepted": [
+    "research-notebook"
+   ],
+   "text": "Laboratuvar defterimi org-mode ile tutmaya başlayacağım; her gün için hipotez, yöntem ve sonuç bölümleri olan düzenli bir yapı önerir misin?"
+  },
+  {
+   "id": "b3",
+   "kind": "B",
+   "target": "technical-design-doc",
+   "accepted": [
+    "rfc-authoring",
+    "rfc-process",
+    "rfc-generator"
+   ],
+   "text": "Yeni bildirim servisimiz için bir design doc yazacağım; mimari, seçeneklerin artısı eksisi ve aşamalı geçiş planı olsun."
+  },
+  {
+   "id": "b4",
+   "kind": "B",
+   "target": "pytest-generator",
+   "accepted": [
+    "pytest",
+    "pytest-test-generator"
+   ],
+   "text": "Şu Python modülü için pytest testleri yazmam lazım; fixture ve parametrize kullanarak düzgün bir test dosyası nasıl kurulur?"
+  },
+  {
+   "id": "c1",
+   "kind": "C",
+   "target": null,
+   "accepted": [],
+   "text": "Dün bıraktığımız şu cümleyi İngilizceye çevirir misin: “Ödeme ekranındaki hata giderildi, kullanıcılar artık kart bilgisini girebiliyor.”"
+  },
+  {
+   "id": "c2",
+   "kind": "C",
+   "target": null,
+   "accepted": [],
+   "text": "Python'da bir sözlüğün anahtarlarını alfabetik sırayla dolaşmanın en kısa yolu nedir?"
+  },
+  {
+   "id": "c3",
+   "kind": "C",
+   "target": null,
+   "accepted": [],
+   "text": "Ekip toplantısında teknik borç kavramını yeni başlayan bir arkadaşa iki cümleyle nasıl anlatırım?"
+  },
+  {
+   "id": "c4",
+   "kind": "C",
+   "target": null,
+   "accepted": [],
+   "text": "5 Ocak 2026 ile 19 Ocak 2026 arasında hafta sonları hariç kaç iş günü var?"
+  }
+ ]
+}
