@@ -69,9 +69,21 @@ def blocks(evs, kind):
                 yield b
 
 
+def plain_text(content):
+    """The text of a tool result or message: a string, or the text blocks of a list."""
+    if isinstance(content, list):
+        return "\n".join(str(b.get("text", "")) for b in content if isinstance(b, dict))
+    return str(content or "")
+
+
 def candidates(text):
     """The skill names of a suggestion or of a tool result, in order."""
-    return [m.group(1) for m in re.finditer(r"^- ([A-Za-z0-9._-]+): ", str(text), re.M)]
+    return [m.group(1) for m in re.finditer(r"^- ([A-Za-z0-9._-]+): ", text, re.M)]
+
+
+def is_error(result):
+    """A tool result is a failure only when it says so; successful results leave the field out."""
+    return bool((result or {}).get("is_error"))
 
 
 def rank(names, target, accepted):
@@ -91,17 +103,16 @@ def summarise(p, arm, jl):
             hooks += "route-my-skills:" in text
             note += "search_skills tool can search again" in text
     results = {b.get("tool_use_id"): b for b in blocks(evs, "tool_result")}
-    refused = {i for i, b in results.items() if b.get("is_error") and "permission" in str(b.get("content"))}
+    refused = {i for i, b in results.items() if is_error(b) and "permission" in plain_text(b.get("content"))}
     searches, opened, failed, other, denied = [], [], [], [], 0
     for b in blocks(evs, "tool_use"):
         path = str(b["input"].get("file_path", "")).replace("\\", "/")
         name = None
         if b["name"] == TOOL:
-            answer = str((results.get(b["id"]) or {}).get("content"))
-            names = candidates(answer)
+            names = candidates(plain_text((results.get(b["id"]) or {}).get("content")))
             hit, twin = rank(names, p["target"], p["accepted"])
             searches.append({"query": b["input"].get("query"), "candidates": names, "target_rank": hit,
-                             "twin_rank": twin, "error": bool((results.get(b["id"]) or {}).get("is_error"))})
+                             "twin_rank": twin, "error": is_error(results.get(b["id"]))})
             continue
         if b["name"] == "Skill":
             name = str(b["input"].get("skill")).split(":")[-1]
@@ -111,9 +122,12 @@ def summarise(p, arm, jl):
         else:
             other.append(b["name"])
             continue
-        (failed if (results.get(b["id"]) or {}).get("is_error", True) else opened).append(name)
+        (failed if is_error(results.get(b["id"])) else opened).append(name)
     allowed = {p["target"], *p["accepted"]}
-    suggested = candidates(next((json.dumps(e, ensure_ascii=False) for e in evs if e.get("subtype") == "hook_response"), ""))
+    suggested = dict.fromkeys(candidates(next((plain_text(json.loads(json.dumps(e)).get("hook_response", {}).get("additionalContext"))
+                                 or re.sub(r"\\n", "\n", json.dumps(e, ensure_ascii=False))
+                                 for e in evs if e.get("subtype") == "hook_response"), "")))
+    suggested = list(suggested)
     usage = res.get("usage") or {}
     return {"id": p["id"], "kind": p["kind"], "arm": arm, "target": p["target"],
             "suggestions_delivered": hooks, "note_delivered": note, "suggested": suggested,
