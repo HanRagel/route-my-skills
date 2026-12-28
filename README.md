@@ -8,8 +8,9 @@
 [Türkçe özet](#türkçe-özet) · [Results so far](#results-so-far) · [Related work](#related-work) · [Roadmap](#roadmap)
 
 > [!IMPORTANT]
-> This project is in its research phase. **There is no release and no Claude Code hook yet.** The repository holds the
-> design, the experiments, and a first command-line router that does not find the right skill often enough yet.
+> This project is in its research phase. **There is no release yet.** A first version of the Claude Code hook works
+> ([try it](#try-the-hook)), but the router behind it does not find the right skill often enough yet, and it also makes
+> suggestions for messages that need no skill.
 
 ## The problem
 
@@ -51,7 +52,7 @@ evidence on that is weak (see [Related work](#related-work)), so we test it firs
 | **0. Go / no-go** | Do suggestions change whether the model loads the right skill? | **Passed** on 2026-12-27 ([result](#does-the-model-use-the-suggestions)) |
 | 1. MVP | Parser, index, keyword search (BM25F), CLI | Done on 2026-12-28 ([retrieval result](#does-the-router-find-the-right-skill)) |
 | 2. Benchmark | Baselines, Turkish, no-skill, conflict and multi-turn sets | Planned |
-| 3. Hook integration | Installer, session awareness, end-to-end measurement | Planned |
+| 3. Hook integration | Installer, session awareness, end-to-end measurement | First version: hook, installer and [timing](#is-a-local-hook-fast-enough); no session awareness |
 | 4. MCP fallback | A single `search_skills` tool | Planned |
 | 5. Release | Packages and documentation | Planned |
 
@@ -130,10 +131,37 @@ Data: [shipped router](experiments/phase3/results/check_router.json) · [body, T
 [short set](experiments/phase1/results/compare_short_en_tr.json) ·
 [go/no-go requests](experiments/phase1/results/gate_prompts_retrieval.json)
 
+### Can it stay silent when no skill is needed?
+
+**Not yet.** We tried four simple score thresholds, tuned on SkillRet train requests only. By a rule fixed in advance, a
+threshold had to keep at least 90% of the correct suggestions on every report set and silence at least half of 60
+everyday messages such as "continue" or "run the tests again" (written by Claude, so synthetic). None did. The best
+raw-score threshold silenced all 60, but also removed 60% of the correct suggestions for short English requests. So the
+hook has no threshold, and its text tells the model that the list may be wrong and can be ignored.
+
+Data: [threshold experiment](experiments/phase3/results/threshold.json)
+
 ### Is a local hook fast enough?
 
-Measured on one Windows 11 laptop (i7-13700H, CPU only) with `multilingual-e5-small` (int8), a synthetic index of
-10,000 vectors, and 60 requests:
+**The hook as installed**, timed from outside with the start of Python included: one Windows 11 laptop, about 3,000
+skills, Python 3.10 from the Microsoft Store, 200 runs each.
+
+| Message | p50 | p95 |
+|---|---|---|
+| Short request (about 150 characters) | 155 ms | **163 ms** |
+| Long paste (13,000 characters) | 169 ms | 179 ms |
+| Python alone, doing nothing | 92 ms | 98 ms |
+
+Our limit for this version is 200 ms at p95. Most of the time is the start of Python, and a rough test with Python from
+python.org took about half as long. A suggestion adds about 300 tokens to a message (p95 315, estimated as
+characters / 4).
+
+Data: [short requests](experiments/phase3/results/hook_windows.json) ·
+[long paste](experiments/phase3/results/hook_windows_long.json) ·
+[`rms route` for comparison](experiments/phase3/results/route_windows.json)
+
+**An earlier prototype** used a local service and `multilingual-e5-small` embeddings (int8), with a synthetic index of
+10,000 vectors and 60 requests on the same kind of laptop (i7-13700H, CPU only):
 
 | Part | p50 | p95 |
 |---|---|---|
@@ -141,10 +169,34 @@ Measured on one Windows 11 laptop (i7-13700H, CPU only) with `multilingual-e5-sm
 | Whole hook with a Node client | 57 ms | 63 ms |
 | Whole hook with a Python client | 86 ms | 96 ms |
 
-Most of the time goes to starting the client process, not to searching. This prototype uses embeddings only,
-which the router no longer does; the hook will be measured again once it exists.
+The current hook needs neither a service nor embeddings.
 
 Data: [`e2e_results_f32.json`](experiments/phase0/results/e2e_results_f32.json)
+
+## Try the hook
+
+```bash
+python -m pip install -e .
+rms index path/to/your/skill-library      # folders that hold <skill>/SKILL.md
+rms install --project path/to/a/project   # or --user for all projects
+rms uninstall --project path/to/a/project
+```
+
+- **What it changes:** one entry in the project's `.claude/settings.local.json` (or `~/.claude/settings.json` with
+  `--user`). The file is backed up next to itself first, and other settings are kept. The entry holds paths of your
+  computer, so do not commit it.
+- **What it never does:** block a message. On an error, a missing index, or after 2 seconds, it adds nothing.
+- **When it stays silent:** empty messages, messages that start with `/`, and reports of background tasks.
+- **Reading library skills:** Claude Code may ask before it reads files outside the project. The installer does not
+  change permissions; you can allow your library folder with a `Read(...)` rule.
+- **Log:** off by default. `rms install --log` writes requests, suggestions and times to a file next to the index, in
+  plain text and only on your computer.
+- **Without folders,** `rms index` reads the folders Claude Code uses, including skills synced from claude.ai. Skills
+  with `disable-model-invocation: true` are left out.
+
+**Known limits:** scheduled tasks and messages from other sessions also trigger the hook, and the documented input does
+not mark them, so they get suggestions too. The hook does not remember what it suggested earlier in a session. It was run
+with the documented input format, but not yet inside a live Claude Code session.
 
 ## Related work
 
@@ -169,7 +221,7 @@ What we hope to add:
 - a paired measurement of whether suggestions are actually used, with confidence intervals (first result above)
 - Turkish as well as English
 - session awareness: no repeated suggestions, and sensible handling of short follow-ups such as "continue"
-- a local service that starts and stops by itself, with no example prompts to write
+- no service to run and no example prompts to write
 
 The projects were reviewed on 2026-12-27. Details, sources and unverified items are in
 [`docs/RESEARCH.md`](docs/RESEARCH.md). If something about your project is wrong or out of date, please open an issue.
@@ -189,9 +241,9 @@ embedding-only search, meta-router and SkillRoute. The full plan is in [`docs/PL
 | [`experiments/phase0/`](experiments/phase0) | Experiment harness, prompts, analysis and result summaries |
 | [`experiments/phase1/`](experiments/phase1) | Retrieval comparisons and results |
 | [`experiments/phase2/`](experiments/phase2) | Retrieval experiments: skill body, Turkish translation, long requests |
-| [`experiments/phase3/`](experiments/phase3) | Check of the shipped router: quality and speed |
-| [`src/route_my_skills/`](src/route_my_skills) | The router: parser, index, search and command line |
-| [`tests/`](tests) | Tests for the router and the statistical analysis |
+| [`experiments/phase3/`](experiments/phase3) | The shipped router and hook: quality, speed and the threshold experiment |
+| [`src/route_my_skills/`](src/route_my_skills) | The router: parser, index, search, command line, hook and installer |
+| [`tests/`](tests) | Tests for the router, the hook, the installer and the statistical analysis |
 
 To run the tests:
 
@@ -208,7 +260,8 @@ python -m pytest tests
 bir yönlendirici projesidir. Skill'ler ayrı bir kütüphanede durur. Mesaj gönderildiğinde yerel bir hook uygun birkaç
 skill'i bulup bağlama ekler, model de gerekeni okur.
 
-**Proje araştırma aşamasında; henüz yayımlanmış bir sürüm ve Claude Code hook'u yok.** İlk sorumuz şuydu: Model, kendisine önerilen
+**Proje araştırma aşamasında; henüz yayımlanmış bir sürüm yok.** Hook'un ilk sürümü çalışıyor
+([kurulum](#try-the-hook)). İlk sorumuz şuydu: Model, kendisine önerilen
 skill'i gerçekten kullanıyor mu?
 
 - 3.000 skill'lik katalogda doğru skill, öneriyle 30 istekten 25'inde, önerisiz yerel listeyle 6'sında yüklendi.
@@ -217,8 +270,9 @@ skill'i gerçekten kullanıyor mu?
   yüklenmesi, cevabın kalitesi değil. Deney tek modelle ve 1M token'lık bağlam penceresiyle yapıldı.
 - Gerçek yönlendirici aynı 30 istekte doğru skill'i ilk üçe **9 kez** koyabildi (önceden kabul edilen
   eşdeğerlerle 13). Türkçe 15 istekte bu sayı yalnızca 2 (eşdeğerlerle 3). Şu anki öncelik bu.
-- Yerel servisteki arama hesabı p95 4,7 ms, Node istemcisiyle hook'un tamamı p95 63 ms sürüyor (tek bir Windows
-  bilgisayarda ölçüldü).
+- Hook'un tamamı, Python'un açılışı dahil, 3.000 skill'de p95 163 ms sürüyor (tek bir Windows bilgisayarda, Microsoft
+  Store Python'uyla). Mesaj başına yaklaşık 300 token ekliyor.
+- Skill gerekmeyen mesajları ayıracak güvenilir bir eşik bulunamadı. Hook bu mesajlarda da öneri verebiliyor.
 
 Ayrıntılı plan [`docs/PLAN.md`](docs/PLAN.md), çalışma günlüğü [`docs/GUNLUK.md`](docs/GUNLUK.md) dosyasında.
 

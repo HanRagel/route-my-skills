@@ -27,3 +27,7 @@ data/skillret/
 *.egg-info/
 build/
 dist/
+
+# Local hook log (holds messages) and settings backups
+hook-log.jsonl
+*.rms-backup-*

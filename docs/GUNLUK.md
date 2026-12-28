@@ -505,3 +505,46 @@ verildiğinde doğru skill'i seçip seçmediğinin ölçümü (`claude -p` gerek
   yönlendirici yalnızca bir düzey tarıyor.
 
 **Sonraki adım (kullanıcı kararı):** hangi yolla hızlandırılacağı seçilecek; sonra hook, eşik, günlük ve kurulum.
+
+## 2026-12-28 — Oturum 15, devam: hook'un ilk sürümü
+
+- Kullanıcı kararı: hafif hook, Store Python'uyla; süre sınırı p95 200 ms (gerekçe PLAN §4.7). `claude -p` çağrısı yok.
+- **Hook** (`hook.py`, başlatıcı `_hook_entry.py`, arama `search.py`): en fazla 5 aday, ad + kısa açıklama + yol. Hata,
+  eksik ya da eski indeks ve 2 s aşımında boş çıktı ve çıkış kodu 0. "/" ile başlayan, boş ve `<task-notification>` ile
+  başlayan mesajlarda sessiz. Girdi ve çıktı biçimi resmî belgeden doğrulandı.
+- **Süre** (`results/hook_windows.json`, `hook_windows_long.json`; kurulan komutun kendisi, 3.000 skill'lik library'den
+  2.994'ü indekslendi, 6'sının frontmatter'ı bozuk; 200'er çalıştırma):
+
+| | p50 | p95 | en çok |
+|---|---|---|---|
+| kısa istekler (EN/TR) | 154,7 ms | **163,1 ms** | 174,7 ms |
+| 13.446 karakterlik yapıştırma | 168,7 ms | 178,8 ms | 187,4 ms |
+| Python'un boş açılışı (`-I -S`) | 91,7 ms | 98,1 ms | 102,0 ms |
+
+  Uzun mesajda ilk hâli 200 ms'yi aşıyordu (261 ms, sonra p95 206 ms). İki değişiklikle düştü: 2.000 karakterden uzun
+  mesajın yalnızca başı ve sonu aranıyor; bütün aramalar tek okuma kilidiyle yapılıyor. Günlük açıkken p95 168 ms
+  (bu iki değişiklikten önce ölçüldü).
+- **Token:** öneri metni p50 1.179, p95 1.258 karakter; yaklaşık 295 ve 315 token (karakter/4 tahmini, tokenizer yok).
+- **Eşik: güvenilir bir eşik çıkmadı, eklenmedi** (`threshold.py`, `results/threshold.json`). Seçim yalnızca 1.000 train
+  ayar isteğinde; kapı istekleri ve eval havuzu okunmadı. Önceden yazılan ölçüt: her rapor setinde doğru önerilerin
+  en az %90'ı kalsın, "skill gerekmiyor" mesajlarının en az %50'si sussun. Ayarda seçilen sinyal `share` oldu.
+
+| Sinyal (10.123 skill) | train kalan | kısa EN kalan | kısa TR kalan | EN susan | TR susan |
+|---|---|---|---|---|---|
+| en iyi skor | %94,4 | %40,3 | %15,2 | %100 | %100 |
+| `share` (seçilen) | %95,8 | %100 | %0 | %0 | %86,7 |
+| kelime başına skor | %95,8 | %100 | %84,8 | %0 | %40,0 |
+| 1. ile 5. skorun oranı | %94,5 | %95,8 | %87,9 | %36,7 | %46,7 |
+
+  Skor daha çok mesajın uzunluğunu ve dilini ölçüyor, skill gerekip gerekmediğini değil. 60 "skill gerekmiyor" mesajını Claude yazdı
+  (sentetik). TR'de 30 mesajın 10'u eşik olmadan da sessiz. Örnek hata: "devam et" mesajına, içinde "et" geçen Fransızca
+  skill'ler öneriliyor.
+- **Kurulum:** `rms install` / `uninstall` (`--project` ya da `--user`, `--log` isteğe bağlı). Dosya önce yedekleniyor,
+  diğer ayarlar korunuyor, bozuk JSON'a dokunulmuyor, Store Python'unda yalnızca uyarı. `C:\rms-phase0` altındaki geçici projede denendi;
+  kaldırınca ayar dosyası ilk hâline döndü. `~/.claude` ayarlarına dokunulmadı.
+- `rms index` 0 skill bulursa taranan klasörlerle birlikte uyarıyor. claude.ai'den eşitlenen skill'ler de taranıyor
+  (bu bilgisayarda 15). Arama kodu ayrı modüle taşındı; `check_router.py` kalite sayılarını birebir verdi.
+- **Denenmedi:** hook gerçek bir Claude Code oturumunda çalıştırılmadı; belgelenen girdiyle dışarıdan çalıştırıldı.
+
+**Sonraki adım (kullanıcı kararı):** hook'u gerçek bir oturumda denemek; Türkçe getirmeyi ve "skill gerekmiyor"
+ayrımını iyileştirmek (ör. takip mesajları için §3.5 kuralı).

@@ -227,6 +227,26 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
   ölçeğinde bellek ve gecikme.
 - Tek komut: `python -m route_my_skills.bench`. Çıktılar `results/*.json` ve grafikler.
 
+### 4.7 Hook'un ilk sürümü: kararlar (2026-12-28)
+- **Süre sınırı bu sürüm için p95 200 ms** (kullanıcı kararı; önceki koşul 150 ms). Gerekçe:
+  - Sürenin çoğu bizim kodumuz değil: Store Python'u hiçbir iş yapmadan p95 98 ms sürüyor.
+  - Kullanıcı Python'u şimdi yeniden kurmayacak; hook'un bilgisayardaki Store Python'uyla çalışması isteniyor.
+  - 150 ms için servis ya da ikinci bir dil (Node) gerekirdi. İkisi de bu aşamada bakım yükünü haklı çıkarmıyor.
+  - python.org Python'uyla kaba prototip p95 88 ms verdi; daha hızlı yol kod değişmeden açık.
+- **Ölçülen:** hook p95 163 ms, uzun yapıştırmada 179 ms (3.000 skill, 200'er çalıştırma). Sınırın altında.
+- **Servis yok.** §3'teki servis tasarımı bu sürümde geçerli değil: embedding kullanılmadığı için modeli bellekte tutmaya
+  gerek kalmadı. İndeks SQLite'tan doğrudan okunuyor.
+- **Güven eşiği yok.** Dört basit sinyalin hiçbiri önceden yazılan ölçütü geçmedi (`experiments/phase3/threshold.py`).
+  §3.2'deki "sessiz" durumu hâlâ açık.
+- **Kullanıcının yazmadığı mesajlar:** belgelenen girdide kaynağı gösteren alan yok. Alt ajan ve arka plan raporları
+  metnin başındaki `<task-notification>` etiketinden tanınıyor (belgede yok, yerel oturum kayıtlarında görüldü).
+  Zamanlanmış görevler ve başka oturumların mesajları **ayırt edilemiyor**; bilinen sınırlama.
+- **claude.ai skill'leri:** Claude Code `~/.claude/skills/synced/<kimlik>/<ad>` klasörünü yüklüyor (belge: "Skills synced
+  from claude.ai"). `rms index` artık tarıyor; aynı adda yerel skill kazanır. Birden çok hesap varsa hangisinin
+  etkin olduğu belgeden anlaşılmıyor, hepsi taranıyor.
+- `disable-model-invocation: true` olan skill'ler indekse alınmaz, çünkü yazarı modelin kendiliğinden çağırmasını istemiyor.
+- §3.4 (tekrar önermeme) ve §3.5 (takip mesajları) bu sürümde yok.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |

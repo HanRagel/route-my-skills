@@ -1,0 +1,32 @@
+{
+ "platform": "Windows-10-10.0.26200-SP0",
+ "store_python": true,
+ "log": false,
+ "runs": 200,
+ "message_chars": {
+  "p50": 13446.0,
+  "p95": 13446.0,
+  "max": 13446
+ },
+ "hook_ms": {
+  "p50": 168.7,
+  "p95": 178.8,
+  "max": 187.4
+ },
+ "bare_python_start_ms": {
+  "p50": 92.8,
+  "p95": 99.4,
+  "max": 104.6
+ },
+ "silent": 0,
+ "suggestion_chars": {
+  "p50": 1149.0,
+  "p95": 1149.0,
+  "max": 1149
+ },
+ "suggestion_tokens_estimate": {
+  "p50": 287.0,
+  "p95": 287.0,
+  "max": 287.0
+ }
+}
