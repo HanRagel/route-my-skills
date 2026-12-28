@@ -571,8 +571,8 @@ doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c
   kez aranır; `siblings.py quality`. Hedefin kendisi sayılır, bu sette kabul edilmiş ikiz yok. İlk 5 ve ilk 3'ün ikisi de
   düşmezse birleştirme önerilir; biri 2 ya da daha fazla düşerse PR'ın kapatılması önerilir; arası belirsizdir ve `main`
   olduğu gibi kalır. Bu isteklerle ayar yapılmaz.
-  - **Sonuç: birleştirme öneriliyor.** İlk 5 11 → 11, ilk 3 7 → 9 (20 istekte). Hedefin sırası 10 istekte iyileşti, 3'ünde
-    kötüleşti, 7'sinde aynı. İlk 5'e bir hedef girdi (s10), biri çıktı (s01).
+  - **Sonuç: birleştirme öneriliyor.** İlk 5 11 → 11, ilk 3 7 → 9 (20 istekte). Hedefin sırası 9 istekte iyileşti, 3'ünde
+    kötüleşti, 8'inde aynı. İlk 5'e bir hedef girdi (s10), biri çıktı (s01).
   - 20 istek yalnızca büyük bir bozulmayı gösterebilir. Kapının 30 isteğiyle birlikte hedef ilk 5'te 24 → 25, ilk 3'te
     16 → 16: SkillRet dışında ne kazanç ne zarar gösterildi.
 - Ağırlıklar indeks kurulurken uygulanır: etkili olması için `rms index` yeniden çalıştırılmalı.
