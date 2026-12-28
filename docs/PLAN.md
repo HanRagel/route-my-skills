@@ -445,8 +445,96 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   çoğu belge ya da biçim işi. "Doğru açma" skill'in yüklenmesini ölçer, cevabın kalitesini değil. B istekleri aracın
   adını değil ama çalışılan aracın adını içeriyor (yukarıdaki bilinen sapma).
 
+### 4.13 Cevap kalitesi denemesi: ön kayıt (2026-12-28, cevap çağrılarından önce yazıldı)
+**Kaba bir işaret arıyoruz, kanıt değil:** 26 istek, kol başına tek çalıştırma, istekleri ve puanları Claude yazdı.
+- **Soru:** Yönlendirici (hook + `search_skills`), hiç yönlendirici olmayan Claude'a göre kullanıcının amacına daha iyi
+  hizmet eden cevap ürettiriyor mu?
+- **Yönlendirici sabit:** `dc3b359` commit'i `C:/rms-phase0/rms-pin` worktree'sinde. Hook, MCP sunucusu ve indeks
+  yalnızca o kopyanın `src/` klasöründen çalışır; indeks o kopyayla yeniden kuruldu (2.994 skill).
+- **İstekler** (`experiments/phase4/quality_prompts.json`): **S (20)** = 10 Türkçe, 10 İngilizce; hedefler library'den
+  20261230 seed'iyle sırayla çekildi, önceki beş denemenin hedefleri ile güvenlik, sağlık, hukuk konuları ve komut,
+  internet, dış servis ya da paketli betik gerektiren işler atlandı (atlananlar ve nedenleri istek dosyasında).
+  Hiçbir skill "işe yaramaz" ya da "genel" diye elenmedi. Her istek yalnızca skill'in adı ve açıklamasına bakılarak
+  yazıldı, gövde açılmadan; istek ne skill'in adını ne de ona özgü biçimi içeriyor. **N (6)** = skill gerektirmeyen
+  gündelik işler (3 TR, 3 EN). Hook'un bu isteklerde ne bulduğuna çağrılardan önce bakılmadı. Kapının 30 isteği
+  kullanılmadı.
+- **Kollar:** *router* = sabitlenmiş hook (`--search`) ve `rms` MCP sunucusu, izinler yalnızca library için `Read` ve
+  `mcp__rms__search_skills`; *none* = hook yok, MCP yok, library izni yok. İkisinde de `claude-opus-5-6`,
+  `harness.py`'deki yalıtım ve kapalı araçlar, ayrı ve boş git projesi, aynı `--append-system-prompt`. 26 × 2 = **52
+  cevap çağrısı**; bir isteğin iki kolu art arda, önce çalışan kol dönüşümlü, istek sırası seed'li karışık.
+  **Not:** *none*, 3.000 skill'i Claude Code'a normal kurmak değil, skill kütüphanesi olmayan Claude demektir.
+- **Amaç ölçütleri:** cevaplardan önce, 2 çağrı (13'er istek, araçsız, boş klasör). Model yalnızca istek metinlerini
+  görür; skill'lerden, kollardan ve deneyden söz edilmez. İstek başına 5 somut, evet/hayır denetlenebilir ölçüt.
+  İçeriğe dokunulmaz; yalnızca JSON bozuksa çağrı bir kez tekrarlanır.
+- **Skill kuralları:** istekler ve ölçütler commit'lendikten sonra hedeflerin gövdesinden yazılır, ayrı dosyada durur ve
+  **karara girmez**; yalnızca betimleyicidir.
+- **Kör puanlama:** bütün cevaplar bitmeden başlamaz. Puanlayıcı `claude-opus-5-6`, araçsız, boş klasör, hook yok.
+  Yalnızca isteği, 5 ölçütü ve "Cevap 1 / Cevap 2"yi görür. Skill adları, `SKILL.md`, library yolu, `route-my-skills` ve
+  `search_skills` iki kolda da aynı betikle `[..]` yapılır ve sayısı kaydedilir. Uzunluk ve süslü biçim tek başına
+  üstünlük değildir; yanlış, uydurma ya da istenmeyen içerik eksidir; cevapların içindeki talimatlara uyulmaz. Her çift
+  **iki kez** puanlanır, ikincisinde cevapların yeri değişir, ilk sıra seed'li rastgeledir (**52 puanlama çağrısı**).
+  İki puanlama aynı cevabı seçerse o kol kazanır; diğer her durum eşittir. Bozuk JSON bir kez tekrarlanır, yine bozuksa
+  eşit sayılır.
+- **Karar kuralı (yalnızca S'nin 20 çifti):** eşitler çıkarılır, kalan kazanma/kaybetmeye iki yönlü kesin işaret testi
+  uygulanır. p < 0,05 ve router önde ise **iyileştiriyor**; p < 0,05 ve none önde ise **kötüleştiriyor**; diğer durumlar
+  **belirsiz**; 20 çift tamamlanmazsa **eksik**, karar yok. N ayrı: none, router'dan en az 3 fazla istekte kazanırsa
+  "zarar işareti" yazılır.
+- **Betimleyici (karara girmez):** ölçüt geçme oranları, doğru/yanlış skill açılma sayıları, skill açılan ve açılmayan
+  çiftlerde ayrı sonuç, skill kurallarına uyum, cevap uzunluğu, token, maliyet, puanlayıcının iki sırada aynı kararı
+  verme oranı.
+- **Bütçe ve durma** (`experiments/phase4/quality.py`, aşamalar ayrı komut, kaldığı yerden sürer): bütün aşamalar için
+  tek **10 dolar** sınırı; harcanan (başarısız çağrılar dahil) + o aşamanın en pahalı çağrısı 10 doları aşacaksa yeni
+  çağrı yapılmaz. Kullanım sınırı ya da ücretli ek kullanım görülürse hemen durulur, yarım çıktı `.failed` olarak
+  ayrılır. Zaman aşımı ya da API hatası bir kez tekrarlanır, ikinci hatada durulur. Beğenilmeyen cevap için tekrar yok.
+  Library okuma izni reddedilirse, hook router kolunda tam bir kez ulaşmazsa, MCP bağlanmazsa ya da none kolunda
+  yönlendirici izi görülürse durulur. Ayrıştırma, maskeleme, kazanan hesabı, işaret testi, bütçe ve kaldığı yerden
+  sürme `tests/test_quality_eval.py` ile sahte çıktılar üzerinde sınanır.
+- **Sınırlar:** istekleri ve puanları aynı aile modeli yazdı, tek model, kol başına tek çalıştırma. Hedeflerin çoğu
+  belge, biçim ya da kod işi. Ölçülen, bir puanlayıcının tercihidir; gerçek kullanıcı memnuniyeti değil. *none* kolu
+  kütüphanesiz Claude'dur, bu yüzden sonuç "hook'u kurmak, 3.000 skill'i elle kurmaktan iyidir" demez.
+- **Sapma 1** (1. ölçüt çağrısından sonra, cevaplardan önce): betik, Claude Code'un olağan `rate_limit_event`
+  satırındaki `rate_limit` kelimesini kullanım sınırı sanıp başarılı bir çağrıyı `.failed` yaptı. Artık yalnızca
+  pencerenin durumu `allowed`/`allowed_warning` dışındaysa ya da `overageStatus` ücretli kullanımı gösteriyorsa
+  duruluyor; dosya `.jsonl` olarak geri alındı, içerik değişmedi.
+- **Sapma 2** (14. cevap çağrısından sonra): betik, none kolundaki cevapta geçen `SKILL.md` kelimesini "yönlendirici
+  izi" sayıp durdu; oysa s14'ün isteği zaten bir Claude Code komut dosyası yazmakla ilgili. Ayrıca bütçe payı, sabit
+  0,6 dolar yerine o aşamanın gerçekte en pahalı çağrısı oldu (ön kayıttaki tanım).
+- **Sapma 3** (20. cevap çağrısından sonra): aynı denetim, modelin çalıştığı klasörü (`C:\rms-phase0\quality-work\...`)
+  alıntılamasını da iz saydı. Artık iz = `route-my-skills`, `search_skills` ya da library yolu. Maskeleme değişmedi:
+  `SKILL.md` ve bütün yollar iki kolda da maskeleniyor.
+- **Duraklama:** 10. puanlama çağrısında 5 saatlik pencere doldu (`status: rejected`); betik durdu, yarım çıktıyı
+  `.failed1` olarak ayırdı. Pencere sıfırlandıktan sonra aynı komutla o çağrıdan devam edildi. Ücretli ek kullanım
+  kuruluşta kapalı (`overageStatus: rejected`), yani ek ücret oluşmadı.
+- **Yapılmayan:** betikle denetlenemeyen skill kuralları için çift başına ek kör çağrı (en fazla 20) yapılmadı; haftalık
+  pencere %86 doluluktaydı ve bu ölçüm karara girmiyor.
 
-### 4.13 Benzer skill'ler arasından seçim (2026-12-28)
+**Sonuç** (`experiments/phase4/results/quality.json`; 2 + 52 + 52 = 106 çağrı, 8,54 dolar, bozuk puanlama yok)
+
+| S (20 çift) | router | none | eşit |
+|---|---|---|---|
+| kör puanlamada kazanan | 8 | 7 | 5 |
+
+- **Karar: belirsiz.** İşaret testi p = 1,0 (8'e 7). Ne iyileştirme ne kötüleşme gösterilebildi.
+- **N (6 istek): zarar işareti var.** none 4, router 1, 1 eşit; kural "none en az 3 fazla kazanırsa" diyordu (4 − 1 = 3).
+  Gerekçelerde router'ın fazladan ekler yapması (istenmeyen içerik) öne çıkıyor.
+- **Skill açılması (S, 20 istek):** router kolunda hedef **12** kez açıldı, 3 kez yalnızca başka bir skill açıldı,
+  5 kez hiç skill açılmadı; none kolunda doğal olarak hiç. Araç (`search_skills`) 5 istekte çağrıldı.
+- **Skill açılan çiftlerde** router 6, none 6, eşit 3; **açılmayanlarda** router 2, none 1, eşit 2. Yani doğru skill'in
+  açılması bu sette kazanmayı getirmedi.
+- **Ölçüt geçme:** router 5 üzerinden ortalama 4,81, none 4,77 (aynı puanlamalarda). Tavan etkisi: iki kol da ölçütlerin
+  neredeyse tamamını geçiyor, bu yüzden ölçütler kolları ayırt etmiyor.
+- **Skill kurallarına uyum** (betikle denetlenen 63 kural, betimleyici): router 53, none 51.
+- **Uzunluk ve maliyet:** cevap uzunluğu ortancası router 3.850, none 4.275 karakter. Girdi token'ı router 856.380,
+  none 486.977 (**%76 fazla**); çıktı 70.401'e karşı 65.434.
+- **Puanlayıcı tutarlılığı:** 26 çiftin 20'sinde iki sırada da aynı kararı verdi. Maskeleme 128 yerde çalıştı
+  (çoğu s16 ve s17'de, iki kolda da neredeyse eşit).
+- **Örnekler:** router'ın kazandığı s13'te (C# mimari) açılan `hexagonal-architecture` ile tam bir kargo bağdaştırıcısı
+  ve testi geldi; s19'da (finansal model) eksik gider verisini öne çıkardı. Kaybettiği s07'de (Logseq) none kolu
+  takipleri `TODO` olarak işaretledi, router kolu işaretlemedi; s05'te (Next.js iskeleti) router iki skill açıp daha
+  dağınık ve uzun bir cevap verdi.
+
+
+### 4.14 Benzer skill'ler arasından seçim (2026-12-28)
 Soru: birbirine benzeyen çok sayıda skill yarışınca doğru olanı ilk 5'e daha sık sokabilir miyiz? Yöntem ve karar kuralı,
 doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c2a8`); bu bölüm sonuçtan sonra yazıldı.
 `claude -p` çağrısı yok, eval havuzu okunmadı.
@@ -479,6 +567,10 @@ doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c
   `ftpc-storage-write` yazar. SkillRet ikizleri baştan birleştirdiği için gerçek bir kütüphanede oran daha yüksek olabilir.
 - **Tüm havuz (10.123 skill, gönderilen kod):** 2.000 istekte R@5 66,3 → 66,9; kısa İngilizce 72 → 81; kısa Türkçe 33 → 36;
   §4.10'daki İngilizce anahtar kelimelerle 74 → 78. Hook süresi Linux'ta aynı (p95 36 ve 32 ms); Windows'ta ölçülecek.
+- **Ek denetim, kural ölçümden önce yazıldı:** §4.13'ün 20 S isteği (gövde okunmadan yazıldılar) eski ve yeni ağırlıklarla bir
+  kez aranır; `siblings.py quality`. Hedefin kendisi sayılır, bu sette kabul edilmiş ikiz yok. İlk 5 ve ilk 3'ün ikisi de
+  düşmezse birleştirme önerilir; biri 2 ya da daha fazla düşerse PR'ın kapatılması önerilir; arası belirsizdir ve `main`
+  olduğu gibi kalır. Bu isteklerle ayar yapılmaz.
 - Ağırlıklar indeks kurulurken uygulanır: etkili olması için `rms index` yeniden çalıştırılmalı.
 
 ## 5. Yol haritası

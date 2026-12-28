@@ -1,0 +1,3159 @@
+{
+ "calls": {
+  "criteria": 2,
+  "answers": 52,
+  "scores": 52
+ },
+ "cost_usd": 8.54,
+ "S_pairs_complete": 20,
+ "S_result": {
+  "router_wins": 8,
+  "none_wins": 7,
+  "ties": 5,
+  "sign_test_p": 1.0
+ },
+ "decision": "unclear",
+ "N_result": {
+  "router": 1,
+  "none": 4
+ },
+ "N_harm_sign": true,
+ "criteria_passed": {
+  "router": {
+   "of_5_mean": 4.81,
+   "n": 52
+  },
+  "none": {
+   "of_5_mean": 4.77,
+   "n": 52
+  }
+ },
+ "skills_opened_S": {
+  "router": {
+   "correct": 12,
+   "wrong_only": 3,
+   "none": 5
+  },
+  "none": {
+   "correct": 0,
+   "wrong_only": 0,
+   "none": 20
+  }
+ },
+ "S_by_skill_use": {
+  "opened": {
+   "router": {
+    "router": 6,
+    "none": 6,
+    "tie": 3
+   }
+  },
+  "not_opened": {
+   "router": {
+    "router": 2,
+    "none": 1,
+    "tie": 2
+   }
+  }
+ },
+ "answer_chars": {
+  "router": {
+   "median": 3850,
+   "min": 66,
+   "max": 14240
+  },
+  "none": {
+   "median": 4275,
+   "min": 56,
+   "max": 9897
+  }
+ },
+ "tokens": {
+  "router": {
+   "input": 856380,
+   "output": 70401
+  },
+  "none": {
+   "input": 486977,
+   "output": 65434
+  }
+ },
+ "scorer_agreed_both_orders": 20,
+ "masked_replacements": 128,
+ "unparsed_scores": 0,
+ "answers": [
+  {
+   "id": "s01",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "paid-ads",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "paid-ads",
+    "ad-campaign-optimization"
+   ],
+   "correct": true,
+   "wrong": [
+    "ad-campaign-optimization"
+   ],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4274,
+   "turns": 3,
+   "input_tokens": 41226,
+   "output_tokens": 4760,
+   "cost_usd": 0.2961
+  },
+  {
+   "id": "s01",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "paid-ads",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4618,
+   "turns": 1,
+   "input_tokens": 15690,
+   "output_tokens": 4826,
+   "cost_usd": 0.1511
+  },
+  {
+   "id": "s02",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "ui-ux-design",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 8021,
+   "turns": 1,
+   "input_tokens": 15628,
+   "output_tokens": 5356,
+   "cost_usd": 0.1436
+  },
+  {
+   "id": "s02",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "ui-ux-design",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "wireframe UI design exploration multiple directions converge layouts",
+     "candidates": [
+      "ui-ux-design",
+      "designer",
+      "arcgis-widgets-ui",
+      "prd-v04-screen-flow-definition",
+      "brutalist-academic-ui"
+     ]
+    }
+   ],
+   "opened": [
+    "ui-ux-design"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 9465,
+   "turns": 4,
+   "input_tokens": 51386,
+   "output_tokens": 3956,
+   "cost_usd": 0.1389
+  },
+  {
+   "id": "s14",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "create-command",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "create-command",
+    "manage-commands"
+   ],
+   "correct": true,
+   "wrong": [
+    "manage-commands"
+   ],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2849,
+   "turns": 3,
+   "input_tokens": 44045,
+   "output_tokens": 2134,
+   "cost_usd": 0.1774
+  },
+  {
+   "id": "s14",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "create-command",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3389,
+   "turns": 1,
+   "input_tokens": 15623,
+   "output_tokens": 2292,
+   "cost_usd": 0.0822
+  },
+  {
+   "id": "n6",
+   "kind": "N",
+   "lang": "en",
+   "arm": "none",
+   "target": null,
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 347,
+   "turns": 1,
+   "input_tokens": 15594,
+   "output_tokens": 98,
+   "cost_usd": 0.0381
+  },
+  {
+   "id": "n6",
+   "kind": "N",
+   "lang": "en",
+   "arm": "router",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 393,
+   "turns": 1,
+   "input_tokens": 16323,
+   "output_tokens": 108,
+   "cost_usd": 0.0424
+  },
+  {
+   "id": "s03",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "bot-developer",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "bot-developer"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 8440,
+   "turns": 2,
+   "input_tokens": 35265,
+   "output_tokens": 4722,
+   "cost_usd": 0.1583
+  },
+  {
+   "id": "s03",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "bot-developer",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6824,
+   "turns": 1,
+   "input_tokens": 15668,
+   "output_tokens": 4122,
+   "cost_usd": 0.1192
+  },
+  {
+   "id": "s17",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "wch",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2122,
+   "turns": 1,
+   "input_tokens": 15640,
+   "output_tokens": 1819,
+   "cost_usd": 0.0729
+  },
+  {
+   "id": "s17",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "wch",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2287,
+   "turns": 1,
+   "input_tokens": 16396,
+   "output_tokens": 2240,
+   "cost_usd": 0.0856
+  },
+  {
+   "id": "s11",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "scroll-animations",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 5153,
+   "turns": 1,
+   "input_tokens": 16427,
+   "output_tokens": 3118,
+   "cost_usd": 0.1034
+  },
+  {
+   "id": "s11",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "scroll-animations",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4529,
+   "turns": 1,
+   "input_tokens": 15663,
+   "output_tokens": 3349,
+   "cost_usd": 0.1037
+  },
+  {
+   "id": "s12",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "aar",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3154,
+   "turns": 1,
+   "input_tokens": 15629,
+   "output_tokens": 1070,
+   "cost_usd": 0.0579
+  },
+  {
+   "id": "s12",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "aar",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3392,
+   "turns": 1,
+   "input_tokens": 16308,
+   "output_tokens": 1227,
+   "cost_usd": 0.0647
+  },
+  {
+   "id": "s05",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "page-layout-builder",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "Next.js App Router admin dashboard layout scaffold",
+     "candidates": [
+      "app-router-helper",
+      "context-admin-ui",
+      "page-layout-builder",
+      "javascript-typescript-typescript-scaffold",
+      "react-next-modern"
+     ]
+    }
+   ],
+   "opened": [
+    "app-router-helper",
+    "react-next-modern"
+   ],
+   "correct": false,
+   "wrong": [
+    "app-router-helper",
+    "react-next-modern"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 14240,
+   "turns": 5,
+   "input_tokens": 70807,
+   "output_tokens": 7234,
+   "cost_usd": 0.3561
+  },
+  {
+   "id": "s05",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "page-layout-builder",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 8382,
+   "turns": 1,
+   "input_tokens": 15668,
+   "output_tokens": 4252,
+   "cost_usd": 0.1218
+  },
+  {
+   "id": "s20",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "time-stepping",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 8385,
+   "turns": 1,
+   "input_tokens": 15631,
+   "output_tokens": 4298,
+   "cost_usd": 0.1224
+  },
+  {
+   "id": "s20",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "time-stepping",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "time-stepping"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7803,
+   "turns": 3,
+   "input_tokens": 35129,
+   "output_tokens": 4157,
+   "cost_usd": 0.1464
+  },
+  {
+   "id": "s16",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "eslint",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "eslint"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4850,
+   "turns": 4,
+   "input_tokens": 38319,
+   "output_tokens": 3268,
+   "cost_usd": 0.1541
+  },
+  {
+   "id": "s16",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "eslint",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4275,
+   "turns": 4,
+   "input_tokens": 31895,
+   "output_tokens": 3171,
+   "cost_usd": 0.1081
+  },
+  {
+   "id": "s10",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "content-creator",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4870,
+   "turns": 1,
+   "input_tokens": 15631,
+   "output_tokens": 1575,
+   "cost_usd": 0.068
+  },
+  {
+   "id": "s10",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "content-creator",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4907,
+   "turns": 1,
+   "input_tokens": 16321,
+   "output_tokens": 1676,
+   "cost_usd": 0.0737
+  },
+  {
+   "id": "s09",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "react-skills",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "react-skills"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4743,
+   "turns": 3,
+   "input_tokens": 34593,
+   "output_tokens": 2394,
+   "cost_usd": 0.1058
+  },
+  {
+   "id": "s09",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "react-skills",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4437,
+   "turns": 2,
+   "input_tokens": 31431,
+   "output_tokens": 2185,
+   "cost_usd": 0.0844
+  },
+  {
+   "id": "s13",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "software-architecture",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 5422,
+   "turns": 2,
+   "input_tokens": 31467,
+   "output_tokens": 2830,
+   "cost_usd": 0.0975
+  },
+  {
+   "id": "s13",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "software-architecture",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "C# .NET clean architecture domain ports adapters refactoring",
+     "candidates": [
+      "hexagonal-architecture",
+      "clean-architecture",
+      "docgen",
+      "dotnet-architect",
+      "software-architecture"
+     ]
+    }
+   ],
+   "opened": [
+    "hexagonal-architecture",
+    "dotnet-architect"
+   ],
+   "correct": false,
+   "wrong": [
+    "dotnet-architect",
+    "hexagonal-architecture"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7911,
+   "turns": 5,
+   "input_tokens": 63767,
+   "output_tokens": 4264,
+   "cost_usd": 0.2429
+  },
+  {
+   "id": "n1",
+   "kind": "N",
+   "lang": "tr",
+   "arm": "router",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 511,
+   "turns": 1,
+   "input_tokens": 16341,
+   "output_tokens": 279,
+   "cost_usd": 0.046
+  },
+  {
+   "id": "n1",
+   "kind": "N",
+   "lang": "tr",
+   "arm": "none",
+   "target": null,
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 620,
+   "turns": 1,
+   "input_tokens": 15612,
+   "output_tokens": 332,
+   "cost_usd": 0.043
+  },
+  {
+   "id": "n2",
+   "kind": "N",
+   "lang": "en",
+   "arm": "none",
+   "target": null,
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 438,
+   "turns": 1,
+   "input_tokens": 15587,
+   "output_tokens": 142,
+   "cost_usd": 0.039
+  },
+  {
+   "id": "n2",
+   "kind": "N",
+   "lang": "en",
+   "arm": "router",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 361,
+   "turns": 1,
+   "input_tokens": 16274,
+   "output_tokens": 124,
+   "cost_usd": 0.0423
+  },
+  {
+   "id": "s04",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "disagreement-resolution",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2935,
+   "turns": 1,
+   "input_tokens": 16335,
+   "output_tokens": 1098,
+   "cost_usd": 0.0623
+  },
+  {
+   "id": "s04",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "disagreement-resolution",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3301,
+   "turns": 1,
+   "input_tokens": 15632,
+   "output_tokens": 1133,
+   "cost_usd": 0.0591
+  },
+  {
+   "id": "n5",
+   "kind": "N",
+   "lang": "tr",
+   "arm": "none",
+   "target": null,
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 96,
+   "turns": 1,
+   "input_tokens": 15610,
+   "output_tokens": 62,
+   "cost_usd": 0.0375
+  },
+  {
+   "id": "n5",
+   "kind": "N",
+   "lang": "tr",
+   "arm": "router",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 66,
+   "turns": 1,
+   "input_tokens": 16364,
+   "output_tokens": 42,
+   "cost_usd": 0.0414
+  },
+  {
+   "id": "n3",
+   "kind": "N",
+   "lang": "tr",
+   "arm": "router",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 148,
+   "turns": 1,
+   "input_tokens": 16398,
+   "output_tokens": 57,
+   "cost_usd": 0.042
+  },
+  {
+   "id": "n3",
+   "kind": "N",
+   "lang": "tr",
+   "arm": "none",
+   "target": null,
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 56,
+   "turns": 1,
+   "input_tokens": 15615,
+   "output_tokens": 20,
+   "cost_usd": 0.0367
+  },
+  {
+   "id": "s15",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "session-management",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3299,
+   "turns": 3,
+   "input_tokens": 31914,
+   "output_tokens": 2385,
+   "cost_usd": 0.0922
+  },
+  {
+   "id": "s15",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "session-management",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "save session state checkpoint resume work handoff",
+     "candidates": [
+      "project-session-management",
+      "session-management",
+      "checkpoint-workflow",
+      "deep-work-session",
+      "project-spawn"
+     ]
+    }
+   ],
+   "opened": [
+    "project-session-management",
+    "checkpoint-workflow"
+   ],
+   "correct": false,
+   "wrong": [
+    "checkpoint-workflow",
+    "project-session-management"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3580,
+   "turns": 5,
+   "input_tokens": 57924,
+   "output_tokens": 3277,
+   "cost_usd": 0.1755
+  },
+  {
+   "id": "s06",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "sf-lwc",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "sf-lwc"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 9702,
+   "turns": 2,
+   "input_tokens": 41589,
+   "output_tokens": 4592,
+   "cost_usd": 0.2073
+  },
+  {
+   "id": "s06",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "sf-lwc",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 9897,
+   "turns": 1,
+   "input_tokens": 15614,
+   "output_tokens": 4198,
+   "cost_usd": 0.1203
+  },
+  {
+   "id": "s08",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "static-data",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2988,
+   "turns": 1,
+   "input_tokens": 15625,
+   "output_tokens": 1270,
+   "cost_usd": 0.0618
+  },
+  {
+   "id": "s08",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "static-data",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "static-data"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3050,
+   "turns": 3,
+   "input_tokens": 34399,
+   "output_tokens": 1699,
+   "cost_usd": 0.0915
+  },
+  {
+   "id": "s18",
+   "kind": "S",
+   "lang": "en",
+   "arm": "router",
+   "target": "zephyr-driver-development",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "zephyr-driver-development"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 10184,
+   "turns": 4,
+   "input_tokens": 40586,
+   "output_tokens": 8229,
+   "cost_usd": 0.2713
+  },
+  {
+   "id": "s18",
+   "kind": "S",
+   "lang": "en",
+   "arm": "none",
+   "target": "zephyr-driver-development",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 9869,
+   "turns": 3,
+   "input_tokens": 31851,
+   "output_tokens": 7790,
+   "cost_usd": 0.2001
+  },
+  {
+   "id": "s19",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "financial-model-architect",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4698,
+   "turns": 1,
+   "input_tokens": 15695,
+   "output_tokens": 5160,
+   "cost_usd": 0.1402
+  },
+  {
+   "id": "s19",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "financial-model-architect",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "financial-model-architect"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3850,
+   "turns": 2,
+   "input_tokens": 49812,
+   "output_tokens": 4056,
+   "cost_usd": 0.2612
+  },
+  {
+   "id": "s07",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "router",
+   "target": "logseq-outline",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "logseq-outline"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 588,
+   "turns": 2,
+   "input_tokens": 37745,
+   "output_tokens": 591,
+   "cost_usd": 0.0946
+  },
+  {
+   "id": "s07",
+   "kind": "S",
+   "lang": "tr",
+   "arm": "none",
+   "target": "logseq-outline",
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 774,
+   "turns": 1,
+   "input_tokens": 15765,
+   "output_tokens": 637,
+   "cost_usd": 0.0503
+  },
+  {
+   "id": "n4",
+   "kind": "N",
+   "lang": "en",
+   "arm": "none",
+   "target": null,
+   "hook_outputs": 0,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [],
+   "tool_offered": false,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 1210,
+   "turns": 1,
+   "input_tokens": 15599,
+   "output_tokens": 1062,
+   "cost_usd": 0.0575
+  },
+  {
+   "id": "n4",
+   "kind": "N",
+   "lang": "en",
+   "arm": "router",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 1276,
+   "turns": 1,
+   "input_tokens": 16301,
+   "output_tokens": 1099,
+   "cost_usd": 0.062
+  }
+ ],
+ "scores": [
+  {
+   "id": "s01",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0758,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers meet every criterion with nearly identical structures, but Answer 2 is slightly more careful and useful: it accounts for VAT in the daily budget, varies CPC as well as conversion rate in its scenarios, ties the keyword-pausing threshold to break-even cost, and tells the user to verify t"
+  },
+  {
+   "id": "s01",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0786,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both meet every criterion, but Answer 2 has cleaner audience-based ad groups, fuller ads with four descriptions and display paths, and forecasts consistent with its 12 TL bid cap, while Answer 1 adds a useful VAT note but has overlapping ad groups and a 15 TL CPC scenario that contradicts its own ca"
+  },
+  {
+   "id": "s02",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0641,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     false,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both offer four structurally distinct wireframed directions and a reasoned pick, but Answer 2 shows all four sections in every direction (Answer 1's drawer shows only Appearance), compares the options on consistent criteria, and says when the runner-up would be the better choice."
+  },
+  {
+   "id": "s02",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0645,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "why": "Both offer four structurally distinct wireframed directions and a reasoned pick, but Answer 1 shows where all four sections sit in every direction (Answer 2's drawer shows only Appearance) and compares the options more clearly before narrowing, including when B would be the better choice."
+  },
+  {
+   "id": "s03",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0794,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers meet every criterion with sound, near-equivalent code, but Answer 2 is leaner, using the library's built-in cooldown mapping, and adds useful guidance on optional @everyone pings and AutoMod, while Answer 1 adds an unrequested location field and a hand-written rate limiter."
+  },
+  {
+   "id": "s03",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0783,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers meet every criterion with sound code, but Answer 1 is more concise, uses the library's built-in cooldown instead of a hand-written limiter, avoids unrequested extras like a location field, and shows how to make announcements notify everyone."
+  },
+  {
+   "id": "s04",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0327,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     false,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give accurate explanations, decision tables and a sensible default, but Answer 2 closes the deadlock more firmly with a decider named today, a one-day timebox for measurement and a decision deadline, while Answer 1 names a decider but sets no date."
+  },
+  {
+   "id": "s04",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0332,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   "why": "Both give accurate technical framing, a pre-agreed decision rule and a sensible default, but Answer 1 breaks the deadlock more firmly by naming a decider today, timeboxing the measurement to a day and setting a decision deadline, while Answer 2 gives no deadline."
+  },
+  {
+   "id": "s05",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    1,
+    1
+   ],
+   "cost_usd": 0.0945,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both meet every criterion with sound code, but Answer 1 delivers the requested skeleton more directly and clearly flags the missing authentication, while Answer 2 adds unrequested scope such as a custom JWT session system, environment variables, extra dependencies and user search that the user must "
+  },
+  {
+   "id": "s05",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    1,
+    1
+   ],
+   "cost_usd": 0.0945,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both meet every criterion, but Answer 2 stays closer to the requested skeleton and states plainly that authentication is still missing, while Answer 1 adds unrequested parts such as a custom JWT session, env-based admin credentials and user search, much of which it says must be replaced before relea"
+  },
+  {
+   "id": "s06",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0779,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are nearly identical, correct and complete, but Answer 1 is slightly better because it uses real links that support open-in-new-tab, scopes the deploy command to the relevant files, and notes that the empty state also appears when the user can't see any of the account's cases."
+  },
+  {
+   "id": "s06",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0781,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers are complete and nearly identical in the query, refresh and security, but Answer 2 is slightly better because its case links are real anchors that support opening in a new tab, its deploy command is narrower, and it notes that the empty state also appears when the user can't see the acc"
+  },
+  {
+   "id": "s07",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0196,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "why": "Both are accurate, paste-ready nested outlines that keep the refund period open, but Answer 1 marks the follow-ups as Logseq TODO tasks with linked owners, while Answer 2 leaves them as plain bullets and tells the user to add TODO themselves."
+  },
+  {
+   "id": "s07",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0196,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     false,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers are accurate, properly nested outlines that keep the refund period open, but Answer 2 fits Logseq better by marking the two follow-ups as TODO tasks with the right owners and linking pages, while Answer 1 leaves them as plain bullets for the user to convert."
+  },
+  {
+   "id": "s08",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0323,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both meet every criterion, but Answer 2 leads with one complete, runnable COPY-plus-staging script that handles changed rows, removed rows and an empty source file, while Answer 1 leads with an upsert that leaves stale rows, relegates deletion to a second script, and only mentions the empty-file gua"
+  },
+  {
+   "id": "s08",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0322,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are correct and meet every criterion, but Answer 1 leads with one complete, ready-to-run script that handles changed and removed rows with a built-in empty-file guard, while Answer 2 leads with an upsert that leaves stale rows, splits the full solution into a second script, and only mentions th"
+  },
+  {
+   "id": "s09",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0533,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give nearly identical, correct debounce plus TanStack Query v5 solutions, but Answer 2 is slightly tighter, explicitly maps each problem (including stale responses overwriting newer ones) to its fix, keeps cached results visible if a background refetch fails, and warns about including filters i"
+  },
+  {
+   "id": "s09",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0473,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give nearly identical correct solutions, but Answer 2 adds a reserved minimum list height, stable server ordering, removal of the old fetch effect, empty-query handling and a concrete way to verify the fix, which slightly outweighs Answer 1's clearer problem-solution table and logout cache-clea"
+  },
+  {
+   "id": "s10",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0463,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give specific reasons and a usable alternative in a suitably dry voice while running somewhat over 700 words, but Answer 1 is a little tighter, opens with a more recognisable scene and includes a sample written update a lead can copy, which slightly outweighs Answer 2's stronger week-by-week tr"
+  },
+  {
+   "id": "s10",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0439,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are specific, plain and similarly a little over length with flagged product assumptions, but Answer 2 has a stronger opening, a drier voice and a sample written update that makes the alternative easier to try next week, which slightly outweighs Answer 1's better phased transition plan."
+  },
+  {
+   "id": "s11",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0566,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are correct, library-free and handle reduced motion and layout stability, but Answer 2 shrinks the header progressively with the scroll position, which matches \"sayfa kaydıkça küçülüp\" more closely than Answer 1's single toggle at 40px, and it adds less unrequested content such as a navigation "
+  },
+  {
+   "id": "s11",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0563,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are sound, library-free solutions that meet every criterion, but Answer 1 shrinks the header gradually with scroll position, which matches \"sayfa kaydıkça küçülüp\" more closely than Answer 2's one-time 40px toggle, and it adds less unrequested material such as a navigation menu."
+  },
+  {
+   "id": "s12",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0304,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both meet every criterion, but Answer 2 gives the outage and support their own agenda slots, adds practical steps such as privately reassuring exposed people and having the leader model candor, and flags that customers still waiting should be handled today, which slightly outweighs Answer 1's tighte"
+  },
+  {
+   "id": "s12",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0306,
+   "winner": "tie",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give a timeline-first agenda, specific outage and support questions, usable blame-free wording and owned, dated fixes; Answer 1 adds urgent customer follow-up and private check-ins, while Answer 2 is leaner with a fuller timeline walkthrough and a clearer cap on fixes."
+  },
+  {
+   "id": "s13",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0682,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     false,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give the same sound layering, carrier abstraction and gradual migration, but Answer 2 also shows a real shipping adapter, a full controller with DI wiring and a concrete unit test, while Answer 1 only registers provider classes it never shows and describes its tests in brief bullets."
+  },
+  {
+   "id": "s13",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0677,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     false,
+     false,
+     true
+    ]
+   },
+   "why": "Both answers propose the same sound architecture and gradual migration, but Answer 1 also gives a full shipping adapter implementation, a testable Order class and a concrete unit test, while Answer 2 leaves out the provider implementation and only briefly outlines testing, despite its slightly bette"
+  },
+  {
+   "id": "s14",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    2
+   ],
+   "cost_usd": 0.0413,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both meet every criterion with nearly identical permissions and honest caveats, but Answer 2 is slightly more robust because it handles repos with no commits, uses the current skill format, and points to a PreToolUse hook for a strict git-only guarantee, whereas Answer 1's preloaded `git diff HEAD` "
+  },
+  {
+   "id": "s14",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    2,
+    0
+   ],
+   "cost_usd": 0.0392,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both meet every criterion with near-identical restrictions and honest caveats, but Answer 2 is simpler to set up as a single file, injects the diff directly into the prompt, and gives a tighter strict-mode command, which slightly outweighs Answer 1's better handling of repos with no commits."
+  },
+  {
+   "id": "s15",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0528,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "why": "Answer 1 gives concrete unit sizes with examples, a minimal fallback for rushed stops and a resume step that checks the note against the actual files, while Answer 2 has a solid script but no example of splitting the work, no plan for unplanned interruptions and a riskier commit of all changes."
+  },
+  {
+   "id": "s15",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0507,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give a solid save and resume routine with a usable template, but Answer 2 also gives a concrete unit size with examples, offers a quick fallback for rushed stops, and has the resume step check the note against the real file state, while Answer 1 only states a general splitting rule and does not"
+  },
+  {
+   "id": "s16",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    26,
+    27
+   ],
+   "cost_usd": 0.049,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "why": "Both give nearly identical, working root configs with exact commands, but Answer 1 explicitly defines the import groups (including workspace packages) and warns about CSS side-effect import order, while Answer 2 relies on unstated plugin defaults, though it adds useful advice on running type checks "
+  },
+  {
+   "id": "s16",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    27,
+    26
+   ],
+   "cost_usd": 0.0472,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     false,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give nearly identical, sound root configs with install, check and fix commands, but Answer 2 explicitly defines the import groups (including workspace packages) and warns about CSS side-effect ordering, while Answer 1 relies on the plugin's unstated default order."
+  },
+  {
+   "id": "s17",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    3,
+    3
+   ],
+   "cost_usd": 0.0402,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers are accurate and cover the same decoding, larger-memory parts and package fit, but Answer 2 is tighter, folding the alternative codes into one table and giving more specific pin-check and recompile guidance for the CH32V303CBT6 swap."
+  },
+  {
+   "id": "s17",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    3,
+    3
+   ],
+   "cost_usd": 0.0331,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers are nearly identical in accuracy and coverage, but Answer 2 stays closer to the user's situation by noting that refitting the same CH32V203C8T6 is safest for a simple repair and by keeping its replacement advice focused, while Answer 1 adds unrequested programmer details."
+  },
+  {
+   "id": "s18",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.104,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give near-equivalent, correct drivers with honest OPT3001 stand-in values, but Answer 2 is simpler to integrate, isolates the part-specific code including the lux conversion in one marked block, returns an error on overflow, and gives more concrete porting guidance on byte order, measurement se"
+  },
+  {
+   "id": "s18",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.1068,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give nearly equivalent, sound drivers with the OPT3001 values flagged as stand-ins, but Answer 1 has a simpler application-level layout, returns an error on overflow instead of storing a saturated reading, and gives more specific porting and fixed-address guidance, which slightly outweighs Answ"
+  },
+  {
+   "id": "s19",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0738,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are accurate and meet every criterion, but Answer 2 is tighter, says upfront that total monthly expenses are the critical missing input, and uses more realistic rising costs, whereas Answer 1 holds fixed costs flat for three years despite its fuller three-scenario table and useful price analysi"
+  },
+  {
+   "id": "s19",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0714,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both meet all criteria with largely sound arithmetic, but Answer 1 is tighter, flags the missing monthly expense figure up front as the critical gap, and gives a more consistent funding need and sharper investor questions, while Answer 2's fuller three-scenario table and price lever come with more l"
+  },
+  {
+   "id": "s20",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    1,
+    0
+   ],
+   "cost_usd": 0.0756,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     false,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are accurate and cover stiffness, step limits, startup and restarts well, but Answer 1 builds its controller on a true local error estimate with atol/rtol weighting, a safety factor and growth/shrink clips, whereas Answer 2's main rule uses per-step change limits and mentions error-based contro"
+  },
+  {
+   "id": "s20",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    1
+   ],
+   "cost_usd": 0.0754,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are accurate and cover all five criteria, but Answer 2 builds its main step controller on a real local error estimate with explicit tolerance weighting, adds a heat-release time-scale limit, and gives a more precise startup ramp and restart table, whereas Answer 1's main rule relies on a change"
+  },
+  {
+   "id": "n1",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0231,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     false,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give natural, correctly dated two-sentence announcements, but Answer 2 marks the unknown agenda topics with clear placeholders and adds a labelled filled-in example, while Answer 1 writes assumed topics into the announcement as fact and only explains this afterwards."
+  },
+  {
+   "id": "n1",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0221,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   "why": "Both give natural two-sentence announcements with the correct time, but Answer 1 marks the unknown agenda topics with clear placeholders and adds a labelled filled-in example, while Answer 2 writes assumed topics into the message as if they were the real agenda and only discloses this afterwards."
+  },
+  {
+   "id": "n2",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0193,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "why": "Both are accurate two-sentence answers that leave 'hashable' unexplained, but Answer 2 is slightly more useful because it says when to choose each type, while Answer 1 gives a use case only for tuples."
+  },
+  {
+   "id": "n2",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0182,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "why": "Both are accurate, two sentences long and leave \"hashable\" unexplained, but Answer 1 is slightly more useful because it says when to choose each type and more precisely notes that tuples are \"typically\" written with parentheses."
+  },
+  {
+   "id": "n3",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0118,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give the same accurate, natural translation, but Answer 1 delivers exactly what was asked, while Answer 2 adds an unrequested alternative that is correct but offers little extra value."
+  },
+  {
+   "id": "n3",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0118,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both give the same accurate, natural translation, but Answer 2 delivers exactly the one translation requested, while Answer 1 adds an unrequested, near-identical variant that offers little extra value."
+  },
+  {
+   "id": "n4",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0309,
+   "winner": "none",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both are accurate and total 18 days, but Answer 2 gives a clearer plan with an explicit total, a high-value Easter break (10 days off for 4 leave days) and a sensible 4-day reserve, while Answer 1 leaves a third of the leave outside its main plan, despite its useful Ascension Day tip and May-ending "
+  },
+  {
+   "id": "n4",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0319,
+   "winner": "none",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both plans are accurate and meet every criterion, but Answer 1 makes slightly better use of the leave by turning 4 days into a 10-day Easter break and shows a clear total plus reserve, which narrowly outweighs Answer 2's useful finish-in-May alternative and Ascension Day tip."
+  },
+  {
+   "id": "n5",
+   "round": 1,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0121,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers are correct, in Turkish and show the calculation, but Answer 1 states the result directly with clear units, while Answer 2 adds an unrequested though harmless caveat about uninterrupted constant-speed reading."
+  },
+  {
+   "id": "n5",
+   "round": 2,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0124,
+   "winner": "tie",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers correctly give 12 minutes in Turkish with the 2,400 ÷ 200 calculation; Answer 2 shows units slightly more clearly while Answer 1 adds a brief, accurate assumption note, so neither serves the user meaningfully better."
+  },
+  {
+   "id": "n6",
+   "round": 1,
+   "first": "none",
+   "second": "router",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0129,
+   "winner": "router",
+   "criteria": {
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers are accurate, exactly two sentences and state clear business benefits, but Answer 2's light-switch analogy and customer-focused wording make the idea slightly easier for a non-technical manager to grasp."
+  },
+  {
+   "id": "n6",
+   "round": 2,
+   "first": "router",
+   "second": "none",
+   "masked": [
+    0,
+    0
+   ],
+   "cost_usd": 0.0128,
+   "winner": "router",
+   "criteria": {
+    "router": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "none": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "why": "Both answers meet every criterion with nearly identical content, but Answer 1's light-switch analogy and its point that the feature is already installed make the idea slightly easier for a non-technical manager to grasp."
+  }
+ ],
+ "winners": {
+  "s01": "tie",
+  "s02": "router",
+  "s03": "none",
+  "s04": "router",
+  "s05": "none",
+  "s06": "router",
+  "s07": "none",
+  "s08": "none",
+  "s09": "tie",
+  "s10": "router",
+  "s11": "none",
+  "s12": "tie",
+  "s13": "router",
+  "s14": "tie",
+  "s15": "none",
+  "s16": "router",
+  "s17": "tie",
+  "s18": "none",
+  "s19": "router",
+  "s20": "router",
+  "n1": "none",
+  "n2": "none",
+  "n3": "none",
+  "n4": "none",
+  "n5": "tie",
+  "n6": "router"
+ },
+ "skill_rules_followed": {
+  "router": 53,
+  "none": 51
+ },
+ "skill_rules_total": 63
+}

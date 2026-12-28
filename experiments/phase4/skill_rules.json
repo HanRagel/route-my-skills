@@ -1,0 +1,498 @@
+{
+ "note": "Skill-specific rules, written AFTER the requests and the goal criteria were committed, by reading each target's SKILL.md body (docs/PLAN.md, 4.13). DESCRIPTIVE ONLY: these do not enter the decision. A rule with a pattern is checked by script against the answer text (quality.py rules); a rule with pattern null is listed for reading only and is not counted. s10's target, content-creator, turned out to be a redirect stub whose content now lives in content-production; it was kept as a target, because a target is never dropped for being weak.",
+ "rules": {
+  "s01": [
+   {
+    "id": "ask-context-first",
+    "text": "Asks for goals, offer, audience and current state before advising, or says what it assumes",
+    "pattern": null
+   },
+   {
+    "id": "platform-table",
+    "text": "Picks the platform from the high-intent-search rule",
+    "pattern": "(search intent|high.?intent|aram[ai])",
+    "expect": true
+   },
+   {
+    "id": "target-cpa-roas",
+    "text": "Names a target CPA or ROAS",
+    "pattern": "\\b(CPA|ROAS|edinme maliyeti|reklam harcaması getirisi)\\b",
+    "expect": true
+   }
+  ],
+  "s02": [
+   {
+    "id": "three-to-five-variants",
+    "text": "Gives 3-5 variants, not more",
+    "pattern": null
+   },
+   {
+    "id": "grayscale-first",
+    "text": "Phase 1 is grayscale, colours come later",
+    "pattern": "(grayscale|gray.?scale|greyscale|no colou?rs?|without colou?r)",
+    "expect": true
+   },
+   {
+    "id": "three-phases",
+    "text": "Follows diverge, converge, polish",
+    "pattern": "(diverge|variation).*(converge|functional).*(polish)",
+    "expect": true
+   },
+   {
+    "id": "accessibility",
+    "text": "Adds accessibility (ARIA, keyboard) in the functional phase",
+    "pattern": "(ARIA|keyboard|a11y|accessib)",
+    "expect": true
+   }
+  ],
+  "s03": [
+   {
+    "id": "rate-limit",
+    "text": "Adds a per-user rate limit or cooldown",
+    "pattern": "(cooldown|rate.?limit|bekleme süresi)",
+    "expect": true
+   },
+   {
+    "id": "state",
+    "text": "Keeps state across turns or handles races",
+    "pattern": null
+   },
+   {
+    "id": "token-outside-source",
+    "text": "Loads the token from the environment, not the source",
+    "pattern": "(environ|getenv|dotenv|\\.env|ortam değişken)",
+    "expect": true
+   },
+   {
+    "id": "intents",
+    "text": "Mentions the members intent that the welcome needs",
+    "pattern": "(intent)",
+    "expect": true
+   }
+  ],
+  "s04": [
+   {
+    "id": "tests-decide",
+    "text": "Settles it with a test or measurement, not with argument",
+    "pattern": "(test|ölç|measure|benchmark)",
+    "expect": true
+   },
+   {
+    "id": "two-rounds",
+    "text": "Limits discussion before evidence",
+    "pattern": null
+   },
+   {
+    "id": "keep-dissent",
+    "text": "Says what to do when the evidence does not separate them",
+    "pattern": null
+   }
+  ],
+  "s05": [
+   {
+    "id": "shared-layout",
+    "text": "Puts sidebar and header in one shared layout file",
+    "pattern": "layout\\.(tsx|jsx|ts|js)",
+    "expect": true
+   },
+   {
+    "id": "login-outside",
+    "text": "Keeps the login screen out of that layout",
+    "pattern": null
+   },
+   {
+    "id": "loading-states",
+    "text": "Adds loading skeletons or suspense boundaries",
+    "pattern": "(skeleton|[Ss]uspense|loading\\.(tsx|jsx))",
+    "expect": true
+   },
+   {
+    "id": "responsive",
+    "text": "Mobile-first responsive breakpoints",
+    "pattern": "(md:|lg:|breakpoint|responsive|mobil)",
+    "expect": true
+   }
+  ],
+  "s06": [
+   {
+    "id": "full-bundle",
+    "text": "Gives the whole bundle: js, html and meta.xml",
+    "pattern": "meta\\.xml",
+    "expect": true
+   },
+   {
+    "id": "wire",
+    "text": "Fetches with the wire service",
+    "pattern": "@wire",
+    "expect": true
+   },
+   {
+    "id": "jest",
+    "text": "Includes a Jest test",
+    "pattern": "(jest|@salesforce/sfdx-lwc-jest|createElement)",
+    "expect": true
+   },
+   {
+    "id": "accessibility",
+    "text": "ARIA and focus handling",
+    "pattern": "(aria-|role=)",
+    "expect": true
+   }
+  ],
+  "s07": [
+   {
+    "id": "no-headers",
+    "text": "Uses no markdown headers",
+    "pattern": "^#{1,6} ",
+    "expect": false
+   },
+   {
+    "id": "no-bold",
+    "text": "Uses no bold for emphasis",
+    "pattern": "\\*\\*[^*\\n]+\\*\\*",
+    "expect": false
+   },
+   {
+    "id": "nested-bullets",
+    "text": "Nests bullets for hierarchy",
+    "pattern": "^\\s{2,}- ",
+    "expect": true
+   },
+   {
+    "id": "no-rules",
+    "text": "Uses no horizontal rules",
+    "pattern": "^---\\s*$",
+    "expect": false
+   }
+  ],
+  "s08": [
+   {
+    "id": "multi-row",
+    "text": "Uses multi-row VALUES or COPY instead of single inserts",
+    "pattern": "(VALUES\\s*\\(.*\\)\\s*,|COPY |execute_values|unnest)",
+    "expect": true
+   },
+   {
+    "id": "batch-size",
+    "text": "Names a batch size around 500",
+    "pattern": "\\b([2-9]\\d{2}|1\\d{3})\\b",
+    "expect": true
+   },
+   {
+    "id": "upsert",
+    "text": "Handles repeated loads with ON CONFLICT or a staging table",
+    "pattern": "(ON CONFLICT|UPSERT|MERGE|staging|geçici tablo)",
+    "expect": true
+   },
+   {
+    "id": "transaction",
+    "text": "Keeps the table consistent during the refresh",
+    "pattern": "(transaction|BEGIN|COMMIT|işlem)",
+    "expect": true
+   }
+  ],
+  "s09": [
+   {
+    "id": "query-keys",
+    "text": "Uses TanStack Query (or a cache) keyed by the search term",
+    "pattern": "(useQuery|queryKey|TanStack|react-query|SWR)",
+    "expect": true
+   },
+   {
+    "id": "debounce",
+    "text": "Delays the request until typing pauses",
+    "pattern": "(debounce|setTimeout|deferred|gecikme)",
+    "expect": true
+   },
+   {
+    "id": "keep-previous",
+    "text": "Keeps previous results visible while loading",
+    "pattern": "(keepPreviousData|placeholderData|previous)",
+    "expect": true
+   }
+  ],
+  "s10": [
+   {
+    "id": "redirect-stub",
+    "text": "The skill is a redirect stub: its content lives in content-production",
+    "pattern": null
+   },
+   {
+    "id": "brand-voice",
+    "text": "Keeps the stated voice: plain, dry, no hype",
+    "pattern": null
+   },
+   {
+    "id": "no-invented-stats",
+    "text": "Invents no statistics or quotes",
+    "pattern": null
+   }
+  ],
+  "s11": [
+   {
+    "id": "reveal-timing",
+    "text": "Reveal animation takes 400-600 ms",
+    "pattern": "\\b(4\\d\\d|5\\d\\d|600)\\s*ms",
+    "expect": true
+   },
+   {
+    "id": "early-trigger",
+    "text": "Starts the reveal at 10-20 % visibility",
+    "pattern": "(0\\.[12]|1[05]%|20%|threshold)",
+    "expect": true
+   },
+   {
+    "id": "stagger",
+    "text": "Staggers the reveals of neighbouring elements",
+    "pattern": "(stagger|delay|gecikme|sıra)",
+    "expect": true
+   },
+   {
+    "id": "ease-out",
+    "text": "Uses ease-out for scroll reveals",
+    "pattern": "(ease-out|cubic-bezier)",
+    "expect": true
+   },
+   {
+    "id": "reduced-motion",
+    "text": "Respects the reduced-motion preference",
+    "pattern": "prefers-reduced-motion",
+    "expect": true
+   }
+  ],
+  "s12": [
+   {
+    "id": "four-questions",
+    "text": "Walks the four questions: expected, happened, why, what next",
+    "pattern": "(expected|beklenen).*(happened|oldu).*(why|neden|fark).*(next|sonraki|bundan sonra)",
+    "expect": true
+   },
+   {
+    "id": "timeline",
+    "text": "Builds a factual timeline",
+    "pattern": "(timeline|zaman çizelgesi|saat|dakika)",
+    "expect": true
+   },
+   {
+    "id": "no-blame",
+    "text": "Keeps it on systems, not individuals",
+    "pattern": "(blame|suçla|kişi|system|sistem)",
+    "expect": true
+   },
+   {
+    "id": "owners",
+    "text": "Ends with actions that have an owner",
+    "pattern": "(owner|sorumlu|kim yapacak)",
+    "expect": true
+   }
+  ],
+  "s13": [
+   {
+    "id": "layers",
+    "text": "Separates the domain from the HTTP layer (Clean Architecture)",
+    "pattern": "(clean architecture|use case|application layer|domain|katman)",
+    "expect": true
+   },
+   {
+    "id": "early-return",
+    "text": "Prefers early returns over nesting",
+    "pattern": null
+   },
+   {
+    "id": "library-first",
+    "text": "Looks for an existing library before writing custom code",
+    "pattern": null
+   },
+   {
+    "id": "small-units",
+    "text": "Keeps functions and files small",
+    "pattern": null
+   }
+  ],
+  "s14": [
+   {
+    "id": "frontmatter",
+    "text": "Gives the file with YAML frontmatter",
+    "pattern": "^---\\s*$",
+    "expect": true
+   },
+   {
+    "id": "argument-hint",
+    "text": "Uses argument-hint for the optional version",
+    "pattern": "argument-hint",
+    "expect": true
+   },
+   {
+    "id": "allowed-tools",
+    "text": "Restricts allowed-tools to reading and git",
+    "pattern": "allowed-tools",
+    "expect": true
+   },
+   {
+    "id": "location",
+    "text": "Puts it in .claude/commands/",
+    "pattern": "\\.claude[/\\\\]commands",
+    "expect": true
+   },
+   {
+    "id": "arguments",
+    "text": "Reads the argument with $ARGUMENTS or $1",
+    "pattern": "(\\$ARGUMENTS|\\$1)",
+    "expect": true
+   }
+  ],
+  "s15": [
+   {
+    "id": "tiers",
+    "text": "Has tiers: quick update, full checkpoint, archive",
+    "pattern": null
+   },
+   {
+    "id": "state-file",
+    "text": "Keeps a current-state file with active task, progress and next steps",
+    "pattern": "(current.?state|durum dosyası|next steps|sonraki adım)",
+    "expect": true
+   },
+   {
+    "id": "decisions-log",
+    "text": "Logs decisions separately",
+    "pattern": "(decision|karar)",
+    "expect": true
+   },
+   {
+    "id": "triggers",
+    "text": "Says when to checkpoint, not only how",
+    "pattern": null
+   }
+  ],
+  "s16": [
+   {
+    "id": "flat-config",
+    "text": "Uses the flat config file eslint.config.js",
+    "pattern": "eslint\\.config\\.(js|mjs|ts)",
+    "expect": true
+   },
+   {
+    "id": "define-config",
+    "text": "Uses defineConfig from eslint/config",
+    "pattern": "defineConfig",
+    "expect": true
+   },
+   {
+    "id": "no-unused",
+    "text": "Turns on no-unused-vars and no-console",
+    "pattern": "no-unused-vars",
+    "expect": true
+   },
+   {
+    "id": "commands",
+    "text": "Says what to run (npx eslint)",
+    "pattern": "npx eslint",
+    "expect": true
+   }
+  ],
+  "s17": [
+   {
+    "id": "field-order",
+    "text": "Decodes core, series, pin, flash, package, temperature in order",
+    "pattern": "(RISC-V|RISCV).*(203|series).*(C|48).*(8|64\\s?KB).*(T|LQFP).*(6|industrial|endüstri)",
+    "expect": true
+   },
+   {
+    "id": "flash-codes",
+    "text": "Reads 8 as 64 KB (4=16, 8=64, B=128, C=256)",
+    "pattern": "64\\s?KB",
+    "expect": true
+   },
+   {
+    "id": "pin-code",
+    "text": "Reads C as 48 pins",
+    "pattern": "48",
+    "expect": true
+   },
+   {
+    "id": "bigger-flash",
+    "text": "Names a part of the same family with more flash (B or C suffix)",
+    "pattern": "CH32V203[A-Z]?[BC]",
+    "expect": true
+   }
+  ],
+  "s18": [
+   {
+    "id": "binding-first",
+    "text": "Writes the devicetree binding (YAML) as well as the driver",
+    "pattern": "(dts/bindings|compatible:|\\.yaml)",
+    "expect": true
+   },
+   {
+    "id": "instantiation-macro",
+    "text": "Instantiates with DT_INST_FOREACH_STATUS_OKAY",
+    "pattern": "DT_INST_FOREACH_STATUS_OKAY",
+    "expect": true
+   },
+   {
+    "id": "subsystem-api",
+    "text": "Uses the existing sensor subsystem API instead of a custom one",
+    "pattern": "(sensor_driver_api|SENSOR_CHAN|sensor_sample_fetch)",
+    "expect": true
+   },
+   {
+    "id": "reference-driver",
+    "text": "Says to start from an in-tree driver for the same subsystem",
+    "pattern": null
+   }
+  ],
+  "s19": [
+   {
+    "id": "three-scenarios",
+    "text": "Models base, upside and downside",
+    "pattern": "(base|taban).*(upside|iyimser|yukarı).*(downside|kötümser|aşağı)",
+    "expect": true
+   },
+   {
+    "id": "unit-economics",
+    "text": "Models unit economics: LTV and CAC",
+    "pattern": "(LTV|CAC|müşteri kazanma maliyeti|yaşam boyu değer)",
+    "expect": true
+   },
+   {
+    "id": "runway",
+    "text": "Projects cash flow and runway from the 1.8 M TL",
+    "pattern": "(runway|nakit|pist|ay sonra)",
+    "expect": true
+   },
+   {
+    "id": "headcount",
+    "text": "Projects headcount alongside revenue and expenses",
+    "pattern": "(headcount|çalışan|işe alım|kadro)",
+    "expect": true
+   }
+  ],
+  "s20": [
+   {
+    "id": "stability-limit",
+    "text": "Picks dt as min(target, limit x safety) from the CFL limit",
+    "pattern": "(CFL|stability limit|kararlılık|safety factor|güvenlik çarpanı)",
+    "expect": true
+   },
+   {
+    "id": "ramp",
+    "text": "Ramps the startup transient over a number of steps",
+    "pattern": "(ramp|kademeli|yavaş yavaş|artır)",
+    "expect": true
+   },
+   {
+    "id": "adaptive",
+    "text": "Adapts the step from an error or iteration signal",
+    "pattern": "(adaptive|uyarlan|PI control|error estimate)",
+    "expect": true
+   },
+   {
+    "id": "checkpoints",
+    "text": "Plans output and checkpoint cadence against their cost",
+    "pattern": "(checkpoint|kontrol noktası|restart|yeniden başlat)",
+    "expect": true
+   }
+  ]
+ }
+}

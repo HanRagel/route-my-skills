@@ -8,7 +8,7 @@ import math
 from collections import Counter
 
 # field: (weight, b). The body's weight and b, and k1, were chosen on SkillRet train queries and confirmed on 4,000 others
-# (docs/PLAN.md 4.13). They are applied when the index is built, so a change needs a new `rms index`.
+# (docs/PLAN.md 4.14). They are applied when the index is built, so a change needs a new `rms index`.
 DEFAULT_FIELDS = {"name": (3.0, 0.5), "description": (1.0, 0.75), "when_to_use": (1.0, 0.75), "body": (0.2, 1.0)}
 DEFAULT_K1 = 0.8
 

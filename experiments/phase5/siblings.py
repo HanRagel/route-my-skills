@@ -3,12 +3,13 @@
 Usage:
   python siblings.py run  <skillret_dir> <out_json>
   python siblings.py gate <catalog_json> <run_json> <out_json>
+  python siblings.py quality <catalog_json> <out_json>
 
 Data: the SkillRet train pool only, reduced to one skill per name (9,168 skills), as in an installed library. Requests
 have one relevant skill: in multi-skill requests many labels are unrelated to the text, so they hide the effect.
 Each request is scored in full, and "thinned" to 8 random distinct words, a stand-in for short messages. A target is
 crowded when its nearest other skill has a TF-IDF cosine >= 0.50 (the "hard" class of phase 0, similarity.py).
-Settings were chosen on 1,500 tuning requests (docs/PLAN.md 4.13); `run` reads 4,000 other requests, once.
+Settings were chosen on 1,500 tuning requests (docs/PLAN.md 4.14); `run` reads 4,000 other requests, once.
 
 Rule, fixed before `run`. All differences are paired Recall@5 with 95 % bootstrap intervals.
   1. "weights" is adopted over "current" when the interval is above zero on crowded thinned requests, no interval of
@@ -18,6 +19,11 @@ Rule, fixed before `run`. All differences are paired Recall@5 with 95 % bootstra
   3. Veto: `gate` scores the 30 gate prompts once. If target-or-twin in the top 5 falls by 3 or more, src/ stays as it
      is and the user decides. SkillRet requests were generated from skill bodies and a higher body weight may only fit
      that; the gate prompts were not.
+
+`quality` was added after the results above. It scores the 20 S requests of phase 4 once with "current" and "weights";
+they were written from names and descriptions, without the bodies. Rule, fixed before it ran, on the target itself (the
+set has no accepted twins): merge when neither top 5 nor top 3 falls; close when either falls by 2 or more; otherwise
+undecided, and main stays as it is. "lookalike" also counts skills with cosine >= 0.50 to the target; it only describes.
 """
 import json
 import random
@@ -32,6 +38,7 @@ sys.path[:0] = [str(ROOT / "src")] + [str(ROOT / "experiments" / p) for p in ("p
 from compare import bootstrap, read_jsonl  # noqa: E402
 from fields import body_of  # noqa: E402
 from route_my_skills.bm25f import BM25F  # noqa: E402
+from route_my_skills.hook import request_text  # noqa: E402
 from route_my_skills.text import tokens  # noqa: E402
 from similarity import HARD_MIN, nearest  # noqa: E402
 
@@ -92,9 +99,9 @@ def ranks(method, skills, items):
     return out
 
 
-def score_all(skills, items):
+def score_all(skills, items, methods=tuple(METHODS)):
     with ProcessPoolExecutor(3) as pool:
-        jobs = {m: pool.submit(ranks, m, skills, items) for m in METHODS}
+        jobs = {m: pool.submit(ranks, m, skills, items) for m in methods}
         return {m: np.array(j.result()) for m, j in jobs.items()}
 
 
@@ -170,5 +177,29 @@ def cmd_gate(catalog, run, out):
     print(json.dumps({a: b for a, b in res.items() if a != "ranks"}, indent=1))
 
 
+def cmd_quality(catalog, out):
+    skills = json.loads(Path(catalog).read_text(encoding="utf-8"))["skills"]
+    prompts = json.loads((ROOT / "experiments/phase4/quality_prompts.json").read_text(encoding="utf-8"))["prompts"]
+    prompts = [p for p in prompts if p["kind"] == "S"]
+    pos = {s["name"]: i for i, s in enumerate(skills)}
+    near = nearest(skills, k=50, only={p["target"] for p in prompts})
+    alike = {p["id"]: [p["target"]] + [n for n, c in near[p["target"]] if c >= HARD_MIN] for p in prompts}
+    texts = [request_text(p["text"]) for p in prompts]  # as the hook searches them
+    items = [(t, [pos[p["target"]]]) for t, p in zip(texts, prompts)]
+    items += [(t, [pos[n] for n in alike[p["id"]]]) for t, p in zip(texts, prompts)]
+    rank, n = score_all(skills, items, ("current", "weights")), len(prompts)
+    top = {m: {f"{kind}_top{k}": int((r[o:o + n] <= k).sum()) for o, kind in ((0, "target"), (n, "lookalike")) for k in (3, 5)}
+           for m, r in rank.items()}
+    change = [top["weights"][f"target_top{k}"] - top["current"][f"target_top{k}"] for k in (5, 3)]
+    res = {"n": n, "top": top, "decision": "merge" if min(change) >= 0 else "close" if min(change) <= -2 else "undecided",
+           "rows": [{"id": p["id"], "lang": p["lang"], "target": p["target"], "lookalikes": alike[p["id"]][1:],
+                     **{f"{m}_rank": int(r[i]) if r[i] < 10 ** 6 else None for m, r in rank.items()}}
+                    for i, p in enumerate(prompts)]}
+    Path(out).write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(json.dumps(res["top"], indent=1), res["decision"])
+    for row in res["rows"]:
+        print(row)
+
+
 if __name__ == "__main__":
-    {"run": cmd_run, "gate": cmd_gate}[sys.argv[1]](*sys.argv[2:])
+    {"run": cmd_run, "gate": cmd_gate, "quality": cmd_quality}[sys.argv[1]](*sys.argv[2:])
