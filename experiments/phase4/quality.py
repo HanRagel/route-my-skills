@@ -128,6 +128,15 @@ def spent(out):
     return total
 
 
+def phase_cost(out, folder, floor):
+    """The most expensive call of this phase so far, or `floor` before there is one."""
+    costs = [result_event(events(f)).get("total_cost_usd") or 0.0
+             for f in sorted((out / folder).glob("*.jsonl")) if folder else []]
+    costs += [result_event(events(f)).get("total_cost_usd") or 0.0 for f in sorted(out.glob("criteria*.jsonl"))] \
+        if not folder else []
+    return max(costs + [floor])
+
+
 def call(out, stem, cmd, text, cwd, phase_max):
     """One claude -p call. Returns (row or None, reason to stop or None). Never retries a finished call."""
     paid = spent(out)
@@ -321,7 +330,7 @@ def answer_row(pid, arm, path):
             "library_reads_denied": denied, "permission_denials": len(res.get("permission_denials") or []),
             "mcp": [m.get("status") for m in (init.get("mcp_servers") or [])],
             "tool_offered": TOOL in (init.get("tools") or []), "model": init.get("model"),
-            "trace_in_answer": bool(re.search(r"route-my-skills|search_skills|SKILL\.md|rms-phase0", answer, re.I)),
+            "trace_in_answer": bool(re.search(r"route-my-skills|search_skills|rms-phase0", answer, re.I)),
             "answer_chars": len(answer), "turns": res.get("num_turns"),
             "input_tokens": (usage.get("input_tokens") or 0) + (usage.get("cache_read_input_tokens") or 0)
             + (usage.get("cache_creation_input_tokens") or 0),
@@ -334,7 +343,7 @@ def run_answers(work, out, n):
     for pid, arm in todo[:n]:
         stem = out / "answers" / f"{pid}_{arm}"
         cmd = base_cmd(work, stem, arm=arm)
-        row, stop = call(out, stem, cmd, BY_ID[pid]["text"], work / f"project_{arm}", 0.6)
+        row, stop = call(out, stem, cmd, BY_ID[pid]["text"], work / f"project_{arm}", phase_cost(out, "answers", 0.35))
         if stop:
             print("stopped:", stop)
             return
@@ -406,7 +415,7 @@ def run_score(work, out, n):
         text = SCORE_PROMPT.format(request=BY_ID[pid]["text"], a=a, b=b,
                                   criteria="\n".join(f"{i}. {c}" for i, c in enumerate(table[pid], 1)))
         cmd = base_cmd(work, stem, tools_off=True)
-        row, stop = call(out, stem, cmd, text, work / "empty", 0.6)
+        row, stop = call(out, stem, cmd, text, work / "empty", phase_cost(out, "scores", 0.15))
         n -= 1
         if stop:
             print("stopped:", stop)

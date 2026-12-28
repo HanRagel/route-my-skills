@@ -80,6 +80,23 @@ def test_answer_row_reads_tool_calls_and_opened_skills(tmp_path):
     assert r["other_tools"] == ["Glob"] and r["input_tokens"] == 100 and r["output_tokens"] == 7
 
 
+def test_a_skill_md_mention_is_not_a_router_trace(tmp_path):
+    """Some requests are about writing a SKILL.md file, so that word alone says nothing about the arm."""
+    f = tmp_path / "answers" / "s14_none.jsonl"
+    write_stream(f, "Save this as .claude/skills/release-note/SKILL.md and commit it.")
+    assert quality.answer_row("s14", "none", f)["trace_in_answer"] is False
+
+
+def test_the_budget_keeps_room_for_the_most_expensive_call_of_the_phase(tmp_path):
+    assert quality.phase_cost(tmp_path, "answers", 0.35) == 0.35
+    write_stream(tmp_path / "answers" / "s01_router.jsonl", "a", cost=0.3)
+    write_stream(tmp_path / "answers" / "s01_none.jsonl", "a", cost=0.15)
+    assert quality.phase_cost(tmp_path, "answers", 0.35) == pytest.approx(0.35)
+    write_stream(tmp_path / "answers" / "s02_router.jsonl", "a", cost=0.5)
+    assert quality.phase_cost(tmp_path, "answers", 0.35) == pytest.approx(0.5)
+    assert quality.phase_cost(tmp_path, "scores", 0.15) == 0.15  # a phase of its own
+
+
 def test_answer_row_marks_a_wrong_skill_and_a_router_trace(tmp_path):
     f = tmp_path / "answers" / "s02_router.jsonl"
     write_stream(f, "I used search_skills for this", [
