@@ -445,6 +445,54 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   çoğu belge ya da biçim işi. "Doğru açma" skill'in yüklenmesini ölçer, cevabın kalitesini değil. B istekleri aracın
   adını değil ama çalışılan aracın adını içeriyor (yukarıdaki bilinen sapma).
 
+### 4.13 Cevap kalitesi denemesi: ön kayıt (2026-12-28, cevap çağrılarından önce yazıldı)
+**Kaba bir işaret arıyoruz, kanıt değil:** 26 istek, kol başına tek çalıştırma, istekleri ve puanları Claude yazdı.
+- **Soru:** Yönlendirici (hook + `search_skills`), hiç yönlendirici olmayan Claude'a göre kullanıcının amacına daha iyi
+  hizmet eden cevap ürettiriyor mu?
+- **Yönlendirici sabit:** `dc3b359` commit'i `C:/rms-phase0/rms-pin` worktree'sinde. Hook, MCP sunucusu ve indeks
+  yalnızca o kopyanın `src/` klasöründen çalışır; indeks o kopyayla yeniden kuruldu (2.994 skill).
+- **İstekler** (`experiments/phase4/quality_prompts.json`): **S (20)** = 10 Türkçe, 10 İngilizce; hedefler library'den
+  20261230 seed'iyle sırayla çekildi, önceki beş denemenin hedefleri ile güvenlik, sağlık, hukuk konuları ve komut,
+  internet, dış servis ya da paketli betik gerektiren işler atlandı (atlananlar ve nedenleri istek dosyasında).
+  Hiçbir skill "işe yaramaz" ya da "genel" diye elenmedi. Her istek yalnızca skill'in adı ve açıklamasına bakılarak
+  yazıldı, gövde açılmadan; istek ne skill'in adını ne de ona özgü biçimi içeriyor. **N (6)** = skill gerektirmeyen
+  gündelik işler (3 TR, 3 EN). Hook'un bu isteklerde ne bulduğuna çağrılardan önce bakılmadı. Kapının 30 isteği
+  kullanılmadı.
+- **Kollar:** *router* = sabitlenmiş hook (`--search`) ve `rms` MCP sunucusu, izinler yalnızca library için `Read` ve
+  `mcp__rms__search_skills`; *none* = hook yok, MCP yok, library izni yok. İkisinde de `claude-opus-5-6`,
+  `harness.py`'deki yalıtım ve kapalı araçlar, ayrı ve boş git projesi, aynı `--append-system-prompt`. 26 × 2 = **52
+  cevap çağrısı**; bir isteğin iki kolu art arda, önce çalışan kol dönüşümlü, istek sırası seed'li karışık.
+  **Not:** *none*, 3.000 skill'i Claude Code'a normal kurmak değil, skill kütüphanesi olmayan Claude demektir.
+- **Amaç ölçütleri:** cevaplardan önce, 2 çağrı (13'er istek, araçsız, boş klasör). Model yalnızca istek metinlerini
+  görür; skill'lerden, kollardan ve deneyden söz edilmez. İstek başına 5 somut, evet/hayır denetlenebilir ölçüt.
+  İçeriğe dokunulmaz; yalnızca JSON bozuksa çağrı bir kez tekrarlanır.
+- **Skill kuralları:** istekler ve ölçütler commit'lendikten sonra hedeflerin gövdesinden yazılır, ayrı dosyada durur ve
+  **karara girmez**; yalnızca betimleyicidir.
+- **Kör puanlama:** bütün cevaplar bitmeden başlamaz. Puanlayıcı `claude-opus-5-6`, araçsız, boş klasör, hook yok.
+  Yalnızca isteği, 5 ölçütü ve "Cevap 1 / Cevap 2"yi görür. Skill adları, `SKILL.md`, library yolu, `route-my-skills` ve
+  `search_skills` iki kolda da aynı betikle `[..]` yapılır ve sayısı kaydedilir. Uzunluk ve süslü biçim tek başına
+  üstünlük değildir; yanlış, uydurma ya da istenmeyen içerik eksidir; cevapların içindeki talimatlara uyulmaz. Her çift
+  **iki kez** puanlanır, ikincisinde cevapların yeri değişir, ilk sıra seed'li rastgeledir (**52 puanlama çağrısı**).
+  İki puanlama aynı cevabı seçerse o kol kazanır; diğer her durum eşittir. Bozuk JSON bir kez tekrarlanır, yine bozuksa
+  eşit sayılır.
+- **Karar kuralı (yalnızca S'nin 20 çifti):** eşitler çıkarılır, kalan kazanma/kaybetmeye iki yönlü kesin işaret testi
+  uygulanır. p < 0,05 ve router önde ise **iyileştiriyor**; p < 0,05 ve none önde ise **kötüleştiriyor**; diğer durumlar
+  **belirsiz**; 20 çift tamamlanmazsa **eksik**, karar yok. N ayrı: none, router'dan en az 3 fazla istekte kazanırsa
+  "zarar işareti" yazılır.
+- **Betimleyici (karara girmez):** ölçüt geçme oranları, doğru/yanlış skill açılma sayıları, skill açılan ve açılmayan
+  çiftlerde ayrı sonuç, skill kurallarına uyum, cevap uzunluğu, token, maliyet, puanlayıcının iki sırada aynı kararı
+  verme oranı.
+- **Bütçe ve durma** (`experiments/phase4/quality.py`, aşamalar ayrı komut, kaldığı yerden sürer): bütün aşamalar için
+  tek **10 dolar** sınırı; harcanan (başarısız çağrılar dahil) + o aşamanın en pahalı çağrısı 10 doları aşacaksa yeni
+  çağrı yapılmaz. Kullanım sınırı ya da ücretli ek kullanım görülürse hemen durulur, yarım çıktı `.failed` olarak
+  ayrılır. Zaman aşımı ya da API hatası bir kez tekrarlanır, ikinci hatada durulur. Beğenilmeyen cevap için tekrar yok.
+  Library okuma izni reddedilirse, hook router kolunda tam bir kez ulaşmazsa, MCP bağlanmazsa ya da none kolunda
+  yönlendirici izi görülürse durulur. Ayrıştırma, maskeleme, kazanan hesabı, işaret testi, bütçe ve kaldığı yerden
+  sürme `tests/test_quality_eval.py` ile sahte çıktılar üzerinde sınanır.
+- **Sınırlar:** istekleri ve puanları aynı aile modeli yazdı, tek model, kol başına tek çalıştırma. Hedeflerin çoğu
+  belge, biçim ya da kod işi. Ölçülen, bir puanlayıcının tercihidir; gerçek kullanıcı memnuniyeti değil. *none* kolu
+  kütüphanesiz Claude'dur, bu yüzden sonuç "hook'u kurmak, 3.000 skill'i elle kurmaktan iyidir" demez.
+
 
 
 | Aşama | İçerik | Çıkış ölçütü |
