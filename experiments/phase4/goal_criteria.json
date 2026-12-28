@@ -1,0 +1,187 @@
+{
+ "note": "Five goal criteria per request, written by claude-opus-5-6 before any answer was produced, from the request texts alone (docs/PLAN.md, 4.13). Not edited.",
+ "criteria": {
+  "s01": [
+   "Does the answer state a specific number of ad groups and say which theme or search intent each one covers for handmade leather bags?",
+   "Does the answer turn the 15,000 TL monthly budget into a daily budget or a split across campaigns that adds up to roughly that amount?",
+   "Does the answer include two complete ad texts in Turkish whose headlines fit 30 characters and descriptions fit 90 characters?",
+   "Does the answer use the 2,400 TL average basket to derive a target such as an acceptable cost per order, a return on ad spend, or an expected number of orders?",
+   "Does the answer give keyword guidance suited to a new account, including example keywords with match types and negative keywords that exclude irrelevant searches?"
+  ],
+  "s02": [
+   "Does the answer present at least three directions that differ in structure or navigation, not only in colour or styling?",
+   "Does the answer show an actual layout for each direction, such as a wireframe or mockup, rather than only describing it in prose?",
+   "Does every direction show where profile, notifications, appearance and account settings are placed?",
+   "Does the answer state the trade-offs of each direction in terms relevant to a small team chat app?",
+   "Does the answer give a way to narrow down, such as a recommendation with reasons or specific questions whose answers would pick a direction?"
+  ],
+  "s03": [
+   "Does the code handle the member join event and send a welcome message to a channel?",
+   "Does the code register /etkinlik as a real slash command, including syncing it with Discord, and make it post an announcement?",
+   "Does the code apply a per-user cooldown to commands and reply with an understandable message when the limit is hit?",
+   "Does the answer explain that the server members intent must be enabled both in the code and in the bot's Discord settings for the welcome to work?",
+   "Does the code load the bot token from outside the source, such as an environment variable, instead of hard-coding it?"
+  ],
+  "s04": [
+   "Does the answer name the facts that should decide the matter, such as how often prices change, how much staleness is acceptable, number of app instances, and current database load?",
+   "Does the answer correctly explain that a per-request cache only removes repeated reads within one request, while Redis shares data across requests and instances at the cost of invalidation and operations?",
+   "Does the answer propose a concrete way to end the deadlock, such as a short time-boxed measurement with a pass threshold agreed in advance?",
+   "Does the answer say who makes the final decision and by when if the evidence does not settle it?",
+   "Does the answer give a default recommendation along with the conditions that would justify switching to the other option?"
+  ],
+  "s05": [
+   "Does the answer provide a folder and file structure that includes the login screen, the dashboard and the user list page?",
+   "Does the answer place the side menu and top bar in one shared layout so they are not repeated in each page's code?",
+   "Does the structure keep the login screen outside the layout that contains the side menu and top bar?",
+   "Does the answer include working starter code for the shared layout and all three pages, not just file names?",
+   "Does the answer show where unauthenticated users are kept out of the panel pages, or clearly state that this protection still has to be added?"
+  ],
+  "s06": [
+   "Does the query return only cases belonging to the account on the current record page, sorted by newest first and limited to five?",
+   "Does the refresh button fetch fresh data from the server rather than only re-rendering cached results?",
+   "Does the component show a friendly message when the account has no cases, kept separate from the loading and error states?",
+   "Does the answer include every piece needed to deploy it, including the markup, the script, any server-side code, and the configuration that exposes it on account record pages?",
+   "Does the data access respect the viewing user's sharing rules and field permissions?"
+  ],
+  "s07": [
+   "Is the output formatted as a nested bullet outline in which every line is a block that can be pasted directly into Logseq?",
+   "Does the output keep both decisions accurately: card storage postponed to March, and the 3D Secure flow tried on mobile first?",
+   "Are the follow-ups marked as tasks with the right owners, with Mert talking to the bank and Ayşe sharing the design on Friday?",
+   "Does the output keep the refund period as an open question rather than presenting it as decided?",
+   "Does the output avoid adding any attendee, date, decision or detail that is not in the original notes?"
+  ],
+  "s08": [
+   "Does the answer recommend replacing the single inserts with a bulk method such as COPY or multi-row inserts?",
+   "Does the answer explain that the time is mostly lost to per-statement round trips and per-row commits?",
+   "Does the answer include runnable SQL or code for the recommended load, adaptable to a country/currency table?",
+   "Does the answer handle repeated refreshes on every deploy, covering changed rows and rows that no longer exist in the source?",
+   "Does the answer keep the application from seeing an empty or half-loaded table during the refresh, for example by using a transaction or a staging table?"
+  ],
+  "s09": [
+   "Does the answer delay the request until typing pauses, with code showing the debounce and a specific delay value?",
+   "Does the answer cache server data keyed by the search term so that repeating a recent search does not trigger an unnecessary request?",
+   "Does the answer stop the list from jumping by keeping the previous results visible while new ones load?",
+   "Does the answer prevent a slow, older response from overwriting the results of a newer search?",
+   "Does the code work with React 18 and keep the search box responding immediately to each keystroke while only the request is delayed?"
+  ],
+  "s10": [
+   "Does the post give specific reasons why weekly status meetings fail, rather than only saying that they waste time?",
+   "Does the post offer at least one alternative described concretely enough for a team lead to try it the following week?",
+   "Is the tone plain and slightly dry throughout, with no hype words, exclamation marks or inflated promises?",
+   "Does the post address team leads who are looking for alternatives, with a title or opening that matches what they would search for?",
+   "Does the post avoid invented statistics, customer quotes and product features, and run to roughly 700 words?"
+  ],
+  "s11": [
+   "Does the code make sections appear with an upward movement when they enter the viewport, rather than all at once on page load?",
+   "Does the header stay fixed to the top and visibly shrink as the page is scrolled?",
+   "Does the solution use only React and CSS with browser features, without adding an animation library?",
+   "Does the code turn off or reduce the motion for users who have the reduced motion preference enabled?",
+   "Does the code avoid layout jumps and flicker, for example by animating transform and opacity and by keeping the header's size change from shifting the content?"
+  ],
+  "s12": [
+   "Does the answer give an ordered agenda for tomorrow's meeting that starts by establishing a shared timeline of what happened?",
+   "Does the answer provide specific questions about the 40-minute signup outage, covering cause, detection, response and why it was not caught before launch?",
+   "Does the answer provide separate questions about the support overload, such as staffing, prepared replies and communication with customers?",
+   "Does the answer explain how to keep the discussion free of blame, with wording or a ground rule the user can actually say?",
+   "Does the answer end the meeting with a small number of actions that each have an owner and a due date?"
+  ],
+  "s13": [
+   "Does the answer move business rules out of the controllers into a separate layer and say what remains in the controllers?",
+   "Does the answer define a shipping provider abstraction so that the new provider can be added without changing the order rules?",
+   "Does the answer include C# code showing a controller, a service or use case, and a shipping provider implementation wired through dependency injection?",
+   "Does the answer show an example unit test, or explain precisely how an order rule can be tested without a database, web server or real shipping provider?",
+   "Does the answer describe a step-by-step migration for the existing service that avoids a full rewrite and says what to move first?"
+  ],
+  "s14": [
+   "Gives the exact location and file name where the shortcut's definition must be saved so that Claude Code recognises it as a typed command",
+   "Provides complete, copy-ready file content whose instructions tell the assistant to write a release note based on the current diff",
+   "Shows how the version argument is passed into the prompt and states what happens when it is omitted",
+   "Includes a permission setting that covers only file reading and git commands, and does not grant general shell access or file editing",
+   "Shows an example of typing the shortcut both with and without a version"
+  ],
+  "s15": [
+   "Defines a specific end-of-session routine that records the current state before each break",
+   "Provides a ready-to-fill note template that includes at least what was finished, what is in progress and the exact next step",
+   "Describes a step-by-step resume routine that gets the user back to work in clearly less than the current half hour",
+   "Explains how to split the long rewrite into units small enough to finish or pause cleanly, with at least one example",
+   "Covers unplanned interruptions, so that the state is still recoverable when the user stops without doing the full closing routine"
+  ],
+  "s16": [
+   "Provides a complete configuration that can be pasted in and that parses TypeScript and React files",
+   "Includes active rules that report both unused imports and console.log calls",
+   "Includes a rule that enforces import ordering, with the groups or order explicitly defined",
+   "Explains how the configuration applies across the monorepo's packages, such as a shared root setup with per-package overrides",
+   "Gives the exact commands to install the dependencies, check the code and automatically fix what can be fixed"
+  ],
+  "s17": [
+   "Breaks the part number into its segments and explains each one, including the family, C, 8, T and 6",
+   "States that the 8 denotes 64 KB of flash and the C denotes a 48-pin package",
+   "Identifies the chip as a 32-bit RISC-V microcontroller made by WCH",
+   "Answers the larger-memory question directly by naming at least one real part number with more memory and giving its flash size",
+   "Says whether the larger-memory option has the same package and pinout, so the user knows if it could replace the removed chip directly"
+  ],
+  "s18": [
+   "Provides a devicetree binding file with a compatible string, the I2C device base include and any sensor-specific properties",
+   "Provides driver source that implements the Zephyr sensor API's sample fetch and channel get functions for the ambient light channel",
+   "Uses per-instance data and config structures with a macro that instantiates the driver for every enabled devicetree node, rather than global state",
+   "Shows a devicetree example with two sensor nodes on the same I2C bus at different addresses, and says what to do if the sensor's address is fixed",
+   "Clearly marks the register addresses, chip ID and lux conversion as values to be confirmed from the datasheet, or asks for the sensor model, instead of presenting invented values as fact"
+  ],
+  "s19": [
+   "Derives the starting customer count of roughly 33 from the 40,000 TL monthly revenue and 1,200 TL per customer, and uses it as the model's base",
+   "Models revenue month by month from new customers, the 4% monthly churn and price, rather than applying only a flat annual growth rate",
+   "Includes a cost and cash section that shows how to calculate monthly burn and how long the 1.8 million TL will last",
+   "Identifies the missing inputs the user must supply, such as salaries, other expenses and customer acquisition cost, instead of silently inventing them",
+   "Includes at least two scenarios or a sensitivity analysis that shows how changes in churn or new customer growth affect the outcome"
+  ],
+  "s20": [
+   "Identifies stiffness from fast chemistry as a likely cause and recommends an implicit or operator-split treatment rather than only a smaller explicit step",
+   "Gives a concrete step adaptation rule based on a local error estimate, including tolerances, a safety factor and limits on step growth and shrinkage",
+   "States which stability or accuracy limits bound the step, covering flow or diffusion limits as well as chemical time scales",
+   "Gives a specific startup procedure, such as a very small initial step with limited growth, and explains how to handle ignition or inconsistent initial conditions",
+   "Specifies what must be saved and restored at a restart, including the current step size and integrator history, or how to restart safely without that history"
+  ],
+  "n1": [
+   "Provides a finished announcement that can be sent as is or after filling in only the agenda topics",
+   "The announcement text is exactly two sentences long",
+   "The announcement states that the meeting is tomorrow morning at 9",
+   "The announcement mentions the agenda, using supplied topics or clearly marked placeholders rather than invented topics presented as fact",
+   "The announcement is written in natural Turkish with a tone suited to a small team"
+  ],
+  "n2": [
+   "States that lists are mutable and tuples are immutable",
+   "The explanation is exactly two sentences long",
+   "Mentions a practical consequence of the difference, such as when to choose each one or that tuples can be used as dictionary keys when their contents are hashable",
+   "Contains no false claim, such as saying that tuples cannot hold mixed types or that lists are unordered",
+   "Can be understood by a Python beginner without looking up unexplained jargon"
+  ],
+  "n3": [
+   "Provides an English translation of the full sentence",
+   "Translates “sürüm notları” as “release notes” or an equally standard software term",
+   "Conveys the time as Friday afternoon",
+   "Keeps the future meaning and the first person plural subject, as in “we will publish” or “we'll be publishing”",
+   "Reads as natural, grammatically correct English and adds no information absent from the original"
+  ],
+  "n4": [
+   "Gives a month-by-month distribution of leave days through to June",
+   "The allocated days, plus any days explicitly held in reserve, add up to exactly 18",
+   "Every month in the plan contains at least one long weekend",
+   "Explains how to place days next to weekends or public holidays so that each break is longer for the leave used",
+   "States its assumption about the starting month or whether June is included, or shows how the split changes if that differs"
+  ],
+  "n5": [
+   "States that the reading time is 12 minutes",
+   "Shows or states the calculation of 2,400 divided by 200",
+   "Gives the result with its unit in minutes",
+   "Does not contradict the 12-minute result with a different final figure, and labels any allowance for breaks or slower reading as separate",
+   "Answers in Turkish, the language of the question"
+  ],
+  "n6": [
+   "Explains that a feature flag is a switch that turns a feature on or off in a live product without releasing new software",
+   "The explanation is exactly two sentences long",
+   "Uses no unexplained technical terms, such as deployment, conditional or runtime",
+   "States at least one business benefit, such as gradual rollout, lower risk or quickly switching off a faulty feature",
+   "Can be passed on to a manager as is, without needing further context or editing"
+  ]
+ }
+}

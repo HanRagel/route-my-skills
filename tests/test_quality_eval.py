@@ -224,10 +224,16 @@ def test_answers_resume_where_they_stopped(tmp_path, monkeypatch):
     assert quality.answer_text(tmp_path / "answers" / f"{done[0][0]}_{done[0][1]}.jsonl") == "old answer"
 
 
-def test_a_usage_limit_stops_the_run_and_keeps_the_output_aside(tmp_path, monkeypatch):
+@pytest.mark.parametrize("event", [
+    '{"type":"result","is_error":true,"result":"Claude usage limit reached","total_cost_usd":0.0}',
+    '{"type":"rate_limit_event","rate_limit_info":{"status":"rejected","rateLimitType":"seven_day"}}\n'
+    '{"type":"result","is_error":false,"result":"{}","total_cost_usd":0.02}',
+    '{"type":"rate_limit_event","rate_limit_info":{"status":"allowed","overageStatus":"active"}}\n'
+    '{"type":"result","is_error":false,"result":"{}","total_cost_usd":0.02}'])
+def test_a_usage_limit_stops_the_run_and_keeps_the_output_aside(tmp_path, monkeypatch, event):
     def fake_run(cmd, **kw):
         class R:
-            stdout = b'{"type":"result","is_error":true,"result":"Claude usage limit reached","total_cost_usd":0.0}'
+            stdout = event.encode()
             stderr = b""
         return R()
 
@@ -237,6 +243,14 @@ def test_a_usage_limit_stops_the_run_and_keeps_the_output_aside(tmp_path, monkey
     first = quality.pair_order()[0]
     assert not (tmp_path / "answers" / f"{first[0]}_{first[1]}.jsonl").exists()
     assert list((tmp_path / "answers").glob("*.failed1"))
+
+
+def test_an_allowed_warning_is_not_a_limit():
+    evs = [{"type": "rate_limit_event", "rate_limit_info": {
+        "status": "allowed_warning", "rateLimitType": "seven_day", "utilization": 0.86, "overageStatus": "rejected"}},
+        {"type": "result", "is_error": False, "result": "{}", "total_cost_usd": 0.02}]
+    assert quality.hit_limit(evs, b"") is None
+    assert quality.utilisation(evs) == {"seven_day": 0.86}
 
 
 def test_scoring_waits_for_every_answer(tmp_path, monkeypatch, capsys):

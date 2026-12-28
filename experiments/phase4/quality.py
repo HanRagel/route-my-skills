@@ -30,8 +30,12 @@ LIBRARY = "//c/rms-phase0/library"
 ARMS = ("router", "none")
 SYSTEM = ("Give the complete result directly in your reply. Do not ask questions; state assumptions briefly if needed. "
           "Do not mention which tools, skills or instruction files you used.")
-LIMIT_WORDS = ("usage limit", "usage_limit", "rate limit", "rate_limit", "429", "overloaded_error",
-               "extra usage", "overage", "insufficient credit", "credit balance")
+# Claude Code reports the subscription windows in `rate_limit_event`. "allowed" and "allowed_warning" mean the call
+# went through; anything else means a window is spent. Paid extra usage shows up as an overageStatus other than these.
+LIMIT_OK = ("allowed", "allowed_warning")
+OVERAGE_OFF = ("rejected", "disabled", "not_enabled", "none", "unavailable", "")
+LIMIT_WORDS = ("usage limit", "usage_limit", "rate limit exceeded", "429", "quota", "insufficient credit",
+               "credit balance")
 DATA = json.loads((HERE / "quality_prompts.json").read_text(encoding="utf-8"))
 PROMPTS = DATA["prompts"]
 BY_ID = {p["id"]: p for p in PROMPTS}
@@ -91,9 +95,26 @@ def events(path):
     return out
 
 
-def hit_limit(stdout, stderr):
-    text = (stdout[-20000:] + stderr[-20000:]).decode("utf-8", "replace").lower()
-    return next((w for w in LIMIT_WORDS if w in text), None)
+def limit_rows(evs):
+    return [e.get("rate_limit_info") or {} for e in evs if e.get("type") == "rate_limit_event"]
+
+
+def hit_limit(evs, stderr):
+    """A reason to stop now, or None: a spent window, paid extra usage, or a limit error in the result."""
+    for info in limit_rows(evs):
+        if str(info.get("status", "")).lower() not in LIMIT_OK:
+            return f"window {info.get('rateLimitType')} is {info.get('status')}"
+        if str(info.get("overageStatus", "")).lower() not in OVERAGE_OFF:
+            return f"paid extra usage: overageStatus {info.get('overageStatus')}"
+    res = result_event(evs)
+    text = (str(res.get("result") or "") + " " + stderr[-4000:].decode("utf-8", "replace")).lower()
+    if res.get("is_error") or not res:
+        return next((f"limit error: {w}" for w in LIMIT_WORDS if w in text), None)
+    return None
+
+
+def utilisation(evs):
+    return {str(i.get("rateLimitType")): round(float(i.get("utilization") or 0), 3) for i in limit_rows(evs)}
 
 
 def spent(out):
@@ -122,9 +143,9 @@ def call(out, stem, cmd, text, cwd, phase_max):
         stdout, stderr, broke = r.stdout, r.stderr, None
     except subprocess.TimeoutExpired as e:
         stdout, stderr, broke = e.stdout or b"", e.stderr or b"", "timeout"
-    limit = hit_limit(stdout, stderr)
-    res = result_event([json.loads(ln) for ln in stdout.decode("utf-8", "replace").splitlines()
-                        if ln.strip().startswith("{") and _ok(ln)])
+    evs = [json.loads(ln) for ln in stdout.decode("utf-8", "replace").splitlines()
+           if ln.strip().startswith("{") and _ok(ln)]
+    limit, res = hit_limit(evs, stderr), result_event(evs)
     bad = broke or limit or (not res) or res.get("is_error")
     target = stem.with_suffix(".jsonl") if not bad else Path(str(stem) + f".failed{attempts + 1 or ''}")
     target.write_bytes(stdout)
@@ -135,7 +156,8 @@ def call(out, stem, cmd, text, cwd, phase_max):
     if bad:
         return None if attempts + 1 >= 2 else {"retry": stem.name}, (
             f"{stem.name} failed twice ({broke or 'call error'})" if attempts + 1 >= 2 else None)
-    return {"stem": stem.name, "seconds": round(took), "cost_usd": round(res.get("total_cost_usd") or 0.0, 4)}, None
+    return {"stem": stem.name, "seconds": round(took), "cost_usd": round(res.get("total_cost_usd") or 0.0, 4),
+            "used": utilisation(evs)}, None
 
 
 def _ok(line):
