@@ -29,7 +29,14 @@ def tokens(text):
     return [t for t in WORD_RE.findall(normalise(text)) if t not in STOPWORDS]
 
 
-# Words that count as Turkish even without a Turkish letter: the Turkish stop list of experiments/phase0/fields.py,
+def one_line(text, limit):
+    """Collapse whitespace, cut, and escape angle brackets so that a description cannot imitate a system tag."""
+    text = " ".join(text.split())
+    text = text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+    return text.replace("<", "&lt;").replace(">", "&gt;")
+
+
+# Words that count as Turkish even without a Turkish letter: the Turkish stop list of experiments/phase2/fields.py,
 # less the words that are also English, plus "bir" and "cok", which are too common in Turkish to leave out. The list is
 # fixed: it was chosen in experiments/phase2/followup.py, which now imports it from here.
 TR_CHARS = frozenset("çğışöüÇĞİŞÖÜ")

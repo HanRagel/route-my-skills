@@ -134,10 +134,11 @@ def uninstall(path, index):
     return True, _write(path, new, _backup_dir(index))
 
 
-def mcp_add_command(index, python=None):
+def mcp_add_command(index, python=None, scope="local"):
     """The `claude mcp add` command for the search_skills server, from code.claude.com/docs/en/mcp (read 2026-12-28).
 
+    Local scope adds the server to the folder the command is run in; user scope adds it to all projects.
     Everything after `--` is the command Claude Code runs, untouched. We print the command instead of writing
     ~/.claude.json ourselves, because that file is Claude Code's own."""
-    return (f'claude mcp add --transport stdio --scope local rms -- "{python or hook_python()}" -I '
+    return (f'claude mcp add --transport stdio --scope {scope} rms -- "{python or hook_python()}" -I '
             f'"{SERVER}" "{Path(index).resolve()}"')

@@ -132,7 +132,15 @@ def test_search_option_writes_the_flag_and_prints_the_commands(tmp_path, project
     out = capsys.readouterr().out
     assert "claude mcp add --transport stdio --scope local rms -- " in out
     assert f'"{install.SERVER}" "{tmp_path / "index.db"}"' in out
-    assert "mcp__rms__search_skills" in out and "claude mcp remove rms" in out
+    assert "mcp__rms__search_skills" in out and "claude mcp remove --scope local rms" in out
+    assert f"in {project.resolve()} " in out  # local scope depends on the folder the command is run in
+
+
+def test_search_option_for_the_user_adds_the_server_for_all_projects(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(install.Path, "home", lambda: tmp_path)
+    assert rms(tmp_path, "install", "--user", "--search") == 0
+    out = capsys.readouterr().out
+    assert "--scope user rms -- " in out and "claude mcp remove --scope user rms" in out and "--scope local" not in out
 
 
 def test_without_the_search_option_the_entry_is_unchanged(tmp_path, project, capsys):

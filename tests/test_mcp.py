@@ -86,6 +86,17 @@ def test_bad_input_does_not_stop_the_server(index):
     assert "pdf-tools" in text_of(replies[3])  # the search after the bad lines still works
 
 
+@pytest.mark.parametrize("line, code", [(b"\xff\xfe", -32700), (b"[" * 200_000, -32700),
+                                        (b'{"jsonrpc":"2.0","id":1,"method":"\\ud800"}', -32601)],
+                         ids=["not UTF-8", "deep nesting", "lone surrogate"])
+def test_undecodable_lines_do_not_stop_the_server(index, line, code):
+    p = subprocess.run([*SERVE, str(index)], input=line + b"\n" + json.dumps(call("merge pdf files", 2)).encode() + b"\n",
+                       capture_output=True, timeout=60)
+    assert p.returncode == 0, p.stderr
+    bad, good = [json.loads(row) for row in p.stdout.splitlines()]
+    assert bad["error"]["code"] == code and "pdf-tools" in text_of(good)
+
+
 def test_unknown_tool_and_empty_query(index):
     bad_tool = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "other", "arguments": {}}}
     replies = talk(index, bad_tool, call("   ", 2), {"jsonrpc": "2.0", "id": 3, "method": "tools/call",

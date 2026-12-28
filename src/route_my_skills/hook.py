@@ -18,7 +18,7 @@ import sys
 import time
 
 from .search import open_index, search
-from .text import WORD_RE, looks_turkish, normalise
+from .text import WORD_RE, looks_turkish, normalise, one_line
 
 DEADLINE = 2.0  # seconds; the timeout in the settings entry is a second net, but Claude Code shows a notice for it
 MAX_SKILLS = 5
@@ -64,13 +64,6 @@ def request_text(prompt):
 def only_go_on(text):
     words = WORD_RE.findall(normalise(text))
     return bool(words) and GO_ON.issuperset(words)
-
-
-def one_line(text, limit):
-    """Collapse whitespace, cut, and escape angle brackets so that a description cannot imitate a system tag."""
-    text = " ".join(text.split())
-    text = text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
-    return text.replace("<", "&lt;").replace(">", "&gt;")
 
 
 def suggestion(hits):

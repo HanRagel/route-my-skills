@@ -15,6 +15,8 @@ import os
 import sys
 
 from .search import open_index, search
+from .text import one_line
+
 NAME = "route-my-skills"
 VERSION = "0.1.0"
 LATEST = "2025-11-25"
@@ -37,13 +39,6 @@ TOOL = {
     "annotations": {"readOnlyHint": True, "openWorldHint": False},
     "_meta": {"anthropic/alwaysLoad": True},
 }
-
-
-def one_line(text, limit):
-    """Collapse whitespace, cut, and escape angle brackets so that a description cannot imitate a system tag."""
-    text = " ".join(text.split())
-    text = text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
-    return text.replace("<", "&lt;").replace(">", "&gt;")
 
 
 def search_skills(index, arguments):
@@ -105,23 +100,23 @@ def err(rid, code, message):
 
 
 def serve(stdin, stdout, index):
-    """Read messages until stdin closes. A line that is not JSON is answered with -32700; the server stays up."""
+    """Read byte lines until stdin closes. A line that is not JSON in UTF-8 is answered with -32700; the server stays up."""
     for line in stdin:
         line = line.strip()
         if not line:
             continue
         try:
-            reply = handle(json.loads(line), index)
-        except ValueError as e:
+            message = json.loads(line.decode("utf-8"))
+        except (ValueError, RecursionError) as e:  # RecursionError: very deep nesting
             reply = err(None, -32700, f"Parse error: {e}")
+        else:
+            reply = handle(message, index)
         if reply is not None:
-            stdout.write(json.dumps(reply, ensure_ascii=False) + "\n")
+            # ASCII-only JSON: valid UTF-8 even when a message carries half of a surrogate pair
+            stdout.write(json.dumps(reply).encode("ascii") + b"\n")
             stdout.flush()
 
 
 def main(index):
-    for stream in (sys.stdin, sys.stdout):  # the console code page must not touch the protocol
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8", newline="\n")
-    serve(sys.stdin, sys.stdout, str(index))
+    serve(sys.stdin.buffer, sys.stdout.buffer, str(index))  # bytes, so the console code page cannot touch the protocol
     return 0

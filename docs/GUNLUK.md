@@ -640,5 +640,12 @@ küçük bir deneme.
 - `~/.claude.json` dosyasına dokunulmadı, `claude mcp add` komutu yalnızca ekrana yazılıyor. `claude -p` çağrısı yok.
   `main`'e birleştirme ve PR yok.
 
+## 2026-12-28 — Oturum 20 (bulut): PR 8 incelemesi ve düzeltmeler
+
+- `claude mcp add` komutu artık hangi klasörde çalıştırılacağını söylüyor; `--user` kurulumunda kapsam `user`.
+- Bozuk UTF-8, yarım surrogate ya da çok derin JSON içeren bir satır sunucuyu kapatıyordu; artık hata cevabı dönüyor.
+- `one_line` tek yerde (`text.py`). PLAN.md'de silinen "5. Yol haritası" başlığı geri kondu. `claude -p` çağrısı yok.
+- Windows süreleri bu düzeltmelerden önce ölçüldü; yeniden ölçülmedi.
+
 **Sonraki adım (kullanıcı kararı):** Claude'un aracı kendiliğinden çağırıp çağırmadığını ve ek token maliyetini ölçen
 küçük bir canlı deneme.

@@ -387,7 +387,7 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Ölçülmedi:** Claude aracı kendiliğinden çağırıyor mu, çağırınca doğru skill'i açıyor mu, ek token maliyeti ne.
   Sıradaki deney bu.
 
-
+## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
 |---|---|---|

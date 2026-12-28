@@ -81,12 +81,15 @@ def cmd_install(args):
     if not Path(args.index).is_file():
         print(f"warning: no index at {args.index}; the hook stays silent until you run `rms index`", file=sys.stderr)
     if args.search:
+        scope = "user" if args.user else "local"
+        where = "in any folder" if args.user else f"in {Path(args.project).resolve()} (it adds the tool to that folder only)"
         print("\nThe hook will now also tell Claude about the search_skills tool for messages that look Turkish. The "
-              "tool itself is a separate MCP server, which Claude Code starts. To add it, run:\n\n"
-              f"  {install.mcp_add_command(args.index, python)}\n\n"
+              "tool itself is a separate MCP server, which Claude Code starts. To add it, run this "
+              f"{where}:\n\n"
+              f"  {install.mcp_add_command(args.index, python, scope)}\n\n"
               "and allow the tool, either by answering the question Claude Code asks the first time, or by adding this "
               'to your settings:\n\n  "permissions": {"allow": ["mcp__rms__search_skills"]}\n\n'
-              "To take the server out again: claude mcp remove rms")
+              f"To take the server out again, run in the same place: claude mcp remove --scope {scope} rms")
     return 0
 
 
