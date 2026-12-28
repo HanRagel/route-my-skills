@@ -28,5 +28,5 @@ jobs:
         run: |
           mkdir -p sample/pdf-tools
           printf -- '---\nname: pdf-tools\ndescription: Extract text and tables from PDF files\n---\nbody\n' > sample/pdf-tools/SKILL.md
-          python -m route_my_skills --index ci-index.json index sample
-          python -m route_my_skills --index ci-index.json route "pull the tables out of this pdf" --json
+          python -m route_my_skills --index ci-index.db index sample
+          python -m route_my_skills --index ci-index.db route "pull the tables out of this pdf" --json

@@ -8,12 +8,18 @@ Same-name skills follow Claude Code's documented precedence (code.claude.com/doc
 that share a name", read 2026-12-28): enterprise over personal, personal over project. Among other folders
 (like `--add-dir`), the folder given first wins. The losing skills are reported in `IndexReport.shadowed`.
 Nested project skills, plugin skills (`plugin:skill`) and prefixed added-directory names are not modelled yet.
+
+The index is one SQLite file (standard library). Term scores are computed when the index is built, so routing reads
+only the rows of the words in the request and adds them up; nothing else is loaded.
 """
 from __future__ import annotations
 
-import json
+import heapq
 import os
+import sqlite3
 import sys
+from array import array
+from contextlib import closing
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -21,7 +27,11 @@ from .bm25f import BM25F
 from .skillmd import SkillParseError, load_skill
 from .text import tokens
 
-INDEX_VERSION = 1
+INDEX_VERSION = 2
+SCHEMA = """
+CREATE TABLE skills (id INTEGER PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL, path TEXT NOT NULL);
+CREATE TABLE terms (term TEXT PRIMARY KEY, docs BLOB NOT NULL, scores BLOB NOT NULL) WITHOUT ROWID;
+"""
 
 
 LEVEL_RANK = {"enterprise": 0, "personal": 1, "project": 2, "other": 3}
@@ -50,7 +60,7 @@ def default_roots(cwd=None):
 
 def default_index_path():
     base = os.environ.get("RMS_HOME")
-    return Path(base) / "index.json" if base else Path.home() / ".route-my-skills" / "index.json"
+    return Path(base) / "index.db" if base else Path.home() / ".route-my-skills" / "index.db"
 
 
 @dataclass
@@ -63,18 +73,41 @@ class IndexReport:
 
 def skill_fields(skill):
     return {"name": tokens(skill.name.replace("-", " ")), "description": tokens(skill.description),
-            "when_to_use": tokens(skill.when_to_use)}
+            "when_to_use": tokens(skill.when_to_use), "body": tokens(skill.body)}
 
 
 class SkillIndex:
-    def __init__(self, entries=None, model=None):
-        self.entries = entries or []  # [{"name", "description", "path"}]
-        self.model = model or BM25F()
+    """An open index. Build it with `build` or `from_skills`, or open a saved one with `load`; then `close` it."""
+
+    def __init__(self, db):
+        self.db = db
+        self.size = db.execute("SELECT count(*) FROM skills").fetchone()[0]
+
+    def close(self):
+        self.db.close()
+
+    @property
+    def entries(self):
+        rows = self.db.execute("SELECT name, description, path FROM skills ORDER BY id")
+        return [{"name": n, "description": d, "path": p} for n, d, p in rows]
+
+    @classmethod
+    def from_skills(cls, skills):
+        db, model = sqlite3.connect(":memory:"), BM25F()
+        db.executescript(SCHEMA)
+        for skill in skills:
+            row = (model.add(skill_fields(skill)), skill.name, skill.description, str(skill.path))
+            db.execute("INSERT INTO skills VALUES (?, ?, ?, ?)", row)
+        db.executemany("INSERT INTO terms VALUES (?, ?, ?)",
+                       ((t, _blob("I", docs), _blob("f", scores)) for t, docs, scores in model.impacts()))
+        db.execute(f"PRAGMA user_version = {INDEX_VERSION}")
+        db.commit()
+        return cls(db)
 
     @classmethod
     def build(cls, roots):
         """roots: folders or (folder, level) pairs; level is enterprise, personal, project or other."""
-        idx, report, best = cls(), IndexReport(), {}
+        report, best = IndexReport(), {}
         pairs = [(Path(r), "other") if not isinstance(r, tuple) else (Path(r[0]), r[1]) for r in roots]
         for order, (root, level) in enumerate(pairs):
             if not root.is_dir():
@@ -93,28 +126,62 @@ class SkillIndex:
                     best[skill.name] = (rank, skill)
                 else:
                     report.shadowed.append((skill.name, str(old[1].path), str(md)))
-        for _, skill in sorted(best.values(), key=lambda v: (v[0], v[1].name)):
+        skills = [skill for _, skill in sorted(best.values(), key=lambda v: (v[0], v[1].name))]
+        for skill in skills:
             report.warnings += [(str(skill.path), w) for w in skill.warnings]
-            idx.model.add(skill_fields(skill))
-            idx.entries.append({"name": skill.name, "description": skill.description, "path": str(skill.path)})
-            report.indexed += 1
-        return idx, report
+        report.indexed = len(skills)
+        return cls.from_skills(skills), report
 
     def route(self, query, k=5):
-        """Top-k skills for a request: [(entry, score)]."""
-        return [(self.entries[d], s) for d, s in self.model.top(tokens(query), k)]
+        """Top-k skills for a request: [(entry, score)]. Repeated words in the request count once."""
+        total = [0.0] * self.size
+        for term in dict.fromkeys(tokens(query)):
+            row = self.db.execute("SELECT docs, scores FROM terms WHERE term = ?", (term,)).fetchone()
+            if row:
+                for d, s in zip(_unblob("I", row[0]), _unblob("f", row[1])):
+                    total[d] += s
+        hits = heapq.nlargest(k, ((s, -d) for d, s in enumerate(total) if s > 0))
+        out = []
+        for s, d in hits:
+            n, desc, p = self.db.execute("SELECT name, description, path FROM skills WHERE id = ?", (-d,)).fetchone()
+            out.append(({"name": n, "description": desc, "path": p}, s))
+        return out
 
     def save(self, path):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        data = {"version": INDEX_VERSION, "entries": self.entries, "bm25f": self.model.to_dict()}
-        tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.unlink(missing_ok=True)
+        with closing(sqlite3.connect(tmp)) as out:
+            self.db.backup(out)
         tmp.replace(path)
 
     @classmethod
     def load(cls, path):
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-        if data.get("version") != INDEX_VERSION:
-            raise ValueError(f"index version {data.get('version')} is not {INDEX_VERSION}; run `rms index` again")
-        return cls(data["entries"], BM25F.from_dict(data["bm25f"]))
+        path = Path(path)
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        db = sqlite3.connect(path)
+        try:
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+        except sqlite3.DatabaseError:
+            version = None
+        if version != INDEX_VERSION:
+            db.close()
+            raise ValueError(f"{path} is not a version {INDEX_VERSION} index; run `rms index` again")
+        return cls(db)
+
+
+def _blob(typecode, values):
+    a = array(typecode, values)
+    if sys.byteorder == "big":
+        a.byteswap()
+    return a.tobytes()
+
+
+def _unblob(typecode, data):
+    a = array(typecode)
+    a.frombytes(data)
+    if sys.byteorder == "big":
+        a.byteswap()
+    return a

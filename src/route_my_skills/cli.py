@@ -12,6 +12,7 @@ def cmd_index(args):
     t = time.perf_counter()
     idx, rep = SkillIndex.build(roots)
     idx.save(args.index)
+    idx.close()
     print(f"indexed {rep.indexed} skills from {len(roots)} folder(s) in {time.perf_counter() - t:.2f}s -> {args.index}")
     for path, reason in rep.skipped:
         print(f"skipped (frontmatter error): {path}: {reason}", file=sys.stderr)
@@ -30,7 +31,11 @@ def cmd_route(args):
     except FileNotFoundError:
         print(f"no index at {args.index}; run `rms index` first", file=sys.stderr)
         return 2
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
     hits = idx.route(args.query, args.k)
+    idx.close()
     if args.json:
         print(json.dumps([{"name": e["name"], "score": round(s, 4), "path": e["path"]} for e, s in hits], ensure_ascii=False))
     else:

@@ -7,7 +7,8 @@ Per document and term, the field term frequencies are length-normalised per fiel
 import math
 from collections import Counter
 
-DEFAULT_FIELDS = {"name": (3.0, 0.5), "description": (1.0, 0.75), "when_to_use": (1.0, 0.75)}  # weight, b
+# field: (weight, b). The body weight was chosen on 1,000 SkillRet train queries (docs/GUNLUK.md, session 13).
+DEFAULT_FIELDS = {"name": (3.0, 0.5), "description": (1.0, 0.75), "when_to_use": (1.0, 0.75), "body": (0.1, 0.75)}
 DEFAULT_K1 = 1.2
 
 
@@ -58,13 +59,18 @@ class BM25F:
         s = self.scores(query_tokens)
         return sorted(s.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
 
-    def to_dict(self):
-        return {"fields": {f: list(v) for f, v in self.fields.items()}, "k1": self.k1,
-                "docs": [{f: dict(c) for f, c in d.items()} for d in self.docs]}
-
-    @classmethod
-    def from_dict(cls, data):
-        m = cls({f: tuple(v) for f, v in data["fields"].items()}, data["k1"])
-        for d in data["docs"]:
-            m.add({f: [t for t, c in tf.items() for _ in range(c)] for f, tf in d.items()})
-        return m
+    def impacts(self):
+        """Yield (term, doc ids, scores): each document's full score for one occurrence of the term in a query.
+        Summing them over the query terms gives the same result as `scores`."""
+        n, avg = len(self.docs), self._avg()
+        for t, docs in self.postings.items():
+            idf = math.log(1 + (n - self.df[t] + 0.5) / (self.df[t] + 0.5))
+            out = []
+            for d in docs:
+                tf = 0.0
+                for f, (w, b) in self.fields.items():
+                    c = self.docs[d][f].get(t)
+                    if c:
+                        tf += w * c / (1 - b + b * self.lengths[d][f] / avg[f])
+                out.append(idf * tf / (self.k1 + tf))
+            yield t, docs, out

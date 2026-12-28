@@ -77,7 +77,7 @@ the library condition succeeded, and in none did only the native listing succeed
 
 - **It is an upper bound, not the accuracy of a router.** Suggestions were written by hand, and the correct skill was
   always listed first. On the same 30 requests, our current router puts the correct skill in its top three for only
-  6 (7 with the equivalents accepted in advance), and for none of the 15 Turkish ones (1 with equivalents).
+  9 (13 with the equivalents accepted in advance), and for 2 of the 15 Turkish ones (3 with equivalents).
 - **The mix is artificial.** Half of the targets were chosen because they have near-duplicates, so the totals do not
   represent everyday use.
 - **It measures loading, not answer quality.** In most misses, the model answered directly without loading a skill.
@@ -100,19 +100,20 @@ Data: [decision](experiments/phase0/results/gate_decision_look1.json) ·
 
 ### Does the router find the right skill?
 
-**Not often enough yet.** On 2,000 requests from the SkillRet train pool (10,123 skills), the BM25F router finds 48.2%
-of the correct skills in its top five. Adding `multilingual-e5-small` embeddings made this worse, not better (−4.1
-points, 95% CI −5.4 to −2.8), so the router uses keywords only.
+**Better than before, but not often enough yet.** The router searches the name, description and full body of each skill
+with BM25F, a keyword method. On 2,000 requests from the SkillRet train pool (10,123 skills), it finds 66.3% of the correct
+skills in its top five. In an earlier test on names and descriptions only, adding `multilingual-e5-small` embeddings made
+the result worse, not better (−4.1 points, 95% CI −5.4 to −2.8), so the router uses keywords only.
 
-Turkish is the largest gap. On 100 short requests written in both languages, the top five contained the correct skill
-for 49 in English and 18 in Turkish, because the catalog is in English. Claude wrote this set, so treat it as synthetic.
+Turkish is the largest gap. On 100 short requests written in both languages, the top five contain the correct skill
+for 72 in English and 33 in Turkish, because the catalog is in English. Claude wrote this set, so treat it as synthetic.
 
-**Searching the skill bodies helps the most.** This is measured in an experiment and is not in the router yet:
+**Searching the skill bodies helped the most:**
 
 | Setting | 2,000 requests, top 5 | Short English, top 5 | Short Turkish, top 5 | 30 go/no-go requests, top 3 |
 |---|---|---|---|---|
-| Current router (name + description) | 48.2% | 49% | 18% | 7 / 30 |
-| With the skill body, each request word counted once | **66.3%** | **72%** | **33%** | **13 / 30** |
+| Name and description only (before) | 48.2% | 49% | 18% | 7 / 30 |
+| Current router: skill body added, each request word counted once | **66.3%** | **72%** | **33%** | **13 / 30** |
 
 The last column counts equivalents accepted in advance (6 and 9 without them). SkillRet requests were generated from the
 skill bodies, so the gain on the first three sets is probably inflated.
@@ -120,7 +121,10 @@ skill bodies, so the gain on the first three sets is probably inflated.
 Translating the catalog to Turkish with a local model helped Turkish requests but clearly hurt English ones. Searching
 the translation only for Turkish requests looks promising (+7 points, 95% CI 0 to +14) but is not proven.
 
-Data: [body, Turkish and long-request experiments](experiments/phase2/results/fields_run.json) ·
+Routing takes 7.0 ms at p95 with 10,123 skills, on a Linux server and without the start of the process. It needs only
+the Python standard library.
+
+Data: [shipped router](experiments/phase3/results/check_router.json) · [body, Turkish and long-request experiments](experiments/phase2/results/fields_run.json) ·
 [follow-up](experiments/phase2/results/followup_run.json) · [final 30 requests](experiments/phase2/results/gate_final.json) ·
 [2,000 requests](experiments/phase1/results/compare_train_2000.json) ·
 [short set](experiments/phase1/results/compare_short_en_tr.json) ·
@@ -172,7 +176,7 @@ The projects were reviewed on 2026-12-27. Details, sources and unverified items 
 
 ## Roadmap
 
-The next step is to add body search to the router, then to improve Turkish retrieval. After that comes a benchmark against BM25,
+The next step is to improve Turkish retrieval. After that comes a benchmark against BM25,
 embedding-only search, meta-router and SkillRoute. The full plan is in [`docs/PLAN.md`](docs/PLAN.md) (Turkish).
 
 ## Repository layout
@@ -185,6 +189,7 @@ embedding-only search, meta-router and SkillRoute. The full plan is in [`docs/PL
 | [`experiments/phase0/`](experiments/phase0) | Experiment harness, prompts, analysis and result summaries |
 | [`experiments/phase1/`](experiments/phase1) | Retrieval comparisons and results |
 | [`experiments/phase2/`](experiments/phase2) | Retrieval experiments: skill body, Turkish translation, long requests |
+| [`experiments/phase3/`](experiments/phase3) | Check of the shipped router: quality and speed |
 | [`src/route_my_skills/`](src/route_my_skills) | The router: parser, index, search and command line |
 | [`tests/`](tests) | Tests for the router and the statistical analysis |
 
@@ -210,9 +215,8 @@ skill'i gerçekten kullanıyor mu?
   Deneyden önce yazılan ölçütlere göre karar: **devam**.
 - Bu bir **üst sınır**: Öneriler elle doğru verildi, isteklerin yarısı bilerek zor seçildi. Ölçülen şey skill'in
   yüklenmesi, cevabın kalitesi değil. Deney tek modelle ve 1M token'lık bağlam penceresiyle yapıldı.
-- Gerçek yönlendirici aynı 30 istekte doğru skill'i ilk üçe yalnızca **6 kez** koyabildi (önceden kabul edilen
-  eşdeğerlerle 7), Türkçe 15 istekte ise hiç koyamadı (eşdeğerlerle 1). Skill gövdesini de aramak bunu deneyde
-  eşdeğerlerle **13**'e çıkardı; bu değişiklik yönlendiriciye henüz eklenmedi.
+- Gerçek yönlendirici aynı 30 istekte doğru skill'i ilk üçe **9 kez** koyabildi (önceden kabul edilen
+  eşdeğerlerle 13). Türkçe 15 istekte bu sayı yalnızca 2 (eşdeğerlerle 3). Şu anki öncelik bu.
 - Yerel servisteki arama hesabı p95 4,7 ms, Node istemcisiyle hook'un tamamı p95 63 ms sürüyor (tek bir Windows
   bilgisayarda ölçüldü).
 

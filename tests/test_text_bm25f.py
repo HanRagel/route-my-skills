@@ -1,3 +1,5 @@
+import pytest
+
 from route_my_skills.bm25f import BM25F
 from route_my_skills.text import tokens
 
@@ -18,9 +20,13 @@ def test_bm25f_prefers_name_field_and_rare_terms():
     assert m.top(["nothing"], 3) == []
 
 
-def test_bm25f_roundtrip():
+def test_impacts_add_up_to_the_bm25f_score():
     m = BM25F()
-    m.add({"name": ["pdf"], "description": ["read", "pdf"]})
+    m.add({"name": ["pdf"], "description": ["read", "pdf"], "body": ["commit", "extra", "words"]})
     m.add({"name": ["git"], "description": ["commit"]})
-    m2 = BM25F.from_dict(m.to_dict())
-    assert m2.top(["pdf", "commit"], 2) == m.top(["pdf", "commit"], 2)
+    total = {}
+    for term, docs, scores in m.impacts():
+        if term in ("pdf", "commit"):
+            for d, s in zip(docs, scores):
+                total[d] = total.get(d, 0.0) + s
+    assert total == pytest.approx(m.scores(["pdf", "commit"]))

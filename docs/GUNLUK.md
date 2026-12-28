@@ -459,3 +459,19 @@ değişiklikler yalnızca deney kodunda; `src/` değişmedi.
 
 **Sonraki adım (kullanıcı kararı):** gövde alanını, bir kez saymayı ve numpy ile hızlı aramayı yönlendiriciye eklemek.
 Sonra daha büyük bir Türkçe setle Türkçe alanı ve ilk 10 adayla modelin doğru skill'i seçip seçmediğini ölçmek.
+
+## 2026-12-28 — Oturum 14 (bulut): gövde araması yönlendiricide
+
+- Kullanıcı onayıyla PR 5 birleşti; gövde alanı (ağırlık 0,1) ve istekte her kelimeyi bir kez sayma `src/`'ye girdi.
+- İndeks artık tek bir SQLite dosyası (`index.db`, sürüm 2). Terim skorları indekslerken hesaplanıyor; istek anında
+  yalnızca istekteki kelimelerin satırları okunuyor. **numpy gerekmedi**, çekirdek yalnızca stdlib. Eski indeks açılırsa
+  `rms index`'i yeniden çalıştırma uyarısı çıkıyor.
+- **Doğrulama** (`experiments/phase3/results/check_router.json`; ayar yok): diske yazılıp açılan gerçek indeks, deneyin
+  sayılarını birebir verdi (train R@5 66,34; kısa EN 72; kısa TR 33) ve kapının 30 isteğinde hedef sırası 30/30 aynı.
+- **Hız** (bulut, Linux, 10.123 skill): yönlendirme p50 4,7 ms, p95 7,0 ms. İndeksleme 15,6 s, dosya 40 MB.
+  3.000 skill'lik gerçek SKILL.md klasöründe `rms route` komutunun tamamı (Python'un açılışı dahil, 30 çağrı) p50 41 ms,
+  p95 42 ms. Hook bu yolla servis olmadan çalışabilir; karar için Windows'ta ölçülmeli.
+- Eski `bm25f.py` JSON kayıt biçimi kaldırıldı. Deneylerin alan ayarı ve skor formülü değişmedi.
+
+**Sonraki adım:** daha büyük bir Türkçe setle "yalnızca Türkçe isteklerde çeviri alanı" denemesi; ayrıca modele 10 aday
+verildiğinde doğru skill'i seçip seçmediğinin ölçümü (`claude -p` gerektirir, kullanıcı onayıyla).
