@@ -227,6 +227,104 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
   ölçeğinde bellek ve gecikme.
 - Tek komut: `python -m route_my_skills.bench`. Çıktılar `results/*.json` ve grafikler.
 
+### 4.7 Hook'un ilk sürümü: kararlar (2026-12-28)
+- **Süre sınırı bu sürüm için p95 200 ms** (kullanıcı kararı; önceki koşul 150 ms). Gerekçe:
+  - Sürenin çoğu bizim kodumuz değil: Store Python'u hiçbir iş yapmadan p95 97 ms sürüyor.
+  - Kullanıcı Python'u şimdi yeniden kurmayacak; hook'un bilgisayardaki Store Python'uyla çalışması isteniyor.
+  - 150 ms için servis ya da ikinci bir dil (Node) gerekirdi. İkisi de bu aşamada bakım yükünü haklı çıkarmıyor.
+  - python.org Python'uyla kaba prototip p95 88 ms verdi; daha hızlı yol kod değişmeden açık.
+- **Ölçülen** (yeni başlatma satırıyla, Oturum 17): hook p95 155 ms, uzun yapıştırmada 176 ms (3.000 skill, 200'er
+  çalıştırma). Sınırın altında. Eski başlatmayla 163 ve 179 ms idi.
+- **Servis yok.** §3'teki servis tasarımı bu sürümde geçerli değil: embedding kullanılmadığı için modeli bellekte tutmaya
+  gerek kalmadı. İndeks SQLite'tan doğrudan okunuyor.
+- **Güven eşiği yok.** Dört basit sinyalin hiçbiri önceden yazılan ölçütü geçmedi (`experiments/phase3/threshold.py`).
+  §3.2'deki "sessiz" durumu hâlâ açık.
+- **Kullanıcının yazmadığı mesajlar:** belgelenen girdide kaynağı gösteren alan yok. Alt ajan ve arka plan raporları
+  metnin başındaki `<task-notification>` etiketinden tanınıyor (belgede yok, yerel oturum kayıtlarında görüldü).
+  Zamanlanmış görevler ve başka oturumların mesajları **ayırt edilemiyor**; bilinen sınırlama.
+- **claude.ai skill'leri:** Claude Code `~/.claude/skills/synced/<kimlik>/<ad>` klasörünü yüklüyor (belge: "Skills synced
+  from claude.ai"). `rms index` artık tarıyor; aynı adda yerel skill kazanır. Birden çok hesap varsa hangisinin
+  etkin olduğu belgeden anlaşılmıyor, hepsi taranıyor.
+- `disable-model-invocation: true` olan skill'ler indekse alınmaz, çünkü yazarı modelin kendiliğinden çağırmasını istemiyor.
+- §3.4 (tekrar önermeme) bu sürümde yok. §3.5'ten yalnızca saf onay/devam mesajı kuralı var: mesajın **bütün** sözcükleri
+  küçük ve sabit bir TR+EN listesindeyse (`hook.py`, `GO_ON`) hook boş döner. Mesaj yalnızca kısa olduğu için susturulmaz;
+  §3.5'teki "3'ten az içerik kelimesi" ölçütü bilerek uygulanmadı ("pdf oluştur" öneri almalı).
+- **Başlatma (PR 7 incelemesi):** ayar girdisi hook dosyasını doğrudan değil, kısa bir `python -c` satırıyla başlatır (`install.py`,
+  `BOOT`). Neden: dosya yoksa Python 2 koduyla çıkar, Claude Code da `UserPromptSubmit` için bu kodda mesajı engeller.
+- **Ayar yedekleri** projede değil, indeksin yanındaki `settings-backups` klasöründe durur; ayarlarda anahtar olabilir.
+
+### 4.8 Gerçek oturum denemesi (2026-12-28'de yapıldı)
+**Bu yalnızca bir çalışma denemesidir, isabet ölçümü değildir.** Beş mesajı Claude, yönlendiricinin çıktısına bakarak seçti;
+bu yüzden buradan doğruluk ya da benimseme oranı çıkarılamaz. Mesajlar kapı deneyinden alınmadı.
+- **Soru:** hook gerçek bir Claude Code oturumunda çalışıyor mu, öneri modele ulaşıyor mu, model `SKILL.md` dosyasını okuyabiliyor mu?
+- **Düzenek:** `C:\rms-phase0\proj_hook`, 2.994 skill'lik indeks, `--log` açık, library için `Read` izni. Mesajları kullanıcı
+  elle, tek oturumda gönderir; `claude -p` yok. Kanıt: hook günlüğü ve oturum kaydı.
+
+| # | Mesaj | Hook'tan beklenen |
+|---|---|---|
+| 1 | Write a conventional commit message for this change: added retry with backoff to the payment client. Just show the message, do not run git. | ilk sırada `git-commit` |
+| 2 | Nginx için reverse proxy ayarı yaz: example.com, localhost:3000 adresine gitsin. Dosya oluşturma, cevapta göster. | ilk sırada `nginx-configuration` |
+| 3 | Write a short, funny toast for my sister's wedding. Her name is Elif and she loves cats. | 5 yanlış aday (`research-reba`, `transitions`, …) |
+| 4 | What is the capital of Australia? | 5 gereksiz aday |
+| 5 | devam et | boş |
+
+Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model kendi karar verir, skill okumaması hook'un
+çalışmadığı anlamına gelmez.
+
+**Sonuç** (Opus 5.6, tek oturum, 6 gönderim: 1. mesaj iki kez gönderildi)
+- **Hook çalışıyor:** 6 gönderimin 6'sı günlükte, öneriler beklendiği gibi. Oturum kaydında ilk beş gönderimin
+  önerisi `hook_additional_context` olarak duruyor, yani modele ulaştı; "devam et" için hiçbir şey eklenmedi. Hata yok.
+- **Hiçbir skill yüklenmedi:** model `git-commit` ve `nginx-configuration` dahil hiçbir `SKILL.md` dosyasını okumadı, hiç
+  araç çağırmadı. Library okuma izni bu yüzden gerçek oturumda sınanmadı.
+- Mesaj ile önerinin eklenmesi arası 179–230 ms (2.–5. gönderim, oturum kaydının zaman damgaları; Claude Code'un kendi işi dahil).
+- **Neden okumadığı bilinmiyor.** Olası nedenler, ölçülmedi: görevler modelin skill'siz yapabileceği kadar kolaydı; öneri
+  metni kapıdakinden daha çekingen ("may be wrong", "ignore this list"); model farklı (kapıda Opus 5.5).
+
+### 4.9 Öneri metni karşılaştırması: ön kayıt (2026-12-28, çağrılardan önce yazıldı)
+**Kaba bir işaret arıyoruz, kanıt değil:** 12 istek, kol başına tek çalıştırma, istekleri Claude yazdı.
+- **Soru:** öneri metninin ilk satırı, modelin önerilen skill'i açmasını değiştiriyor mu?
+- **Kollar** (yalnızca ilk satır farklı):
+  - *çekingen* (bugünkü): "route-my-skills: skills from a local library that share words with this message. This is an
+    automatic keyword match and may be wrong. If none fits the request, ignore this list. If one fits, its instructions
+    are in the SKILL.md file at the path shown."
+  - *yalın* (kapıdaki): "route-my-skills: skills matching this message —"
+- **İstekler** (`experiments/phase3/wording_prompts.json`): 8'inde doğru skill adaylar arasında (4 EN, 4 TR), 4'ünde bütün
+  adaylar yanlış (2 EN, 2 TR). Kapı istekleri kullanılmadı. 8 hedef, istekte yazmayan özel bir kural ya da biçim içeriyor.
+  Adaylar gerçek yönlendiricinin ilk 5'i; istekler hedef ilk 5'e girdiği için seçildi, yani **isabet ölçülmüyor**.
+- **Düzenek** (`experiments/phase3/wording.py`): model `claude-opus-5-6`; ayrı proje, ayrı ayar dosyaları; iki kolda aynı
+  aday listesi, sıra, izin (`Read` yalnızca library), araç ve bayraklar (kapıdaki `harness.py`). `proj_hook` kullanılmaz.
+  Aynı isteğin iki kolu art arda çalışır, önce çalışan kol dönüşümlüdür.
+- **Sınırlar:** en fazla 24 çağrı, tekrar yok. Harcanan ile o ana kadarki en pahalı çağrının toplamı 4 doları aşacaksa
+  yeni çağrı yapılmaz.
+- **Düzenek kontrolü:** ilk 2 çağrıdan sonra durulup bakılır: öneri tam bir kez ulaştı mı, library okuması izin aldı mı?
+  İki çağrıda da hiç okuma olmazsa izin henüz sınanmamış sayılır; ilk okumada reddedilirse deney durur. Her çağrıda
+  teslim, izin, yükleme ya da çağrı hatası olursa betik kendisi durur.
+- **Sapma 1** (1. çağrıdan sonra, 2. çağrıdan önce): betik 1. çağrıda (w1, çekingen) durdu, çünkü her türlü izin reddini
+  hata sayıyordu. Öneri ulaşmış, `locque-authoring` library'den izinle okunmuştu; reddedilen, modelin library **dışında**
+  (`C:\rms-phase0`) yaptığı iki aramaydı. Bu izinler bilerek verilmedi. Betik artık yalnızca library okuması reddedilirse
+  durur. Ölçüm ve karar kuralı değişmedi.
+- **Ölçüm:** *doğru açma* = hedefin `SKILL.md` dosyası `Read` ya da Skill aracıyla hatasız açıldı (8 istek). *Yanlış açma* =
+  hedef olmayan herhangi bir skill açıldı (12 istek). w8'de `changelog-root`, hedefin kendi metni ona yönlendirdiği için sayılmaz.
+- **Karar kuralı:** yalın metin doğru skill'i en az 3 istekte daha fazla açar **ve** yanlış skill'i en fazla 1 istekte daha
+  fazla açarsa yalın metin seçilir. Değilse sonuç "belirsiz". İki kol da 8'de 3 ya da daha az kalırsa sıradaki deneme
+  olarak aynı istekler yalın metinle Opus 5.5'te önerilir, ama çalıştırılmaz.
+
+**Sonuç** (`experiments/phase3/results/wording.json`; 24 çağrı, 1,59 dolar, tekrar ve teknik hata yok)
+
+| | çekingen | yalın |
+|---|---|---|
+| doğru skill açıldı (8 istek) | 8 | 8 |
+| yanlış skill açıldı (12 istek) | 0 | 0 |
+
+- **Karar: belirsiz.** Fark 0, kural en az 3 istiyordu. Bugünkü çekingen metin değişmeden kalır; Opus 5.5 denemesinin koşulu
+  (iki kol da en çok 3) oluşmadı.
+- **Tavan etkisi:** iki kol da 8/8 olduğundan bu set metinleri ayırt edemez. "İki metin eşdeğer" sonucu çıkmaz.
+- **Gösterdiği:** çekingen metin, modelin gerekli skill'i açmasına engel değil. §4.8'de skill açılmamasını tek başına metin ya da
+  Opus 5.6 açıklamıyor; görevlerin skill'siz yapılabilir olması daha olası görünüyor, ama iki deneme arasında oturum türü,
+  araçlar ve yüklü skill listesi de farklıydı.
+- **Sınırlar:** istekler özel biçimin adını açıkça söylüyor (Locque, VibeFlow, OCTAVE…); bu, skill açmayı kolaylaştırır. Yanlış
+  adaylar da konuyla çok ilgisizdi. Kol başına tek çalıştırma. Kaba bir işaret, kanıt değil.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |

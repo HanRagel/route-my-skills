@@ -7,34 +7,33 @@ as Claude Code does. Skills whose frontmatter cannot be parsed are not indexed; 
 Same-name skills follow Claude Code's documented precedence (code.claude.com/docs/en/skills, "Resolve skills
 that share a name", read 2026-12-28): enterprise over personal, personal over project. Among other folders
 (like `--add-dir`), the folder given first wins. The losing skills are reported in `IndexReport.shadowed`.
-Nested project skills, plugin skills (`plugin:skill`) and prefixed added-directory names are not modelled yet.
+Skills downloaded from claude.ai lose to local ones. Nested project skills, plugin skills (`plugin:skill`) and
+prefixed added-directory names are not modelled yet.
 
 The index is one SQLite file (standard library). Term scores are computed when the index is built, so routing reads
 only the rows of the words in the request and adds them up; nothing else is loaded.
 """
 from __future__ import annotations
 
-import heapq
 import os
 import sqlite3
 import sys
-from array import array
 from contextlib import closing
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .bm25f import BM25F
+from .search import INDEX_VERSION, blob, open_index, search
 from .skillmd import SkillParseError, load_skill
 from .text import tokens
 
-INDEX_VERSION = 2
 SCHEMA = """
 CREATE TABLE skills (id INTEGER PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL, path TEXT NOT NULL);
 CREATE TABLE terms (term TEXT PRIMARY KEY, docs BLOB NOT NULL, scores BLOB NOT NULL) WITHOUT ROWID;
 """
 
 
-LEVEL_RANK = {"enterprise": 0, "personal": 1, "project": 2, "other": 3}
+LEVEL_RANK = {"enterprise": 0, "personal": 1, "project": 2, "other": 3, "synced": 4}
 
 
 def managed_skills_dir():
@@ -48,13 +47,20 @@ def managed_skills_dir():
 
 
 def default_roots(cwd=None):
-    """[(folder, level)]: managed, personal, then project folders from cwd up to the git root."""
+    """[(folder, level)]: managed, personal, project folders from cwd up to the git root, then claude.ai skills.
+
+    Claude Code downloads the skills of the signed-in claude.ai account to `~/.claude/skills/synced/<account>/<name>`
+    and loads them; a local skill with the same name wins (code.claude.com/docs/en/skills, "Skills synced from
+    claude.ai", read 2026-12-28). The files do not say which account is signed in, so all of them are scanned."""
     cwd = Path(cwd or Path.cwd()).resolve()
     roots = [(managed_skills_dir(), "enterprise"), (Path.home() / ".claude" / "skills", "personal")]
     for d in [cwd, *cwd.parents]:
         roots.append((d / ".claude" / "skills", "project"))
         if (d / ".git").exists():
             break
+    synced = Path.home() / ".claude" / "skills" / "synced"
+    if synced.is_dir():
+        roots += [(d, "synced") for d in sorted(synced.iterdir()) if d.is_dir() and not d.name.startswith(".")]
     return roots
 
 
@@ -67,6 +73,7 @@ def default_index_path():
 class IndexReport:
     indexed: int = 0
     skipped: list = field(default_factory=list)  # (path, reason)
+    hidden: list = field(default_factory=list)  # paths of skills with disable-model-invocation: true
     shadowed: list = field(default_factory=list)  # (name, winning path, shadowed path)
     warnings: list = field(default_factory=list)  # (path, message)
 
@@ -99,17 +106,18 @@ class SkillIndex:
             row = (model.add(skill_fields(skill)), skill.name, skill.description, str(skill.path))
             db.execute("INSERT INTO skills VALUES (?, ?, ?, ?)", row)
         db.executemany("INSERT INTO terms VALUES (?, ?, ?)",
-                       ((t, _blob("I", docs), _blob("f", scores)) for t, docs, scores in model.impacts()))
+                       ((t, blob("I", docs), blob("f", scores)) for t, docs, scores in model.impacts()))
         db.execute(f"PRAGMA user_version = {INDEX_VERSION}")
         db.commit()
         return cls(db)
 
     @classmethod
     def build(cls, roots):
-        """roots: folders or (folder, level) pairs; level is enterprise, personal, project or other."""
+        """roots: folders or (folder, level) pairs; level is a key of LEVEL_RANK."""
         report, best = IndexReport(), {}
         pairs = [(Path(r), "other") if not isinstance(r, tuple) else (Path(r[0]), r[1]) for r in roots]
         for order, (root, level) in enumerate(pairs):
+            root = Path(os.path.abspath(root))  # the hook runs in other folders, so the index needs full paths
             if not root.is_dir():
                 continue
             for md in sorted(root.glob("*/SKILL.md")):
@@ -127,6 +135,9 @@ class SkillIndex:
                 else:
                     report.shadowed.append((skill.name, str(old[1].path), str(md)))
         skills = [skill for _, skill in sorted(best.values(), key=lambda v: (v[0], v[1].name))]
+        # The author reserved these for `/name`, so they must not be suggested to the model.
+        report.hidden = [str(s.path) for s in skills if str(s.meta.get("disable-model-invocation")).lower() == "true"]
+        skills = [s for s in skills if str(s.path) not in report.hidden]
         for skill in skills:
             report.warnings += [(str(skill.path), w) for w in skill.warnings]
         report.indexed = len(skills)
@@ -134,18 +145,7 @@ class SkillIndex:
 
     def route(self, query, k=5):
         """Top-k skills for a request: [(entry, score)]. Repeated words in the request count once."""
-        total = [0.0] * self.size
-        for term in dict.fromkeys(tokens(query)):
-            row = self.db.execute("SELECT docs, scores FROM terms WHERE term = ?", (term,)).fetchone()
-            if row:
-                for d, s in zip(_unblob("I", row[0]), _unblob("f", row[1])):
-                    total[d] += s
-        hits = heapq.nlargest(k, ((s, -d) for d, s in enumerate(total) if s > 0))
-        out = []
-        for s, d in hits:
-            n, desc, p = self.db.execute("SELECT name, description, path FROM skills WHERE id = ?", (-d,)).fetchone()
-            out.append(({"name": n, "description": desc, "path": p}, s))
-        return out
+        return [({"name": n, "description": d, "path": p}, s) for n, d, p, s in search(self.db, query, k)]
 
     def save(self, path):
         path = Path(path)
@@ -161,27 +161,4 @@ class SkillIndex:
         path = Path(path)
         if not path.is_file():
             raise FileNotFoundError(path)
-        db = sqlite3.connect(path)
-        try:
-            version = db.execute("PRAGMA user_version").fetchone()[0]
-        except sqlite3.DatabaseError:
-            version = None
-        if version != INDEX_VERSION:
-            db.close()
-            raise ValueError(f"{path} is not a version {INDEX_VERSION} index; run `rms index` again")
-        return cls(db)
-
-
-def _blob(typecode, values):
-    a = array(typecode, values)
-    if sys.byteorder == "big":
-        a.byteswap()
-    return a.tobytes()
-
-
-def _unblob(typecode, data):
-    a = array(typecode)
-    a.frombytes(data)
-    if sys.byteorder == "big":
-        a.byteswap()
-    return a
+        return cls(open_index(path))

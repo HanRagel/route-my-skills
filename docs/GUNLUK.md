@@ -475,3 +475,138 @@ Sonra daha büyük bir Türkçe setle Türkçe alanı ve ilk 10 adayla modelin d
 
 **Sonraki adım:** daha büyük bir Türkçe setle "yalnızca Türkçe isteklerde çeviri alanı" denemesi; ayrıca modele 10 aday
 verildiğinde doğru skill'i seçip seçmediğinin ölçümü (`claude -p` gerektirir, kullanıcı onayıyla).
+
+## 2026-12-28 — Oturum 15 (Windows): hook öncesi süre ölçümü, sınır aşıldı
+
+- Dal `phase3-hook`. Kullanıcı koşulu: `rms route` Windows'ta p95 < 150 ms ise servis yazılmadan hook'a geçilir, değilse
+  durulur. **Sonuç: p95 309–357 ms, sınır aşıldı.** Hook yazılmadı; seçenek kararı kullanıcıda.
+- Ölçüm (`experiments/phase3/measure_cli.py`, `results/route_windows.json`; Windows 11, 3.000 skill, 100'er çalıştırma,
+  süreç başlatma dahil; ikinci tur, ilk turda p95 289–328 ms):
+
+| Python | `rms route` p50 / p95 | boş açılış p50 / p95 |
+|---|---|---|
+| Microsoft Store 3.10 | 292 / 309 ms | 130 / 144 ms |
+| venv 3.10 (`python -m`) | 323 / 339 ms | 170 / 179 ms |
+| venv 3.10 (`rms.exe`) | 341 / 357 ms | |
+
+- **Neden:** indeksi açma ve arama süreç içinde yalnızca p50 6,6, p95 10,2 ms. Gerisi Python'un açılışı ve modül yükleme
+  (`dataclasses`, `argparse`, `pathlib`, `json`).
+- **Tek seferlik yoklama** (50'şer çalıştırma, tek istek, prototip kod, depoda değil; p50 / p95):
+
+| Yol | Süre |
+|---|---|
+| Store 3.10, en az import, `-I -S` | 154 / 171 ms |
+| python.org 3.13, bugünkü `rms route` | 137 / 164 ms |
+| python.org 3.13, en az import, `-S` | 75 / 88 ms |
+| Node 22, `node:sqlite` ile doğrudan arama | 101 / 113 ms |
+
+  3.13 kurulumu bu bilgisayarda bozuk (`python.exe` ile `Lib` ayrı klasörlerde); yalnızca `PYTHONHOME` verilerek ölçüldü.
+- `rms index` varsayılan klasörlerde 0 skill buldu: `~/.claude/skills` altındakiler `synced/<kimlik>/<ad>` biçiminde iç içe,
+  yönlendirici yalnızca bir düzey tarıyor.
+
+**Sonraki adım (kullanıcı kararı):** hangi yolla hızlandırılacağı seçilecek; sonra hook, eşik, günlük ve kurulum.
+
+## 2026-12-28 — Oturum 15, devam: hook'un ilk sürümü
+
+- Kullanıcı kararı: hafif hook, Store Python'uyla; süre sınırı p95 200 ms (gerekçe PLAN §4.7). `claude -p` çağrısı yok.
+- **Hook** (`hook.py`, başlatıcı `_hook_entry.py`, arama `search.py`): en fazla 5 aday, ad + kısa açıklama + yol. Hata,
+  eksik ya da eski indeks ve 2 s aşımında boş çıktı ve çıkış kodu 0. "/" ile başlayan, boş ve `<task-notification>` ile
+  başlayan mesajlarda sessiz. Girdi ve çıktı biçimi resmî belgeden doğrulandı.
+- **Süre** (`results/hook_windows.json`, `hook_windows_long.json`; kurulan komutun kendisi, 3.000 skill'lik library'den
+  2.994'ü indekslendi, 6'sının frontmatter'ı bozuk; 200'er çalıştırma):
+
+| | p50 | p95 | en çok |
+|---|---|---|---|
+| kısa istekler (EN/TR) | 154,7 ms | **163,1 ms** | 174,7 ms |
+| 13.446 karakterlik yapıştırma | 168,7 ms | 178,8 ms | 187,4 ms |
+| Python'un boş açılışı (`-I -S`) | 91,7 ms | 98,1 ms | 102,0 ms |
+
+  Uzun mesajda ilk hâli 200 ms'yi aşıyordu (261 ms, sonra p95 206 ms). İki değişiklikle düştü: 2.000 karakterden uzun
+  mesajın yalnızca başı ve sonu aranıyor; bütün aramalar tek okuma kilidiyle yapılıyor. Günlük açıkken p95 168 ms
+  (bu iki değişiklikten önce ölçüldü).
+- **Token:** öneri metni p50 1.179, p95 1.258 karakter; yaklaşık 295 ve 315 token (karakter/4 tahmini, tokenizer yok).
+- **Eşik: güvenilir bir eşik çıkmadı, eklenmedi** (`threshold.py`, `results/threshold.json`). Seçim yalnızca 1.000 train
+  ayar isteğinde; kapı istekleri ve eval havuzu okunmadı. Önceden yazılan ölçüt: her rapor setinde doğru önerilerin
+  en az %90'ı kalsın, "skill gerekmiyor" mesajlarının en az %50'si sussun. Ayarda seçilen sinyal `share` oldu.
+
+| Sinyal (10.123 skill) | train kalan | kısa EN kalan | kısa TR kalan | EN susan | TR susan |
+|---|---|---|---|---|---|
+| en iyi skor | %94,4 | %40,3 | %15,2 | %100 | %100 |
+| `share` (seçilen) | %95,8 | %100 | %0 | %0 | %86,7 |
+| kelime başına skor | %95,8 | %100 | %84,8 | %0 | %40,0 |
+| 1. ile 5. skorun oranı | %94,5 | %95,8 | %87,9 | %36,7 | %46,7 |
+
+  Skor daha çok mesajın uzunluğunu ve dilini ölçüyor, skill gerekip gerekmediğini değil. 60 "skill gerekmiyor" mesajını Claude yazdı
+  (sentetik). TR'de 30 mesajın 10'u eşik olmadan da sessiz. Örnek hata: "devam et" mesajına, içinde "et" geçen Fransızca
+  skill'ler öneriliyor.
+- **Kurulum:** `rms install` / `uninstall` (`--project` ya da `--user`, `--log` isteğe bağlı). Dosya önce yedekleniyor,
+  diğer ayarlar korunuyor, bozuk JSON'a dokunulmuyor, Store Python'unda yalnızca uyarı. `C:\rms-phase0` altındaki geçici projede denendi;
+  kaldırınca ayar dosyası ilk hâline döndü. `~/.claude` ayarlarına dokunulmadı.
+- `rms index` 0 skill bulursa taranan klasörlerle birlikte uyarıyor. claude.ai'den eşitlenen skill'ler de taranıyor
+  (bu bilgisayarda 15). Arama kodu ayrı modüle taşındı; `check_router.py` kalite sayılarını birebir verdi.
+- **Denenmedi:** hook gerçek bir Claude Code oturumunda çalıştırılmadı; belgelenen girdiyle dışarıdan çalıştırıldı.
+
+**Sonraki adım (kullanıcı kararı):** hook'u gerçek bir oturumda denemek; Türkçe getirmeyi ve "skill gerekmiyor"
+ayrımını iyileştirmek (ör. takip mesajları için §3.5 kuralı).
+
+## 2026-12-28 — Oturum 15, devam: gerçek oturum denemesinin hazırlığı
+
+- **Susma kuralı:** bütün sözcükleri sabit TR+EN onay/devam listesinde olan mesajlarda hook boş dönüyor ("devam et",
+  "OK, go ahead"). Uzunluğa bakılmıyor; "pdf oluştur" ve "ok pdf" öneri alıyor. Bu mesajlar günlüğe boş öneriyle
+  yazılıyor, böylece "hook çalışmadı" ile "hook sustu" ayırt edilebiliyor.
+- Hook `C:\rms-phase0\proj_hook` projesine `--log` ile kuruldu, library için `Read` izni aynı ayar dosyasında.
+  Beş deneme mesajı ve beklenenler PLAN §4.8'de. Kurulan komutla dışarıdan denendi: ilk dördü öneri aldı, "devam et" boş döndü.
+- Bu bir çalışma denemesi, isabet ölçümü değil. `claude -p` çağrısı yapılmadı.
+
+**Sonraki adım:** kullanıcı denemeyi elle yapacak; sonra hook günlüğü ve oturum kaydı okunup raporlanacak.
+
+## 2026-12-28 — Oturum 15, devam: gerçek oturum denemesinin sonucu
+
+- Hook gerçek oturumda çalıştı: 6 gönderimin 6'sı günlükte, 5 öneri modele ulaştı, "devam et" boş döndü, hata yok.
+- Model **hiçbir skill yüklemedi** (0 `Read`, 0 araç çağrısı), doğru önerilen iki istekte de. Yanlış önerileri de izlemedi.
+  Çalışma denemesidir, oran çıkarılmaz. Ayrıntı ve olası nedenler PLAN §4.8'de.
+
+**Sonraki adım (kullanıcı kararı):** öneri metninin kapıdaki yalın hâli ile bugünkü çekingen hâlini, aynı isteklerde ve
+gerçek yönlendirici önerileriyle karşılaştırmak (`claude -p` gerektirir, çağrı sayısı ayrıca onaylanır).
+
+## 2026-12-28 — Oturum 15, devam: öneri metni karşılaştırması
+
+- Ön kayıt PLAN §4.9'da, çağrılardan önce commit'lendi (`febdff7`). 12 yeni istek × 2 metin, Opus 5.6, **24 `claude -p` çağrısı,
+  1,59 dolar** (sınır 24 çağrı, 4 dolar).
+- **Sonuç: belirsiz.** Doğru skill iki metinde de 8/8 açıldı, yanlış skill iki metinde de 0/12. Tavan etkisi: bu set metinleri ayırt
+  edemiyor. Bugünkü çekingen metin kalıyor.
+- Sapma 1: betik ilk çağrıda library dışındaki aramaların reddini hata sayıp durdu; koşul library okumasına daraltıldı.
+- Library okuma izni ve önerinin tam bir kez ulaşması 24 çağrıda da doğrulandı (skill'ler 16 çağrıda okundu).
+
+**Sonraki adım (kullanıcı kararı):** metinle uğraşmayı bırakıp getirmeye dönmek (Türkçe istekler ve hedefin ilk 5'e girmesi) öneriliyor.
+
+## 2026-12-28 — Oturum 16 (bulut): PR 7 incelemesi ve düzeltmeler
+
+- PR 7 açıldı, kod incelendi. Kullanıcı onayıyla beş düzeltme yapıldı; `claude -p` çağrısı yok.
+- **Mesaj engelleme:** `_hook_entry.py` yoksa (depo taşınmış, başka dal açık, paket silinmiş) Python 2 koduyla çıkıyordu; bu kod
+  mesajı engeller. Girdi artık dosyayı önce denetleyen bir `python -c` satırı. Eski girdiler `rms install` ile yenilenir.
+- `rms index` göreli klasörü artık tam yola çeviriyor; önceden model başka projeden `SKILL.md` dosyasını bulamazdı.
+- Ayar yedekleri indeksin yanındaki `settings-backups` klasörüne gidiyor; ayar dosyasının izinleri korunuyor.
+- README: 8/8 sonucunun başarı oranı olmadığı ve az sayıda skill'de hook'un gerekmediği yazıldı.
+- **Ölçülecek:** yeni başlatma satırıyla Windows süresi. README ve PLAN'daki 163 / 179 ms eski başlatmayla ölçüldü.
+
+**Sonraki adım:** Windows'ta hook'u yeniden kurup `measure_hook.py` ile süreyi ölçmek; sonra birleştirme (kullanıcı onayıyla).
+
+## 2026-12-28 — Oturum 17 (Windows): yeni başlatma satırıyla süre
+
+- Library indeksi yeniden oluşturuldu (2.994 skill; 6'sının frontmatter'ı bozuk), hook `C:\rms-phase0\proj_hook` projesine yeni
+  başlatma satırıyla, `--log` olmadan yeniden kuruldu.
+- **Süre** (`measure_hook.py`, 200'er çalıştırma, aynı bilgisayar ve Store Python'u; istekler önceki ölçümle aynı, uzun yapıştırma
+  README'nin o günkü 13.446 karakterlik hâli, commit `1f445fe`):
+
+| | p50 | p95 | en çok | önceki p95 |
+|---|---|---|---|---|
+| kısa istekler | 140,9 ms | **154,9 ms** | 191,6 ms | 163,1 ms |
+| uzun yapıştırma | 159,3 ms | 175,5 ms | 187,0 ms | 178,8 ms |
+| Python'un boş açılışı (kısa istek turu) | 86,6 ms | 96,7 ms | 101,3 ms | 98,1 ms |
+
+- 200 ms sınırının altında; yeni başlatma satırı ölçülebilir bir yavaşlama getirmedi. Fark bir hızlanma kanıtı sayılmaz: iki ölçüm
+  ayrı zamanlarda yapıldı ve boş açılış da bu turda biraz daha hızlıydı.
+- README'deki yeniden ölçüm notu silindi. `claude -p` çağrısı yok.
+
+**Sonraki adım:** PR 7'nin birleştirilmesi (kullanıcı onayıyla).
