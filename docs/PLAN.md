@@ -492,6 +492,46 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Sınırlar:** istekleri ve puanları aynı aile modeli yazdı, tek model, kol başına tek çalıştırma. Hedeflerin çoğu
   belge, biçim ya da kod işi. Ölçülen, bir puanlayıcının tercihidir; gerçek kullanıcı memnuniyeti değil. *none* kolu
   kütüphanesiz Claude'dur, bu yüzden sonuç "hook'u kurmak, 3.000 skill'i elle kurmaktan iyidir" demez.
+- **Sapma 1** (1. ölçüt çağrısından sonra, cevaplardan önce): betik, Claude Code'un olağan `rate_limit_event`
+  satırındaki `rate_limit` kelimesini kullanım sınırı sanıp başarılı bir çağrıyı `.failed` yaptı. Artık yalnızca
+  pencerenin durumu `allowed`/`allowed_warning` dışındaysa ya da `overageStatus` ücretli kullanımı gösteriyorsa
+  duruluyor; dosya `.jsonl` olarak geri alındı, içerik değişmedi.
+- **Sapma 2** (14. cevap çağrısından sonra): betik, none kolundaki cevapta geçen `SKILL.md` kelimesini "yönlendirici
+  izi" sayıp durdu; oysa s14'ün isteği zaten bir Claude Code komut dosyası yazmakla ilgili. Ayrıca bütçe payı, sabit
+  0,6 dolar yerine o aşamanın gerçekte en pahalı çağrısı oldu (ön kayıttaki tanım).
+- **Sapma 3** (20. cevap çağrısından sonra): aynı denetim, modelin çalıştığı klasörü (`C:\rms-phase0\quality-work\...`)
+  alıntılamasını da iz saydı. Artık iz = `route-my-skills`, `search_skills` ya da library yolu. Maskeleme değişmedi:
+  `SKILL.md` ve bütün yollar iki kolda da maskeleniyor.
+- **Duraklama:** 10. puanlama çağrısında 5 saatlik pencere doldu (`status: rejected`); betik durdu, yarım çıktıyı
+  `.failed1` olarak ayırdı. Pencere sıfırlandıktan sonra aynı komutla o çağrıdan devam edildi. Ücretli ek kullanım
+  kuruluşta kapalı (`overageStatus: rejected`), yani ek ücret oluşmadı.
+- **Yapılmayan:** betikle denetlenemeyen skill kuralları için çift başına ek kör çağrı (en fazla 20) yapılmadı; haftalık
+  pencere %86 doluluktaydı ve bu ölçüm karara girmiyor.
+
+**Sonuç** (`experiments/phase4/results/quality.json`; 2 + 52 + 52 = 106 çağrı, 8,54 dolar, bozuk puanlama yok)
+
+| S (20 çift) | router | none | eşit |
+|---|---|---|---|
+| kör puanlamada kazanan | 8 | 7 | 5 |
+
+- **Karar: belirsiz.** İşaret testi p = 1,0 (8'e 7). Ne iyileştirme ne kötüleşme gösterilebildi.
+- **N (6 istek): zarar işareti var.** none 4, router 1, 1 eşit; kural "none en az 3 fazla kazanırsa" diyordu (4 − 1 = 3).
+  Gerekçelerde router'ın fazladan ekler yapması (istenmeyen içerik) öne çıkıyor.
+- **Skill açılması (S, 20 istek):** router kolunda hedef **12** kez açıldı, 3 kez yalnızca başka bir skill açıldı,
+  5 kez hiç skill açılmadı; none kolunda doğal olarak hiç. Araç (`search_skills`) 5 istekte çağrıldı.
+- **Skill açılan çiftlerde** router 6, none 6, eşit 3; **açılmayanlarda** router 2, none 1, eşit 2. Yani doğru skill'in
+  açılması bu sette kazanmayı getirmedi.
+- **Ölçüt geçme:** router 5 üzerinden ortalama 4,81, none 4,77 (aynı puanlamalarda). Tavan etkisi: iki kol da ölçütlerin
+  neredeyse tamamını geçiyor, bu yüzden ölçütler kolları ayırt etmiyor.
+- **Skill kurallarına uyum** (betikle denetlenen 63 kural, betimleyici): router 53, none 51.
+- **Uzunluk ve maliyet:** cevap uzunluğu ortancası router 3.850, none 4.275 karakter. Girdi token'ı router 856.380,
+  none 486.977 (**%76 fazla**); çıktı 70.401'e karşı 65.434.
+- **Puanlayıcı tutarlılığı:** 26 çiftin 20'sinde iki sırada da aynı kararı verdi. Maskeleme 128 yerde çalıştı
+  (çoğu s16 ve s17'de, iki kolda da neredeyse eşit).
+- **Örnekler:** router'ın kazandığı s13'te (C# mimari) açılan `hexagonal-architecture` ile tam bir kargo bağdaştırıcısı
+  ve testi geldi; s19'da (finansal model) eksik gider verisini öne çıkardı. Kaybettiği s07'de (Logseq) none kolu
+  takipleri `TODO` olarak işaretledi, router kolu işaretlemedi; s05'te (Next.js iskeleti) router iki skill açıp daha
+  dağınık ve uzun bir cevap verdi.
 
 
 

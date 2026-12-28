@@ -666,3 +666,20 @@ küçük bir canlı deneme.
 
 **Sonraki adım (kullanıcı kararı):** aracı belgelemek ve varsayılan olarak açmanın koşullarını tartışmak; a7 gibi
 durumlar için aynı ailedeki skill'leri ayırt eden bir iyileştirme.
+
+## 2026-12-28 — Oturum 21 (Windows): cevap kalitesi denemesi
+
+- Yönlendirici `dc3b359` commit'inde sabitlendi (`C:/rms-phase0/rms-pin` worktree'si, kendi indeksi: 2.994 skill). Plan,
+  26 istek, amaç ölçütleri ve betik çağrılardan önce commit'lendi ve push'landı (PLAN §4.13). Üç sapma ve 5 saatlik
+  pencere duraklaması §4.13'te.
+- **106 çağrı, 8,54 dolar** (sınır 10): 2 ölçüt + 52 cevap + 52 kör puanlama. Bozuk JSON ya da tekrar edilen cevap yok.
+  Router kolunda hook her çağrıda tam bir kez ulaştı, MCP her seferinde bağlandı; none kolunda hook, MCP ve skill yok.
+- **Sonuç: belirsiz.** S'nin 20 çiftinde router 8, none 7, eşit 5; işaret testi p = 1,0. **N'de zarar işareti var**
+  (none 4, router 1): yönlendirici kolu gereksiz ekler yapıyor.
+- Betimleyici: hedef skill router kolunda 20 istekten 12'sinde açıldı; skill açılan çiftlerde sonuç 6-6-3, yani skill'in
+  açılması kazanmaya dönüşmedi. Ölçüt geçme 4,81'e karşı 4,77 (tavan etkisi). Girdi token'ı %76 fazla.
+- Ham çıktılar depo dışında (`C:\rms-phase0\quality-out`); özet `experiments/phase4/results/quality.json`. `src/`
+  değişmedi, README'ye dokunulmadı.
+
+**Sonraki adım (kullanıcı kararı):** Bu sonuçla aracın ve hook'un varsayılan davranışını gözden geçirmek; N'deki zarar
+işareti için önerinin "gerekmiyorsa yok say" tarafını güçlendirmeyi ya da eşiği yeniden denemeyi tartışmak.
