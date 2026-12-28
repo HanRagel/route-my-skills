@@ -8,8 +8,8 @@
 [Türkçe özet](#türkçe-özet) · [Results so far](#results-so-far) · [Related work](#related-work) · [Roadmap](#roadmap)
 
 > [!IMPORTANT]
-> This project is in its research phase. **There is nothing to install yet.** The repository currently holds the
-> design, the prior-art review, and the experiments behind the decision to build the router.
+> This project is in its research phase. **There is no release and no Claude Code hook yet.** The repository holds the
+> design, the experiments, and a first command-line router that does not find the right skill often enough yet.
 
 ## The problem
 
@@ -31,14 +31,15 @@ and adds a few matching skills, with their file paths, to the context. The model
 ```mermaid
 flowchart LR
     P[Your message] --> H[UserPromptSubmit hook]
-    H --> R[Local router<br/>keyword + embedding search]
+    H --> R[Local router<br/>keyword search]
     L[(Skill library)] -->|incremental index| R
     R -->|a few names, summaries, paths| C[Claude Code]
     R -->|no good match| N[Adds nothing]
     C -->|reads the SKILL.md it needs| L
 ```
 
-This is the planned design. So far only the experiment harness and latency prototypes exist.
+This is the planned design. So far the indexer and the router exist as commands (`rms index`, `rms route`); the hook
+does not.
 
 Finding the right skill is only half of the problem, because the model also has to *use* the suggestion. Published
 evidence on that is weak (see [Related work](#related-work)), so we test it first.
@@ -48,7 +49,7 @@ evidence on that is weak (see [Related work](#related-work)), so we test it firs
 | Phase | Goal | Status |
 |---|---|---|
 | **0. Go / no-go** | Do suggestions change whether the model loads the right skill? | **Passed** on 2026-12-27 ([result](#does-the-model-use-the-suggestions)) |
-| 1. MVP | Parser, incremental index, hybrid search, CLI | Next, not started |
+| 1. MVP | Parser, index, keyword search (BM25F), CLI | Done on 2026-12-28 ([retrieval result](#does-the-router-find-the-right-skill)) |
 | 2. Benchmark | Baselines, Turkish, no-skill, conflict and multi-turn sets | Planned |
 | 3. Hook integration | Installer, session awareness, end-to-end measurement | Planned |
 | 4. MCP fallback | A single `search_skills` tool | Planned |
@@ -75,7 +76,8 @@ the library condition succeeded, and in none did only the native listing succeed
 **What this result does not show:**
 
 - **It is an upper bound, not the accuracy of a router.** Suggestions were written by hand, and the correct skill was
-  always listed first. A real router will sometimes be wrong, and we have not measured how often.
+  always listed first. On the same 30 requests, our current router puts the correct skill in its top three for only
+  6 (7 with the equivalents accepted in advance), and for none of the 15 Turkish ones (1 with equivalents).
 - **The mix is artificial.** Half of the targets were chosen because they have near-duplicates, so the totals do not
   represent everyday use.
 - **It measures loading, not answer quality.** In most misses, the model answered directly without loading a skill.
@@ -96,6 +98,34 @@ Data: [decision](experiments/phase0/results/gate_decision_look1.json) ·
 [token use](experiments/phase0/results/gate_exploratory_costs.json) ·
 [earlier probe](experiments/phase0/results/scale_summary.json)
 
+### Does the router find the right skill?
+
+**Not often enough yet.** On 2,000 requests from the SkillRet train pool (10,123 skills), the BM25F router finds 48.2%
+of the correct skills in its top five. Adding `multilingual-e5-small` embeddings made this worse, not better (−4.1
+points, 95% CI −5.4 to −2.8), so the router uses keywords only.
+
+Turkish is the largest gap. On 100 short requests written in both languages, the top five contained the correct skill
+for 49 in English and 18 in Turkish, because the catalog is in English. Claude wrote this set, so treat it as synthetic.
+
+**Searching the skill bodies helps the most.** This is measured in an experiment and is not in the router yet:
+
+| Setting | 2,000 requests, top 5 | Short English, top 5 | Short Turkish, top 5 | 30 go/no-go requests, top 3 |
+|---|---|---|---|---|
+| Current router (name + description) | 48.2% | 49% | 18% | 7 / 30 |
+| With the skill body, each request word counted once | **66.3%** | **72%** | **33%** | **13 / 30** |
+
+The last column counts equivalents accepted in advance (6 and 9 without them). SkillRet requests were generated from the
+skill bodies, so the gain on the first three sets is probably inflated.
+
+Translating the catalog to Turkish with a local model helped Turkish requests but clearly hurt English ones. Searching
+the translation only for Turkish requests looks promising (+7 points, 95% CI 0 to +14) but is not proven.
+
+Data: [body, Turkish and long-request experiments](experiments/phase2/results/fields_run.json) ·
+[follow-up](experiments/phase2/results/followup_run.json) · [final 30 requests](experiments/phase2/results/gate_final.json) ·
+[2,000 requests](experiments/phase1/results/compare_train_2000.json) ·
+[short set](experiments/phase1/results/compare_short_en_tr.json) ·
+[go/no-go requests](experiments/phase1/results/gate_prompts_retrieval.json)
+
 ### Is a local hook fast enough?
 
 Measured on one Windows 11 laptop (i7-13700H, CPU only) with `multilingual-e5-small` (int8), a synthetic index of
@@ -107,8 +137,8 @@ Measured on one Windows 11 laptop (i7-13700H, CPU only) with `multilingual-e5-sm
 | Whole hook with a Node client | 57 ms | 63 ms |
 | Whole hook with a Python client | 86 ms | 96 ms |
 
-Most of the time goes to starting the client process, not to searching. This prototype uses embeddings only;
-retrieval quality has not been measured yet.
+Most of the time goes to starting the client process, not to searching. This prototype uses embeddings only,
+which the router no longer does; the hook will be measured again once it exists.
 
 Data: [`e2e_results_f32.json`](experiments/phase0/results/e2e_results_f32.json)
 
@@ -142,8 +172,8 @@ The projects were reviewed on 2026-12-27. Details, sources and unverified items 
 
 ## Roadmap
 
-Phase 0 passed, so the next step is the MVP. After that comes a benchmark against BM25, embedding-only search,
-meta-router and SkillRoute, which will show how often a real router suggests the right skill. The full plan is in [`docs/PLAN.md`](docs/PLAN.md) (Turkish).
+The next step is to add body search to the router, then to improve Turkish retrieval. After that comes a benchmark against BM25,
+embedding-only search, meta-router and SkillRoute. The full plan is in [`docs/PLAN.md`](docs/PLAN.md) (Turkish).
 
 ## Repository layout
 
@@ -153,14 +183,17 @@ meta-router and SkillRoute, which will show how often a real router suggests the
 | [`docs/RESEARCH.md`](docs/RESEARCH.md) | Prior-art review with sources (English) |
 | [`docs/GUNLUK.md`](docs/GUNLUK.md) | Work log with every measurement (Turkish) |
 | [`experiments/phase0/`](experiments/phase0) | Experiment harness, prompts, analysis and result summaries |
-| [`tests/`](tests) | Tests for the statistical analysis |
+| [`experiments/phase1/`](experiments/phase1) | Retrieval comparisons and results |
+| [`experiments/phase2/`](experiments/phase2) | Retrieval experiments: skill body, Turkish translation, long requests |
+| [`src/route_my_skills/`](src/route_my_skills) | The router: parser, index, search and command line |
+| [`tests/`](tests) | Tests for the router and the statistical analysis |
 
-To check the analysis code, which uses only the Python standard library:
+To run the tests:
 
 ```bash
 git clone https://github.com/HanRagel/route-my-skills.git
 cd route-my-skills
-python -m pip install pytest
+python -m pip install -e ".[dev]"
 python -m pytest tests
 ```
 
@@ -170,14 +203,16 @@ python -m pytest tests
 bir yönlendirici projesidir. Skill'ler ayrı bir kütüphanede durur. Mesaj gönderildiğinde yerel bir hook uygun birkaç
 skill'i bulup bağlama ekler, model de gerekeni okur.
 
-**Proje araştırma aşamasında ve henüz kurulabilir bir sürüm yok.** İlk sorumuz şuydu: Model, kendisine önerilen
+**Proje araştırma aşamasında; henüz yayımlanmış bir sürüm ve Claude Code hook'u yok.** İlk sorumuz şuydu: Model, kendisine önerilen
 skill'i gerçekten kullanıyor mu?
 
 - 3.000 skill'lik katalogda doğru skill, öneriyle 30 istekten 25'inde, önerisiz yerel listeyle 6'sında yüklendi.
   Deneyden önce yazılan ölçütlere göre karar: **devam**.
 - Bu bir **üst sınır**: Öneriler elle doğru verildi, isteklerin yarısı bilerek zor seçildi. Ölçülen şey skill'in
   yüklenmesi, cevabın kalitesi değil. Deney tek modelle ve 1M token'lık bağlam penceresiyle yapıldı.
-- Gerçek yönlendiricinin doğru skill'i ne sıklıkla önereceği **henüz ölçülmedi**.
+- Gerçek yönlendirici aynı 30 istekte doğru skill'i ilk üçe yalnızca **6 kez** koyabildi (önceden kabul edilen
+  eşdeğerlerle 7), Türkçe 15 istekte ise hiç koyamadı (eşdeğerlerle 1). Skill gövdesini de aramak bunu deneyde
+  eşdeğerlerle **13**'e çıkardı; bu değişiklik yönlendiriciye henüz eklenmedi.
 - Yerel servisteki arama hesabı p95 4,7 ms, Node istemcisiyle hook'un tamamı p95 63 ms sürüyor (tek bir Windows
   bilgisayarda ölçüldü).
 

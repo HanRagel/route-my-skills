@@ -1,0 +1,171 @@
+{
+ "max_relative_score_error_vs_bm25f": 2.0100023699214313e-07,
+ "report": {
+  "body_once": {
+   "train_2000": {
+    "recall@1": 47.63,
+    "recall@3": 61.98,
+    "recall@5": 66.34,
+    "recall@10": 70.7,
+    "recall@20": 74.35,
+    "mrr": 86.68,
+    "latency_ms_p50": 0.3,
+    "latency_ms_p95": 0.4
+   },
+   "short_en": {
+    "recall@1": 54.0,
+    "recall@3": 67.0,
+    "recall@5": 72.0,
+    "recall@10": 79.0,
+    "recall@20": 84.0,
+    "mrr": 62.56,
+    "latency_ms_p50": 0.1,
+    "latency_ms_p95": 0.2
+   },
+   "short_tr": {
+    "recall@1": 24.0,
+    "recall@3": 28.0,
+    "recall@5": 33.0,
+    "recall@10": 40.0,
+    "recall@20": 42.0,
+    "mrr": 28.29,
+    "latency_ms_p50": 0.1,
+    "latency_ms_p95": 0.1
+   }
+  },
+  "body_once_turkish_if_detected": {
+   "train_2000": {
+    "recall@1": 47.63,
+    "recall@3": 61.98,
+    "recall@5": 66.34,
+    "recall@10": 70.7,
+    "recall@20": 74.35,
+    "mrr": 86.68,
+    "latency_ms_p50": 0.4,
+    "latency_ms_p95": 0.6,
+    "diff_vs_body_once_95ci": {
+     "recall@1": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "recall@3": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "recall@5": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "recall@10": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "recall@20": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mrr": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "short_en": {
+    "recall@1": 54.0,
+    "recall@3": 67.0,
+    "recall@5": 72.0,
+    "recall@10": 79.0,
+    "recall@20": 84.0,
+    "mrr": 62.56,
+    "latency_ms_p50": 0.2,
+    "latency_ms_p95": 0.2,
+    "diff_vs_body_once_95ci": {
+     "recall@1": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "recall@3": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "recall@5": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "recall@10": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "recall@20": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mrr": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "short_tr": {
+    "recall@1": 23.0,
+    "recall@3": 36.0,
+    "recall@5": 40.0,
+    "recall@10": 44.0,
+    "recall@20": 50.0,
+    "mrr": 31.47,
+    "latency_ms_p50": 0.2,
+    "latency_ms_p95": 0.2,
+    "diff_vs_body_once_95ci": {
+     "recall@1": [
+      -1.0,
+      -8.0,
+      6.0
+     ],
+     "recall@3": [
+      8.0,
+      0.0,
+      16.0
+     ],
+     "recall@5": [
+      7.0,
+      0.0,
+      14.0
+     ],
+     "recall@10": [
+      4.0,
+      -4.0,
+      12.0
+     ],
+     "recall@20": [
+      8.0,
+      0.0,
+      16.0
+     ],
+     "mrr": [
+      3.18,
+      -2.54,
+      9.22
+     ]
+    }
+   }
+  }
+ },
+ "detected_as_turkish": {
+  "train_2000": 0,
+  "short_en": 0,
+  "short_tr": 100
+ },
+ "adopt_turkish_if_detected": false
+}

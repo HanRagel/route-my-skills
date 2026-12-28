@@ -411,3 +411,51 @@ benimseme değil, getirme.**
 `[embeddings]` ek grubunda; temel sürüm yalnızca stdlib.
 
 **Sonraki adım:** PR gözden geçirilecek. Türkçe getirme açığı ve gövde indeksleme deneyi sonraki aşamanın konusu.
+
+## 2026-12-28 — Oturum 13 (bulut, gece): PR 4 birleşti, getirme deneyleri
+
+- PR 4 (`phase1-mvp`) Linux ve Windows CI'ı yeşilken `main`'e birleştirildi. Kapı tablosu düzeltildi: BM25F hedefi
+  30'da 6, hedef ya da ikizini 30'da 7 kez ilk 3'e koyuyor. Windows'ta yönlendirilmiş çıktının eski kod sayfasında
+  çökmesi de düzeltildi.
+- Kurallar gerçek veri görülmeden sabitlendi (`experiments/phase2/fields.py` başlığı): ayar 1.000 ayrı train isteğinde;
+  rapor Aşama 1'in 2.000 isteğinde ve kısa TR/EN setinde; R@5 farkının %95 aralığı en az bir rapor setinde sıfırın
+  üstündeyse ve hiçbirinde altında değilse değişiklik kabul. Eval havuzuna dokunulmadı, `claude -p` çağrısı yok.
+- Çeviri: `Helsinki-NLP/opus-tatoeba-en-tr` (Apache-2.0, revizyon `7178cf6`), CTranslate2 int8, 4 çekirdekte 10.123 skill
+  4 dakika. Model makine çevirisi kalitesinde; bazı teknik terimler yanlış ("prompt" → "hızlı").
+
+**Önceden planlanan deneyler, R@5 ve BM25F'e göre eşleştirilmiş fark (%95 GA)** (`results/fields_run.json`)
+
+| Yöntem | train 2.000 | kısa EN | kısa TR | Karar |
+|---|---|---|---|---|
+| BM25F | 48,16 | 49 | 18 | |
+| istekte her kelimeyi bir kez say | 49,28; +1,12 [0,36; 1,93] | 49; 0 | 19; +1 [0; 3] | eklenir |
+| tam gövde alanı, ağırlık 0,1 | 65,43; **+17,27** [15,78; 18,79] | 72; **+23** [15; 31] | 32; **+14** [6; 22] | eklenir |
+| Türkçe çeviri alanı, her istekte | 36,30; **−11,86** [−13,18; −10,53] | 41; −8 [−15; −2] | 30; +12 [5; 19] | eklenmez |
+| gövde + bir kez say | 66,34; +18,18 [16,68; 19,68] | 72; +23 [15; 31] | 33; +15 [7; 23] | |
+
+- Kod ve veri satırlarını silme kuralı ayar setinde hiçbir şey değiştirmedi (49,88'e 49,88), elendi.
+- Gövde + bir kez say ile R@10 / R@20: train 70,70 / 74,35, kısa EN 79 / 84, kısa TR 40 / 42. Tek satırlık (80 karakter
+  açıklama) 10 aday yaklaşık 246, 20 aday 492 token (karakter/4 tahmini); ikisi de 600'lük bütçeye sığıyor.
+- **Yanlılık:** SkillRet istekleri gövdeden üretildi, kısa set de onlardan yazıldı. Gövdenin kazancı bu setlerde
+  büyük olasılıkla şişkin.
+- **Hız:** gövde alanı saf Python'da p95 351 ms. Terim ağırlıkları önceden hesaplanıp numpy ile toplanınca p95 0,4 ms;
+  skorlar 2×10⁻⁷ göreli hatayla aynı. İstek işleme ve puanlama süresidir, süreç başlatma dahil değil.
+
+**Sonuçları gördükten sonra tasarlanan ek deneme** (`results/followup_run.json`; kanıt değeri daha düşük)
+- Türkçe alan yalnızca Türkçe görünen isteklerde arandı. Dil kuralı 100 Türkçe isteğin 100'ünü tanıdı, 2.100 İngilizce
+  isteğin hiçbirini Türkçe sanmadı, yani İngilizce sonuçlar değişmedi.
+- Kısa TR R@5: 33'ten 40'a, +7 [0; 14]. Önceden yazılan "aralık sıfırın üstünde" koşulu sağlanmadı: **eklenmedi**,
+  daha büyük bir Türkçe setle yeniden denenmeli.
+
+**Kapının 30 isteği, son ayarla bir kez** (`results/gate_final.json`; hedef / hedef ya da kabul edilen ikiz)
+
+| Yöntem | EN ilk 3 | TR ilk 3 | Toplam ilk 3 | Toplam ilk 10 | Toplam ilk 20 |
+|---|---|---|---|---|---|
+| BM25F | 6 / 6 | 0 / 1 | 6 / 7 | 8 / 9 | 11 / 14 |
+| gövde + bir kez say | 7 / 10 | 2 / 3 | 9 / 13 | 14 / 16 | 19 / 20 |
+
+Kazanç var ama gerçek yönlendirici hâlâ isteklerin yarısından fazlasında doğru skill'i ilk 3'e koyamıyor. Kabul edilen
+değişiklikler yalnızca deney kodunda; `src/` değişmedi.
+
+**Sonraki adım (kullanıcı kararı):** gövde alanını, bir kez saymayı ve numpy ile hızlı aramayı yönlendiriciye eklemek.
+Sonra daha büyük bir Türkçe setle Türkçe alanı ve ilk 10 adayla modelin doğru skill'i seçip seçmediğini ölçmek.
