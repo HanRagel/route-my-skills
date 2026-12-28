@@ -155,6 +155,7 @@ skills, Python 3.10 from the Microsoft Store, 200 runs each.
 Our limit for this version is 200 ms at p95. Most of the time is the start of Python, and a rough test with Python from
 python.org took about half as long. A suggestion adds about 300 tokens to a message (p95 315, estimated as
 characters / 4).
+These times are from before a small change to how the hook is started; they will be measured again on the same laptop.
 
 Data: [short requests](experiments/phase3/results/hook_windows.json) ·
 [long paste](experiments/phase3/results/hook_windows_long.json) ·
@@ -183,9 +184,9 @@ rms uninstall --project path/to/a/project
 ```
 
 - **What it changes:** one entry in the project's `.claude/settings.local.json` (or `~/.claude/settings.json` with
-  `--user`). The file is backed up next to itself first, and other settings are kept. The entry holds paths of your
-  computer, so do not commit it.
-- **What it never does:** block a message. On an error, a missing index, or after 2 seconds, it adds nothing.
+  `--user`). The old file is first copied to `settings-backups` next to the index, and other settings are kept. The entry
+  holds paths of your computer, so do not commit it.
+- **What it never does:** block a message. On an error, a missing index or package, or after 2 seconds, it adds nothing.
 - **When it stays silent:** empty messages, messages that start with `/`, reports of background tasks, and messages made
   only of words from a short English and Turkish list, such as "ok, continue". Other short messages are searched.
 - **Reading library skills:** Claude Code may ask before it reads files outside the project. The installer does not
@@ -195,12 +196,16 @@ rms uninstall --project path/to/a/project
 - **Without folders,** `rms index` reads the folders Claude Code uses, including skills synced from claude.ai. Skills
   with `disable-model-invocation: true` are left out.
 
+**When it is not worth it:** with a small set of skills, Claude Code already lists them all to the model, so the hook mostly
+adds tokens. It is meant for libraries too large for that list.
+
 **Known limits:** scheduled tasks and messages from other sessions also trigger the hook, and the documented input does
 not mark them, so they get suggestions too. The hook does not remember what it suggested earlier in a session. In a first
 live session with five different messages, the suggestions reached the model, but it opened none of the suggested
 skills, even where the first one fitted. In a small follow-up (12 requests, 24 calls, too few to prove anything), it
 opened the right skill in 8 of 8 requests that depended on house rules, and no wrong skill, with either of two wordings
-of the suggestion ([design and result](docs/PLAN.md), section 4.9, in Turkish).
+of the suggestion. That is not a success rate: requests were chosen so that the right skill was already in the list, and
+most of them named its special format ([design and result](docs/PLAN.md), section 4.9, in Turkish).
 
 ## Related work
 

@@ -79,7 +79,7 @@ def cmd_install(args):
 def cmd_uninstall(args):
     path = install.settings_path(args.project)
     try:
-        changed, backup = install.uninstall(path)
+        changed, backup = install.uninstall(path, args.index)
     except install.SettingsError as e:
         print(e, file=sys.stderr)
         return 2

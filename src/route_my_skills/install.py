@@ -7,6 +7,11 @@ import time
 from pathlib import Path
 
 ENTRY = Path(__file__).resolve().with_name("_hook_entry.py")
+# One line without quotes, so that it is passed unchanged on every system. If the package was moved or deleted, or another
+# branch is checked out, it exits with 0; `python <missing file>` would exit with 2, which blocks every message.
+BOOT = ("import os,sys;p=sys.argv[1];os.path.isfile(p) or os._exit(0);"
+        "sys.path.insert(0,os.path.dirname(os.path.dirname(p)));"
+        "from route_my_skills._hook_entry import run;run(sys.argv[2:])")
 EVENT = "UserPromptSubmit"
 TIMEOUT = 10  # seconds
 
@@ -32,7 +37,7 @@ def is_store_python(exe):
 
 
 def handler(index, log=None, python=None):
-    args = ["-I", "-S", str(ENTRY), str(Path(index).resolve())]
+    args = ["-I", "-S", "-c", BOOT, str(ENTRY), str(Path(index).resolve())]
     return {"type": "command", "command": str(python or hook_python()),
             "args": args + ([str(Path(log).resolve())] if log else []), "timeout": TIMEOUT}
 
@@ -76,36 +81,51 @@ def _without_ours(data):
     return data
 
 
-def _write(path, data):
-    """Back up, then replace the file in one step. Returns the backup path, or None if there was no file."""
+def _write(path, data, backup_dir):
+    """Back up, then replace the file in one step. Returns the backup path, or None if there was no file.
+
+    Settings can hold keys, so the backup stays out of the project, where it could be committed, and both files keep
+    the permissions of the old one."""
     path = path.resolve()  # keep a symlinked settings file a symlink
     path.parent.mkdir(parents=True, exist_ok=True)
     backup = None
-    if path.is_file():
+    exists = path.is_file()
+    if exists:
+        backup_dir = Path(backup_dir)
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        name = f"{path.parent.parent.name}-{path.name}"
         stamp, n = time.strftime("%Y%m%d-%H%M%S"), 0
         while backup is None or backup.exists():
-            backup = path.with_name(f"{path.name}.rms-backup-{stamp}" + (f"-{n}" if n else ""))
+            backup = backup_dir / (f"{name}.rms-backup-{stamp}" + (f"-{n}" if n else ""))
             n += 1
         shutil.copy2(path, backup)
     tmp = path.with_name(path.name + ".rms-tmp")
+    tmp.unlink(missing_ok=True)
+    tmp.touch(0o600 if exists else 0o666)
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if exists:
+        shutil.copymode(path, tmp)
     os.replace(tmp, path)
     return backup
 
 
+def _backup_dir(index):
+    return Path(index).resolve().parent / "settings-backups"
+
+
 def install(path, index, log=None, python=None):
-    """Returns (changed, backup path or None). Installing again replaces our entry."""
+    """Returns (changed, backup path or None). Installing again replaces our entry. Backups go next to the index."""
     path, old = Path(path), _read(Path(path))
     new = _without_ours(old)
     new.setdefault("hooks", {}).setdefault(EVENT, []).append({"hooks": [handler(index, log, python)]})
     if new == old:
         return False, None
-    return True, _write(path, new)
+    return True, _write(path, new, _backup_dir(index))
 
 
-def uninstall(path):
+def uninstall(path, index):
     path, old = Path(path), _read(Path(path))
     new = _without_ours(old)
     if new == old:
         return False, None
-    return True, _write(path, new)
+    return True, _write(path, new, _backup_dir(index))

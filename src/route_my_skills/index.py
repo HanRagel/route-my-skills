@@ -117,6 +117,7 @@ class SkillIndex:
         report, best = IndexReport(), {}
         pairs = [(Path(r), "other") if not isinstance(r, tuple) else (Path(r[0]), r[1]) for r in roots]
         for order, (root, level) in enumerate(pairs):
+            root = Path(os.path.abspath(root))  # the hook runs in other folders, so the index needs full paths
             if not root.is_dir():
                 continue
             for md in sorted(root.glob("*/SKILL.md")):

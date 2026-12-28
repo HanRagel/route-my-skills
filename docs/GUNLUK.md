@@ -579,3 +579,15 @@ gerçek yönlendirici önerileriyle karşılaştırmak (`claude -p` gerektirir, 
 - Library okuma izni ve önerinin tam bir kez ulaşması 24 çağrıda da doğrulandı (skill'ler 16 çağrıda okundu).
 
 **Sonraki adım (kullanıcı kararı):** metinle uğraşmayı bırakıp getirmeye dönmek (Türkçe istekler ve hedefin ilk 5'e girmesi) öneriliyor.
+
+## 2026-12-28 — Oturum 16 (bulut): PR 7 incelemesi ve düzeltmeler
+
+- PR 7 açıldı, kod incelendi. Kullanıcı onayıyla beş düzeltme yapıldı; `claude -p` çağrısı yok.
+- **Mesaj engelleme:** `_hook_entry.py` yoksa (depo taşınmış, başka dal açık, paket silinmiş) Python 2 koduyla çıkıyordu; bu kod
+  mesajı engeller. Girdi artık dosyayı önce denetleyen bir `python -c` satırı. Eski girdiler `rms install` ile yenilenir.
+- `rms index` göreli klasörü artık tam yola çeviriyor; önceden model başka projeden `SKILL.md` dosyasını bulamazdı.
+- Ayar yedekleri indeksin yanındaki `settings-backups` klasörüne gidiyor; ayar dosyasının izinleri korunuyor.
+- README: 8/8 sonucunun başarı oranı olmadığı ve az sayıda skill'de hook'un gerekmediği yazıldı.
+- **Ölçülecek:** yeni başlatma satırıyla Windows süresi. README ve PLAN'daki 163 / 179 ms eski başlatmayla ölçüldü.
+
+**Sonraki adım:** Windows'ta hook'u yeniden kurup `measure_hook.py` ile süreyi ölçmek; sonra birleştirme (kullanıcı onayıyla).

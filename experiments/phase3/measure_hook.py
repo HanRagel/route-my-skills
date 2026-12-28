@@ -47,7 +47,7 @@ def main():
         t = time.perf_counter()
         subprocess.run([cmd[0], "-I", "-S", "-c", "pass"], capture_output=True)
         bare.append(1000 * (time.perf_counter() - t))
-    res = {"platform": platform.platform(), "store_python": "windowsapps" in cmd[0].lower(), "log": len(cmd) > 5,
+    res = {"platform": platform.platform(), "store_python": "windowsapps" in cmd[0].lower(), "log": cmd[-1].endswith(".jsonl"),
            "runs": runs, "message_chars": spread([len(t) for t in texts], 0), "hook_ms": spread(ms[WARMUP:], 1), "bare_python_start_ms": spread(bare[WARMUP:], 1),
            "silent": silent, "suggestion_chars": spread(chars, 0),
            "suggestion_tokens_estimate": spread([c / 4 for c in chars], 0)}

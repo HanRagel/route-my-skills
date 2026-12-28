@@ -7,7 +7,9 @@ import pytest
 
 from route_my_skills import hook
 from route_my_skills.index import SkillIndex, default_roots
-from route_my_skills.install import ENTRY
+from route_my_skills.install import BOOT, ENTRY
+
+HOOK = [sys.executable, "-I", "-S", "-c", BOOT, str(ENTRY)]  # as `rms install` writes it
 
 
 def make_skill(root, name, description, extra=""):
@@ -33,7 +35,7 @@ def index(tmp_path):
 def run(stdin, *args):
     if not isinstance(stdin, bytes):
         stdin = json.dumps({"hook_event_name": "UserPromptSubmit", "prompt": stdin}).encode()
-    p = subprocess.run([sys.executable, "-I", "-S", str(ENTRY), *map(str, args)], input=stdin, capture_output=True)
+    p = subprocess.run([*HOOK, *map(str, args)], input=stdin, capture_output=True)
     assert p.returncode == 0 and p.stderr == b""
     return p.stdout
 
@@ -92,8 +94,27 @@ def test_missing_old_or_broken_index_is_silent(index, tmp_path):
     assert run("merge pdf") == b""
 
 
+def test_missing_package_does_not_block(index, tmp_path):
+    """Python ends with exit code 2 for a missing start file, and Claude Code blocks the message on that code."""
+    p = subprocess.run([*HOOK[:-1], str(tmp_path / "gone" / "_hook_entry.py"), str(index)], input=b"{}", capture_output=True)
+    assert (p.returncode, p.stdout, p.stderr) == (0, b"", b"")
+
+
+def test_entries_of_the_first_version_still_run(index):
+    p = subprocess.run([sys.executable, "-I", "-S", str(ENTRY), str(index)], input=b'{"prompt": "merge pdf"}', capture_output=True)
+    assert p.returncode == 0 and "pdf-tools" in context(p.stdout)
+
+
+def test_relative_folders_are_stored_as_full_paths(tmp_path, monkeypatch):
+    make_skill(tmp_path / "lib", "pdf-tools", "Merge PDF files")
+    monkeypatch.chdir(tmp_path)
+    idx, _ = SkillIndex.build(["lib"])
+    assert [e["path"] for e in idx.entries] == [str(tmp_path / "lib" / "pdf-tools" / "SKILL.md")]
+    idx.close()
+
+
 def test_deadline_is_silent(index):
-    p = subprocess.Popen([sys.executable, "-I", "-S", str(ENTRY), str(index)], stdin=subprocess.PIPE,
+    p = subprocess.Popen([*HOOK, str(index)], stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     t = time.perf_counter()
     assert p.wait(timeout=hook.DEADLINE + 8) == 0  # stdin stays open, so the hook would wait for ever

@@ -248,6 +248,9 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
 - §3.4 (tekrar önermeme) bu sürümde yok. §3.5'ten yalnızca saf onay/devam mesajı kuralı var: mesajın **bütün** sözcükleri
   küçük ve sabit bir TR+EN listesindeyse (`hook.py`, `GO_ON`) hook boş döner. Mesaj yalnızca kısa olduğu için susturulmaz;
   §3.5'teki "3'ten az içerik kelimesi" ölçütü bilerek uygulanmadı ("pdf oluştur" öneri almalı).
+- **Başlatma (PR 7 incelemesi):** ayar girdisi hook dosyasını doğrudan değil, kısa bir `python -c` satırıyla başlatır (`install.py`,
+  `BOOT`). Neden: dosya yoksa Python 2 koduyla çıkar, Claude Code da `UserPromptSubmit` için bu kodda mesajı engeller.
+- **Ayar yedekleri** projede değil, indeksin yanındaki `settings-backups` klasöründe durur; ayarlarda anahtar olabilir.
 
 ### 4.8 Gerçek oturum denemesi (2026-12-28'de yapıldı)
 **Bu yalnızca bir çalışma denemesidir, isabet ölçümü değildir.** Beş mesajı Claude, yönlendiricinin çıktısına bakarak seçti;

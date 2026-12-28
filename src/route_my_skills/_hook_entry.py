@@ -1,17 +1,23 @@
-"""Start file of the hook: `python -I -S _hook_entry.py <index> [<log>]`. See hook.py.
+"""Start of the hook. The settings entry runs `python -I -S -c <install.BOOT> <this file> <index> [<log>]`.
 
-It is a separate, tiny file because Python compiles the start file on every run, but caches imported modules.
+BOOT checks that this file exists, because `python <missing file>` ends with exit code 2, and Claude Code blocks the
+message on that code. Entries written before that change run this file directly, which still works.
 Nothing here may block the message: every failure ends with exit code 0 and no output.
 """
 import os
 import sys
 
-if __name__ == "__main__":
+
+def run(args):
     try:
-        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from route_my_skills.hook import main
 
-        main(sys.argv[1:])
+        main(args)
     except BaseException:
         pass
     os._exit(0)  # skips the interpreter's shutdown, and anything it could print or raise
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    run(sys.argv[1:])
