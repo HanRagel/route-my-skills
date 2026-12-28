@@ -249,7 +249,7 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
   küçük ve sabit bir TR+EN listesindeyse (`hook.py`, `GO_ON`) hook boş döner. Mesaj yalnızca kısa olduğu için susturulmaz;
   §3.5'teki "3'ten az içerik kelimesi" ölçütü bilerek uygulanmadı ("pdf oluştur" öneri almalı).
 
-### 4.8 Gerçek oturum denemesi (2026-12-28'de hazırlandı, sonucu bekleniyor)
+### 4.8 Gerçek oturum denemesi (2026-12-28'de yapıldı)
 **Bu yalnızca bir çalışma denemesidir, isabet ölçümü değildir.** Beş mesajı Claude, yönlendiricinin çıktısına bakarak seçti;
 bu yüzden buradan doğruluk ya da benimseme oranı çıkarılamaz. Mesajlar kapı deneyinden alınmadı.
 - **Soru:** hook gerçek bir Claude Code oturumunda çalışıyor mu, öneri modele ulaşıyor mu, model `SKILL.md` dosyasını okuyabiliyor mu?
@@ -266,6 +266,15 @@ bu yüzden buradan doğruluk ya da benimseme oranı çıkarılamaz. Mesajlar kap
 
 Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model kendi karar verir, skill okumaması hook'un
 çalışmadığı anlamına gelmez.
+
+**Sonuç** (Opus 5.6, tek oturum, 6 gönderim: 1. mesaj iki kez gönderildi)
+- **Hook çalışıyor:** 6 gönderimin 6'sı günlükte, öneriler beklendiği gibi. Oturum kaydında ilk beş gönderimin
+  önerisi `hook_additional_context` olarak duruyor, yani modele ulaştı; "devam et" için hiçbir şey eklenmedi. Hata yok.
+- **Hiçbir skill yüklenmedi:** model `git-commit` ve `nginx-configuration` dahil hiçbir `SKILL.md` dosyasını okumadı, hiç
+  araç çağırmadı. Library okuma izni bu yüzden gerçek oturumda sınanmadı.
+- Mesaj ile önerinin eklenmesi arası 179–230 ms (2.–5. gönderim, oturum kaydının zaman damgaları; Claude Code'un kendi işi dahil).
+- **Neden okumadığı bilinmiyor.** Olası nedenler, ölçülmedi: görevler modelin skill'siz yapabileceği kadar kolaydı; öneri
+  metni kapıdakinden daha çekingen ("may be wrong", "ignore this list"); model farklı (kapıda Opus 5.5).
 
 ## 5. Yol haritası
 

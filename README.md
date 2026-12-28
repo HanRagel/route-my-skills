@@ -196,8 +196,9 @@ rms uninstall --project path/to/a/project
   with `disable-model-invocation: true` are left out.
 
 **Known limits:** scheduled tasks and messages from other sessions also trigger the hook, and the documented input does
-not mark them, so they get suggestions too. The hook does not remember what it suggested earlier in a session. It was run
-with the documented input format, but not yet inside a live Claude Code session.
+not mark them, so they get suggestions too. The hook does not remember what it suggested earlier in a session. In a first
+live session with five different messages, the suggestions reached the model, but it opened none of the suggested
+skills, even where the first one fitted.
 
 ## Related work
 

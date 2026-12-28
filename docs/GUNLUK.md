@@ -559,3 +559,12 @@ ayrımını iyileştirmek (ör. takip mesajları için §3.5 kuralı).
 - Bu bir çalışma denemesi, isabet ölçümü değil. `claude -p` çağrısı yapılmadı.
 
 **Sonraki adım:** kullanıcı denemeyi elle yapacak; sonra hook günlüğü ve oturum kaydı okunup raporlanacak.
+
+## 2026-12-28 — Oturum 15, devam: gerçek oturum denemesinin sonucu
+
+- Hook gerçek oturumda çalıştı: 6 gönderimin 6'sı günlükte, 5 öneri modele ulaştı, "devam et" boş döndü, hata yok.
+- Model **hiçbir skill yüklemedi** (0 `Read`, 0 araç çağrısı), doğru önerilen iki istekte de. Yanlış önerileri de izlemedi.
+  Çalışma denemesidir, oran çıkarılmaz. Ayrıntı ve olası nedenler PLAN §4.8'de.
+
+**Sonraki adım (kullanıcı kararı):** öneri metninin kapıdaki yalın hâli ile bugünkü çekingen hâlini, aynı isteklerde ve
+gerçek yönlendirici önerileriyle karşılaştırmak (`claude -p` gerektirir, çağrı sayısı ayrıca onaylanır).
