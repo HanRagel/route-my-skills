@@ -96,12 +96,13 @@ def summarise(p, arm, jl):
     evs = events(jl)
     init = next((e for e in evs if e.get("subtype") == "init"), {})
     res = next((e for e in evs if e.get("type") == "result"), {})
-    hooks, note = 0, 0
+    hooks, note, delivered = 0, 0, 0
     for e in evs:  # --include-hook-events
         if e.get("subtype") == "hook_response":
             text = json.dumps(e, ensure_ascii=False)
             hooks += "route-my-skills:" in text
             note += "search_skills tool can search again" in text
+            delivered += "route-my-skills:" in text or "search_skills tool can search again" in text
     results = {b.get("tool_use_id"): b for b in blocks(evs, "tool_result")}
     refused = {i for i, b in results.items() if is_error(b) and "permission" in plain_text(b.get("content"))}
     searches, opened, failed, other, denied = [], [], [], [], 0
@@ -130,7 +131,7 @@ def summarise(p, arm, jl):
     suggested = list(suggested)
     usage = res.get("usage") or {}
     return {"id": p["id"], "kind": p["kind"], "arm": arm, "target": p["target"],
-            "suggestions_delivered": hooks, "note_delivered": note, "suggested": suggested,
+            "hook_outputs": delivered, "suggestions_delivered": hooks, "note_delivered": note, "suggested": suggested,
             "target_in_suggestions": rank(suggested, p["target"], p["accepted"]),
             "tool_calls": len(searches), "searches": searches,
             "opened": opened, "correct": p["target"] in opened if p["target"] else None,
@@ -176,9 +177,10 @@ def run(work, out, n):
         print(f"{time.perf_counter() - t:.0f}s total ${spent + row['cost_usd']:.2f}",
               json.dumps({k: v for k, v in row.items() if k not in ("suggested",)}, ensure_ascii=False), flush=True)
         # The hook is allowed to stay silent in the plain arm when the index has no candidate for the request; in the
-        # tool arm the note always goes out, so there the output must arrive exactly once. Permission refusals outside
+        # tool arm the note always goes out, so there the hook's output must arrive exactly once (with or without a
+        # candidate list). Permission refusals outside
         # the library are intended and do not stop the run (as in 4.9, deviation 1).
-        too_quiet = row["suggestions_delivered"] > 1 or (row["suggestions_delivered"] == 0 and arm == "tool")
+        too_quiet = row["hook_outputs"] > 1 or (row["hook_outputs"] == 0 and arm == "tool")
         if too_quiet or row["library_reads_denied"] or row["failed_loads"] or row["is_error"]:
             print("stopped: the setup needs a look (delivery, library permission, load or call error)")
             return
