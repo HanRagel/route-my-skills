@@ -9,7 +9,8 @@
 
 > [!IMPORTANT]
 > This is an experiment, not a finished product, and there is no packaged release. You can install it from source and
-> try it. It still misses the right skill often, above all for Turkish requests, and it also makes suggestions for
+> try it. **In our first test, it did not make Claude's answers measurably better**
+> ([result](#1-are-the-answers-better)). It still misses the right skill often, above all for Turkish requests, and it also makes suggestions for
 > messages that need no skill.
 
 ## What it does
@@ -95,11 +96,33 @@ The index covers the name, description and full text of each skill, and ranks th
 
 ## Results
 
-The first three experiments below had their decision rules committed before the runs, and changes to the setup are
+The first four experiments below had their decision rules committed before the runs, and changes to the setup are
 recorded in [`docs/PLAN.md`](docs/PLAN.md) (Turkish). **Read them as early signals:** the sets are small, Claude wrote most
-of the requests, and "opened" means that the skill was loaded, not that the answer was better.
+of the requests, and in experiments 2 to 4 we measured which skill was found or opened, not how good the answer was.
 
-### 1. Does Claude use a correct suggestion?
+### 1. Are the answers better?
+
+**We could not show that they are.** 26 requests, each answered once with the router and once without, Opus 5.6. A blind
+scorer, also Opus 5.6, compared each pair twice with the order swapped; a win needed the same choice both times.
+
+| Better answer | With the router | Without | Tie |
+|---|---|---|---|
+| A skill in the library fits the request (20) | 8 | 7 | 5 |
+| No skill needed (6) | 1 | 4 | 1 |
+
+- **Where a skill fits, the result is unclear** (sign test p = 1.0). Opening a skill did not lead to more wins either: 6 won,
+  6 lost and 3 tied. With 20 pairs, only a large difference, roughly 15 to 5, could have shown up.
+- **Where no skill is needed, there is a sign of harm** by the rule we set in advance (at least 3 more wins without the
+  router). According to the scorer, the router's answers tended to add things nobody asked for.
+- **It cost more:** 76% more input tokens over all 26 requests.
+- **"Without" means Claude with no skill library at all.** The test does not say whether the router is better or worse
+  than installing the same 3,000 skills in the normal way.
+- The score is one model's preference, not the satisfaction of real users.
+
+Data: [quality trial](experiments/phase4/results/quality.json) · design and details in [`docs/PLAN.md`](docs/PLAN.md),
+section 4.13 (Turkish)
+
+### 2. Does Claude use a correct suggestion?
 
 **Yes, far more often than without the hook.** 30 requests, 3,000 skills, Opus 5.5:
 
@@ -117,7 +140,7 @@ Data: [decision](experiments/phase0/results/gate_decision_look1.json) ·
 [no hook](experiments/phase0/results/gate_A_summary.json) · [with suggestions](experiments/phase0/results/gate_C_summary.json) ·
 [probe](experiments/phase0/results/scale_summary.json) · [real search](experiments/phase2/results/gate_final.json)
 
-### 2. Do English keywords help with Turkish requests?
+### 3. Do English keywords help with Turkish requests?
 
 **Yes, in this test.** 100 short requests, 10,123 skills:
 
@@ -131,7 +154,7 @@ The Turkish requests were translated from English, so real ones may be harder.
 
 Data: [keyword trial](experiments/phase3/results/keywords.json)
 
-### 3. Does Claude call the search tool when it should?
+### 4. Does Claude call the search tool when it should?
 
 **Mostly, in a small trial.** 16 Turkish requests, one run each, Opus 5.6:
 
@@ -147,7 +170,7 @@ tool used about 33% more input tokens.
 
 Data: [live trial](experiments/phase3/results/live.json)
 
-### 4. How good and how fast is the search?
+### 5. How good and how fast is the search?
 
 | Test | Result |
 |---|---|
@@ -167,7 +190,9 @@ Data: [search](experiments/phase3/results/check_router.json) · [hook timing](ex
 - **It cannot tell when no skill is needed.** None of the four score thresholds we tried was reliable
   ([data](experiments/phase3/results/threshold.json)), so most messages get suggestions. The text tells Claude that
   the list may be wrong and can be ignored.
-- **Answer quality has not been measured,** and neither have token savings over a whole session.
+- **No measured gain in answer quality,** and a sign of harm when no skill is needed ([result](#1-are-the-answers-better)).
+- **It has not been shown to save tokens.** The library setup removes the long skill list, but token use over a whole
+  session has not been measured.
 - **A good suggestion can be ignored.** In a first live session, Claude opened none of the suggested skills, even
   where one fitted. A [later comparison](experiments/phase3/results/wording.json) of two wordings found no difference.
 - **Skills loaded this way lose some features,** because Claude reads the file instead of invoking the skill. Examples
@@ -186,8 +211,8 @@ Data: [search](experiments/phase3/results/check_router.json) · [hook timing](ex
 | 4. `search_skills` tool | First version works; experimental, off by default |
 | 5. Packaged release | Planned |
 
-Open questions include answer quality, token use over a whole session, and a direct comparison with meta-router and
-SkillRoute. The full plan is in [`docs/PLAN.md`](docs/PLAN.md) (Turkish).
+Open questions include how to avoid harm when no skill is needed, answer quality compared with the same skills installed
+normally, token use over a whole session, and a direct comparison with meta-router and SkillRoute. The full plan is in [`docs/PLAN.md`](docs/PLAN.md) (Turkish).
 
 ## Related work
 
@@ -232,12 +257,14 @@ büyük olasılıkla ihtiyacın yok: Claude Code onları zaten listeler, hook is
 
 | Soru | Sonuç |
 |---|---|
+| Cevaplar daha iyi oluyor mu? | **Gösteremedik.** Uygun bir skill'in olduğu 20 istekte araçla 8, araçsız 7 cevap daha iyi bulundu, 5'i eşit. Skill gerekmeyen 6 istekte araçsız cevaplar 4'e 1 öndeydi; bu bir zarar işareti. Araç %76 daha fazla girdi token'ı harcadı. |
 | Claude doğru öneriyi kullanıyor mu? | Doğru skill 30 istekten 25'inde açıldı, hook olmadan 6'sında. Öneriler elle doğru verildiği için bu bir üst sınır. |
 | İngilizce anahtar kelimeler Türkçe isteklere yardım ediyor mu? | Doğru skill 100 istekten 74'ünde ilk beşe girdi, Türkçe metinle 33'ünde. |
 | Claude, `search_skills` aracını gerektiğinde çağırıyor mu? | Hook'un kaçırdığı 8 istekte aracı 6 kez çağırdı. Doğru skill ya da eşdeğeri araçla 7, araçsız 2 istekte açıldı. Diğer 8 istekte gereksiz çağrı olmadı. |
 | Hook ne kadar sürüyor? | 3.000 skill'de p95 155 ms (tek bir Windows bilgisayarda). |
 
-**Sınırlar:** Denemeler küçük ve isteklerin çoğunu Claude yazdı. Ölçülen şey skill'in açılması, cevabın kalitesi değil.
+**Sınırlar:** Denemeler küçük, isteklerin çoğunu ve cevap puanlarını Claude yazdı. Cevap kalitesi, hiç skill kütüphanesi
+olmayan Claude ile karşılaştırıldı; aynı 3.000 skill'i normal yolla kurmaktan iyi mi kötü mü olduğu bilinmiyor.
 Hook, skill gerekmeyen mesajları ayırt edemiyor ve onlara da öneri ekleyebiliyor. `search_skills` aracı varsayılan olarak
 kapalı, `rms install --search` ile açılıyor.
 
