@@ -666,3 +666,16 @@ küçük bir canlı deneme.
 
 **Sonraki adım (kullanıcı kararı):** aracı belgelemek ve varsayılan olarak açmanın koşullarını tartışmak; a7 gibi
 durumlar için aynı ailedeki skill'leri ayırt eden bir iyileştirme.
+
+## 2026-12-28 — Oturum 21 (bulut): benzer skill'ler arasından seçim
+
+- `experiments/phase5/siblings.py`: kural doğrulamadan önce commit'lendi (`ef4c2a8`). Ayrıntı PLAN §4.13'te.
+- **Kabul edildi:** yeni BM25F ağırlıkları (gövde 0,2, b 1,0, k1 0,8). Ayrılmış isteklerde kalabalık hedefler R@5 88,8 → 92,3,
+  8 kelimeye kısaltılmış hâlinde 40,5 → 49,6. Kapının 30 isteğinde ilk 5 değişmedi (15), ilk 3 13'ten 10'a düştü.
+- **Elendi:** ikizleri tek satırda toplama, yerel IDF, hafif ek atma. a7 (Tailwind) hâlâ bulunamıyor.
+- **Bulgu:** SkillRet'in çok hedefli isteklerinde ilgisiz etiketler var; arama tek hedefli isteklerle ölçülmeli.
+- Aşama 1 ve 2 betiklerinde k1 1,2'ye sabitlendi, böylece eski sayılar yeniden üretilebilir. Aşama 3 betikleri gönderilen
+  ağırlıkları kullanır; eski sonuçları kendi commit'lerinde üretilir. PLAN'daki "5. Yol haritası" başlığı geri kondu.
+- 119 test geçti. `claude -p` çağrısı yok.
+
+**Sonraki adım:** birleştirme (kullanıcı onayıyla), ardından Windows'ta `git pull`, `rms index` ve hook süresi ölçümü.
