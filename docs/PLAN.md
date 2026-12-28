@@ -305,6 +305,22 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   fazla açarsa yalın metin seçilir. Değilse sonuç "belirsiz". İki kol da 8'de 3 ya da daha az kalırsa sıradaki deneme
   olarak aynı istekler yalın metinle Opus 5.5'te önerilir, ama çalıştırılmaz.
 
+**Sonuç** (`experiments/phase3/results/wording.json`; 24 çağrı, 1,59 dolar, tekrar ve teknik hata yok)
+
+| | çekingen | yalın |
+|---|---|---|
+| doğru skill açıldı (8 istek) | 8 | 8 |
+| yanlış skill açıldı (12 istek) | 0 | 0 |
+
+- **Karar: belirsiz.** Fark 0, kural en az 3 istiyordu. Bugünkü çekingen metin değişmeden kalır; Opus 5.5 denemesinin koşulu
+  (iki kol da en çok 3) oluşmadı.
+- **Tavan etkisi:** iki kol da 8/8 olduğundan bu set metinleri ayırt edemez. "İki metin eşdeğer" sonucu çıkmaz.
+- **Gösterdiği:** çekingen metin, modelin gerekli skill'i açmasına engel değil. §4.8'de skill açılmamasını tek başına metin ya da
+  Opus 5.6 açıklamıyor; görevlerin skill'siz yapılabilir olması daha olası görünüyor, ama iki deneme arasında oturum türü,
+  araçlar ve yüklü skill listesi de farklıydı.
+- **Sınırlar:** istekler özel biçimin adını açıkça söylüyor (Locque, VibeFlow, OCTAVE…); bu, skill açmayı kolaylaştırır. Yanlış
+  adaylar da konuyla çok ilgisizdi. Kol başına tek çalıştırma. Kaba bir işaret, kanıt değil.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |

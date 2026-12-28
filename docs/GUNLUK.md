@@ -568,3 +568,14 @@ ayrımını iyileştirmek (ör. takip mesajları için §3.5 kuralı).
 
 **Sonraki adım (kullanıcı kararı):** öneri metninin kapıdaki yalın hâli ile bugünkü çekingen hâlini, aynı isteklerde ve
 gerçek yönlendirici önerileriyle karşılaştırmak (`claude -p` gerektirir, çağrı sayısı ayrıca onaylanır).
+
+## 2026-12-28 — Oturum 15, devam: öneri metni karşılaştırması
+
+- Ön kayıt PLAN §4.9'da, çağrılardan önce commit'lendi (`febdff7`). 12 yeni istek × 2 metin, Opus 5.6, **24 `claude -p` çağrısı,
+  1,59 dolar** (sınır 24 çağrı, 4 dolar).
+- **Sonuç: belirsiz.** Doğru skill iki metinde de 8/8 açıldı, yanlış skill iki metinde de 0/12. Tavan etkisi: bu set metinleri ayırt
+  edemiyor. Bugünkü çekingen metin kalıyor.
+- Sapma 1: betik ilk çağrıda library dışındaki aramaların reddini hata sayıp durdu; koşul library okumasına daraltıldı.
+- Library okuma izni ve önerinin tam bir kez ulaşması 24 çağrıda da doğrulandı (skill'ler 16 çağrıda okundu).
+
+**Sonraki adım (kullanıcı kararı):** metinle uğraşmayı bırakıp getirmeye dönmek (Türkçe istekler ve hedefin ilk 5'e girmesi) öneriliyor.

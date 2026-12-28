@@ -198,7 +198,9 @@ rms uninstall --project path/to/a/project
 **Known limits:** scheduled tasks and messages from other sessions also trigger the hook, and the documented input does
 not mark them, so they get suggestions too. The hook does not remember what it suggested earlier in a session. In a first
 live session with five different messages, the suggestions reached the model, but it opened none of the suggested
-skills, even where the first one fitted.
+skills, even where the first one fitted. In a small follow-up (12 requests, 24 calls, too few to prove anything), it
+opened the right skill in 8 of 8 requests that depended on house rules, and no wrong skill, with either of two wordings
+of the suggestion ([design and result](docs/PLAN.md), section 4.9, in Turkish).
 
 ## Related work
 
