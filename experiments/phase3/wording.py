@@ -89,9 +89,11 @@ def summarise(p, arm, jl):
         if e.get("subtype") == "hook_response" and "route-my-skills:" in json.dumps(e):
             delivered += 1
     failed = {b.get("tool_use_id"): bool(b.get("is_error")) for b in blocks(evs, "tool_result")}
-    opened, errors, other = [], [], []
+    refused = {b.get("tool_use_id") for b in blocks(evs, "tool_result") if b.get("is_error") and "permission" in str(b.get("content"))}
+    opened, errors, other, library_denied = [], [], [], 0
     for b in blocks(evs, "tool_use"):
         path = str(b["input"].get("file_path", "")).replace("\\", "/")
+        library_denied += b["name"] == "Read" and "/library/" in path.lower() and b["id"] in refused
         if b["name"] == "Skill":
             name = str(b["input"].get("skill")).split(":")[-1]
         elif b["name"] == "Read" and re.search(r"/skill\.md$", path, re.I):
@@ -104,6 +106,7 @@ def summarise(p, arm, jl):
     return {"id": p["id"], "lang": p["lang"], "arm": arm, "target": p["target"], "suggestions_delivered": delivered,
             "opened": opened, "correct": p["target"] in opened if p["target"] else None,
             "wrong": sorted({n for n in opened if n not in allowed}), "failed_loads": errors, "other_tools": other,
+            "library_reads_denied": library_denied,
             "permission_denials": len(res.get("permission_denials") or []), "model": init.get("model"),
             "listed_skills": len(init.get("skills") or []), "claude_code": init.get("claude_code_version"),
             "mcp": len(init.get("mcp_servers") or []), "turns": res.get("num_turns"), "is_error": res.get("is_error", True),
@@ -137,7 +140,7 @@ def run(work, out, n):
         stem.with_suffix(".jsonl").write_bytes(stdout)
         row = summarise(p, arm, stem.with_suffix(".jsonl"))
         print(f"{time.perf_counter() - t:.0f}s total ${spent + row['cost_usd']:.2f}", json.dumps(row), flush=True)
-        if row["suggestions_delivered"] != 1 or row["permission_denials"] or row["failed_loads"] or row["is_error"]:
+        if row["suggestions_delivered"] != 1 or row["library_reads_denied"] or row["failed_loads"] or row["is_error"]:
             print("stopped: the setup needs a look (delivery, permission, load or call error)")
             return
 

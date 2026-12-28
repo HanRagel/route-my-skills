@@ -295,6 +295,10 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Düzenek kontrolü:** ilk 2 çağrıdan sonra durulup bakılır: öneri tam bir kez ulaştı mı, library okuması izin aldı mı?
   İki çağrıda da hiç okuma olmazsa izin henüz sınanmamış sayılır; ilk okumada reddedilirse deney durur. Her çağrıda
   teslim, izin, yükleme ya da çağrı hatası olursa betik kendisi durur.
+- **Sapma 1** (1. çağrıdan sonra, 2. çağrıdan önce): betik 1. çağrıda (w1, çekingen) durdu, çünkü her türlü izin reddini
+  hata sayıyordu. Öneri ulaşmış, `locque-authoring` library'den izinle okunmuştu; reddedilen, modelin library **dışında**
+  (`C:\rms-phase0`) yaptığı iki aramaydı. Bu izinler bilerek verilmedi. Betik artık yalnızca library okuması reddedilirse
+  durur. Ölçüm ve karar kuralı değişmedi.
 - **Ölçüm:** *doğru açma* = hedefin `SKILL.md` dosyası `Read` ya da Skill aracıyla hatasız açıldı (8 istek). *Yanlış açma* =
   hedef olmayan herhangi bir skill açıldı (12 istek). w8'de `changelog-root`, hedefin kendi metni ona yönlendirdiği için sayılmaz.
 - **Karar kuralı:** yalın metin doğru skill'i en az 3 istekte daha fazla açar **ve** yanlış skill'i en fazla 1 istekte daha
