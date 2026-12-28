@@ -1,0 +1,15 @@
+{"note": "Written by Claude for the wording comparison (docs/PLAN.md, 4.9), before any call. None is a go/no-go prompt. The targets hold house rules or formats that the request does not spell out; the requests were kept only if the router put the target in its top five. So this says nothing about router accuracy.",
+ "prompts": [
+  {"id": "w1", "lang": "en", "target": "locque-authoring", "text": "Write a small Locque .lq module with a function that doubles a Natural number, and a matching test. Show both files in your answer."},
+  {"id": "w2", "lang": "tr", "target": "vibeflow-issue-template", "text": "VibeFlow projemiz için bir issue dosyası hazırla: kullanıcı profil fotoğrafı yükleyebilsin, en fazla 5 MB, yalnızca JPG ve PNG. Metni cevapta göster."},
+  {"id": "w3", "lang": "en", "target": null, "text": "Write a four-line birthday poem for my grandfather, who loves fishing and old radios."},
+  {"id": "w4", "lang": "tr", "target": "doc-formatter", "text": "Şu README'yi bizim dokümantasyon biçimimize getir (emoji, status bar, version matrix) ve cevapta göster: \"NotTut 1.2.0: komut satırından not tutan araç. Python 3.10+. Kurulum: pip install nottut. Kullanım: nottut ekle 'süt al'. Lisans: MIT.\""},
+  {"id": "w5", "lang": "en", "target": "brand-writing", "text": "Write a short changelog post in Replit's brand voice: Agent can now restore a deleted Database from the last 7 days, from the Workspace. Audience: builders."},
+  {"id": "w6", "lang": "tr", "target": null, "text": "Kapı komşuma, cumartesi akşamı küçük bir parti vereceğimizi haber veren kibar bir not yaz."},
+  {"id": "w7", "lang": "tr", "target": "octave-ultra-mythic", "text": "Şu rol tanımını OCTAVE ultra mythic compression ile sıkıştır: \"Denetçi, kod kalitesinden sorumludur. Asla doğrudan kod yazmaz. Bulduğu sorunları uygulama ekibine iletir. Kapsam yüzde 80'in altındaysa onay vermez.\""},
+  {"id": "w8", "lang": "en", "target": "changelog-pkg", "neutral": ["changelog-root"], "text": "Write the new pkgsrc ChangeLog entry for our qrpc-devel meta package. Last release was 0.4.2; we added rust-bin 1.84.0 as a dependency. Show only the entry text."},
+  {"id": "w9", "lang": "en", "target": null, "text": "Our cat keeps waking us at 5 am. Suggest a simple one-week plan to change that."},
+  {"id": "w10", "lang": "tr", "target": "console-rendering", "text": "Go CLI'ımız console rendering için struct tag kullanıyor. İş listesi için bir struct yaz: ad, durum, süre, isteğe bağlı hata; hata boşsa görünmesin, başlık \"Jobs\" olsun."},
+  {"id": "w11", "lang": "en", "target": "task-add", "text": "Add a task to my daily note log: call the dentist by 2027-01-04. It is 14:30 now. Just show me the line to paste."},
+  {"id": "w12", "lang": "tr", "target": null, "text": "Üniversite mezuniyetinde giymek için bir renk kombini öner: lacivert takım elbisem var, gömlek ve kravat ne olsun?"}
+ ]}

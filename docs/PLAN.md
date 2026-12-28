@@ -276,6 +276,31 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Neden okumadığı bilinmiyor.** Olası nedenler, ölçülmedi: görevler modelin skill'siz yapabileceği kadar kolaydı; öneri
   metni kapıdakinden daha çekingen ("may be wrong", "ignore this list"); model farklı (kapıda Opus 5.5).
 
+### 4.9 Öneri metni karşılaştırması: ön kayıt (2026-12-28, çağrılardan önce yazıldı)
+**Kaba bir işaret arıyoruz, kanıt değil:** 12 istek, kol başına tek çalıştırma, istekleri Claude yazdı.
+- **Soru:** öneri metninin ilk satırı, modelin önerilen skill'i açmasını değiştiriyor mu?
+- **Kollar** (yalnızca ilk satır farklı):
+  - *çekingen* (bugünkü): "route-my-skills: skills from a local library that share words with this message. This is an
+    automatic keyword match and may be wrong. If none fits the request, ignore this list. If one fits, its instructions
+    are in the SKILL.md file at the path shown."
+  - *yalın* (kapıdaki): "route-my-skills: skills matching this message —"
+- **İstekler** (`experiments/phase3/wording_prompts.json`): 8'inde doğru skill adaylar arasında (4 EN, 4 TR), 4'ünde bütün
+  adaylar yanlış (2 EN, 2 TR). Kapı istekleri kullanılmadı. 8 hedef, istekte yazmayan özel bir kural ya da biçim içeriyor.
+  Adaylar gerçek yönlendiricinin ilk 5'i; istekler hedef ilk 5'e girdiği için seçildi, yani **isabet ölçülmüyor**.
+- **Düzenek** (`experiments/phase3/wording.py`): model `claude-opus-5-6`; ayrı proje, ayrı ayar dosyaları; iki kolda aynı
+  aday listesi, sıra, izin (`Read` yalnızca library), araç ve bayraklar (kapıdaki `harness.py`). `proj_hook` kullanılmaz.
+  Aynı isteğin iki kolu art arda çalışır, önce çalışan kol dönüşümlüdür.
+- **Sınırlar:** en fazla 24 çağrı, tekrar yok. Harcanan ile o ana kadarki en pahalı çağrının toplamı 4 doları aşacaksa
+  yeni çağrı yapılmaz.
+- **Düzenek kontrolü:** ilk 2 çağrıdan sonra durulup bakılır: öneri tam bir kez ulaştı mı, library okuması izin aldı mı?
+  İki çağrıda da hiç okuma olmazsa izin henüz sınanmamış sayılır; ilk okumada reddedilirse deney durur. Her çağrıda
+  teslim, izin, yükleme ya da çağrı hatası olursa betik kendisi durur.
+- **Ölçüm:** *doğru açma* = hedefin `SKILL.md` dosyası `Read` ya da Skill aracıyla hatasız açıldı (8 istek). *Yanlış açma* =
+  hedef olmayan herhangi bir skill açıldı (12 istek). w8'de `changelog-root`, hedefin kendi metni ona yönlendirdiği için sayılmaz.
+- **Karar kuralı:** yalın metin doğru skill'i en az 3 istekte daha fazla açar **ve** yanlış skill'i en fazla 1 istekte daha
+  fazla açarsa yalın metin seçilir. Değilse sonuç "belirsiz". İki kol da 8'de 3 ya da daha az kalırsa sıradaki deneme
+  olarak aynı istekler yalın metinle Opus 5.5'te önerilir, ama çalıştırılmaz.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
