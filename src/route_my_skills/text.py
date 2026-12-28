@@ -27,3 +27,19 @@ def _looks_turkish(text):
 
 def tokens(text):
     return [t for t in WORD_RE.findall(normalise(text)) if t not in STOPWORDS]
+
+
+# Words that count as Turkish even without a Turkish letter: the Turkish stop list of experiments/phase0/fields.py,
+# less the words that are also English, plus "bir" and "cok", which are too common in Turkish to leave out. The list is
+# fixed: it was chosen in experiments/phase2/followup.py, which now imports it from here.
+TR_CHARS = frozenset("çğışöüÇĞİŞÖÜ")
+TR_EVIDENCE = frozenset(
+    "ama bana benim bir biz bizim bu cok daha gibi gore icin ile kadar nasil ne olan olarak sen siz sonra ve veya "
+    "yok".split())
+
+
+def looks_turkish(text):
+    """At least 15 % of the words have a Turkish letter or are common Turkish function words."""
+    words = WORD_RE.findall(text)
+    hits = sum(bool(TR_CHARS & set(w)) or normalise(w) in TR_EVIDENCE for w in words)
+    return bool(words) and hits >= 0.15 * len(words)
