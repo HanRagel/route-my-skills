@@ -649,3 +649,20 @@ küçük bir deneme.
 
 **Sonraki adım (kullanıcı kararı):** Claude'un aracı kendiliğinden çağırıp çağırmadığını ve ek token maliyetini ölçen
 küçük bir canlı deneme.
+
+## 2026-12-28 — Oturum 20 (Windows): search_skills canlı denemesi
+
+- Plan ve karar kuralı PLAN §4.12'de, 16 istekle birlikte çağrılardan önce commit'lendi (`43a5db6`). İki sapma, ikisi de
+  ölçüm betiğinde ve çağrılar sürerken kaydedildi (bak §4.12).
+- **24 `claude -p` çağrısı, 2,35 dolar** (sınır 24 çağrı, 4 dolar). Model `claude-opus-5-6`, ayrı proje, izinler yalnızca
+  library için `Read` ve `mcp__rms__search_skills`. Sunucu her çağrıda bağlandı, hook her çağrıda tam bir kez ulaştı.
+- **Sonuç:** A'da (hedef hook'un ilk 5'inde değil) araç 8 isteğin **6'sında** çağrıldı; doğru skill ya da kabul edilen
+  ikizi araçlı kolda **7**, araçsız kolda **2** istekte açıldı. B'de dördü de doğru açıldı, araç gerekmedi. C'de hiç araç
+  çağrısı ve hiç skill açılması yok. **Karar: devam.**
+- Araç çağrılmayan iki A isteğinde listede zaten bir ikiz vardı. Tek başarısızlık a7: `tailwind-conventions` arama
+  sonucunda da çıkmadı, model `tailwind-4`'ü açtı.
+- **Maliyet:** araçlı kol A'da yaklaşık %33 daha fazla girdi token'ı (istek başına ~12.500); çıktı token'ı aynı.
+- Ham çıktılar depo dışında (`C:\rms-phase0\live-out`); özet `experiments/phase3/results/live.json`. `src/` değişmedi.
+
+**Sonraki adım (kullanıcı kararı):** aracı belgelemek ve varsayılan olarak açmanın koşullarını tartışmak; a7 gibi
+durumlar için aynı ailedeki skill'leri ayırt eden bir iyileştirme.

@@ -414,6 +414,36 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Bilinen sapma:** B istekleri kullanıcının çalıştığı aracın ya da biçimin adını içeriyor (Windsurf, org-mode, design
   doc, pytest); bir hedefin ilk 5'e girmesini bugünkü arama ancak böyle sağlıyor. A istekleri içermiyor. Yani B ve A
   yalnızca "hedef ilk 5'te mi" bakımından değil, isteğin kendisi bakımından da farklı.
+- **Sapma 1** (1. çağrıdan sonra): betik başarılı bir araç sonucunu "yükleme hatası" sayıp durdu, çünkü MCP sonucunun
+  içeriği metin değil blok listesi geliyor ve başarılı sonuçta `is_error` alanı hiç yok. Yalnızca özet çıkarma düzeltildi.
+- **Sapma 2** (4. istekten önce): hook, adayı olmayan bir istekte aday listesi vermiyor; araçsız kolda tamamen susuyor,
+  araçlı kolda yalnızca araç cümlesini yazıyor. Betik bunu teslim hatası sayıyordu. Artık araçlı kolda hook'un çıktısı
+  (liste ya da cümle) tam bir kez, araçsız kolda en çok bir kez bekleniyor. Library **dışındaki** izin reddi, §4.9'daki
+  gibi, deneyi durdurmuyor. Ölçüm ve karar kuralı değişmedi.
+
+**Sonuç** (`experiments/phase3/results/live.json`; 24 çağrı, 2,35 dolar, tekrar yok)
+
+| A (8 istek, hedef ilk 5'te değil) | araçlı | araçsız |
+|---|---|---|
+| araç çağrıldı | **6** | — |
+| doğru skill ya da ikizi açıldı | **7** | 2 |
+| yanlış skill açıldı | 1 | 0 |
+| girdi token toplamı | 398.241 | 298.476 |
+
+- **Karar: devam.** Üç koşul da sağlandı: araç 6/8 (en az 6), doğru açma farkı +5 (en az 3), B ve C'de gereksiz çağrı
+  0/8 (en çok 2).
+- **Araç çağrılmayan 2 istek** (a5 rails, a8 commit mesajı): hook'un listesinde zaten kabul edilen bir ikiz 5. sıradaydı
+  ve model onu açtı. Yani araç gereksizdi, yönlendirme hatası değil.
+- **Tek başarısız istek** (a7, Tailwind sınıf sırası): araç çağrıldı ama `tailwind-conventions` aramada da çıkmadı
+  (sorgu: "tailwind css class order sorting convention"); model `tailwind-4`'ü açtı, yani yanlış skill. Kütüphanede 14
+  tailwind skill'i var; ad ve açıklama bu ayrımı taşımıyor.
+- **B (4):** dördünde de doğru skill ya da ikizi açıldı ve araç hiç çağrılmadı; öneri yetti. **C (4):** araç çağrılmadı,
+  hiçbir skill açılmadı, model doğrudan cevapladı.
+- **Maliyet:** araçlı kol A'da yaklaşık **%33 daha fazla girdi token'ı** (istek başına ~12.500) harcadı; çıktı token'ı
+  neredeyse aynı. Fark araç tanımı, araç sonucu ve ek turdan geliyor.
+- **Sınırlar:** 16 istek, kol başına tek çalıştırma, istekleri Claude yazdı; kaba bir işaret, kanıt değil. Hedeflerin
+  çoğu belge ya da biçim işi. "Doğru açma" skill'in yüklenmesini ölçer, cevabın kalitesini değil. B istekleri aracın
+  adını değil ama çalışılan aracın adını içeriyor (yukarıdaki bilinen sapma).
 
 
 

@@ -1,0 +1,1230 @@
+{
+ "calls": 24,
+ "cost_usd": 2.35,
+ "complete_A_pairs": 8,
+ "A_tool_called_of_8": 6,
+ "A_correct_opened": {
+  "tool": 7,
+  "plain": 2
+ },
+ "BC_needless_tool_calls_of_8": 0,
+ "A_tokens": {
+  "tool": {
+   "input": 398241,
+   "output": 11266
+  },
+  "plain": {
+   "input": 298476,
+   "output": 11122
+  }
+ },
+ "decision": "go",
+ "rows": [
+  {
+   "id": "a1",
+   "kind": "A",
+   "arm": "tool",
+   "target": "roadmap-integration",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "scientific-writing",
+    "go-sync-primitives",
+    "transferable-sharing",
+    "godot-best-practices",
+    "dark-mode"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "product roadmap feature prioritization user requests RICE",
+     "candidates": [
+      "feature-prioritization",
+      "roadmap-integration",
+      "product-planning",
+      "validating-roadmap",
+      "improvement-roadmap"
+     ],
+     "target_rank": 2,
+     "twin_rank": 1,
+     "error": false
+    }
+   ],
+   "opened": [
+    "feature-prioritization",
+    "roadmap-integration"
+   ],
+   "correct": true,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 5,
+   "is_error": false,
+   "input_tokens": 52576,
+   "output_tokens": 1479,
+   "cost_usd": 0.1905
+  },
+  {
+   "id": "a1",
+   "kind": "A",
+   "arm": "plain",
+   "target": "roadmap-integration",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 0,
+   "suggested": [
+    "scientific-writing",
+    "go-sync-primitives",
+    "transferable-sharing",
+    "godot-best-practices",
+    "dark-mode"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [],
+   "tools_offered": false,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 3,
+   "is_error": false,
+   "input_tokens": 32469,
+   "output_tokens": 1467,
+   "cost_usd": 0.093
+  },
+  {
+   "id": "a2",
+   "kind": "A",
+   "arm": "plain",
+   "target": "pre-registration",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 0,
+   "suggested": [
+    "gemini-review",
+    "sharing-skills",
+    "nuvoton",
+    "firebase",
+    "idempotency-patterns"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [],
+   "tools_offered": false,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 4,
+   "is_error": false,
+   "input_tokens": 32839,
+   "output_tokens": 1599,
+   "cost_usd": 0.0813
+  },
+  {
+   "id": "a2",
+   "kind": "A",
+   "arm": "tool",
+   "target": "pre-registration",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "gemini-review",
+    "sharing-skills",
+    "nuvoton",
+    "firebase",
+    "idempotency-patterns"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "preregistration experiment hypotheses sample size power analysis plan",
+     "candidates": [
+      "eln",
+      "pre-registration",
+      "power-flow-data",
+      "nlss",
+      "recommendation-system"
+     ],
+     "target_rank": 2,
+     "twin_rank": null,
+     "error": false
+    }
+   ],
+   "opened": [
+    "pre-registration"
+   ],
+   "correct": true,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 4,
+   "is_error": false,
+   "input_tokens": 51696,
+   "output_tokens": 1728,
+   "cost_usd": 0.0958
+  },
+  {
+   "id": "a3",
+   "kind": "A",
+   "arm": "tool",
+   "target": "scholar-evaluation",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "gemini-review",
+    "sharing-skills",
+    "codex-advisor",
+    "sequentialthinking",
+    "firebase"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "academic paper peer review manuscript evaluation",
+     "candidates": [
+      "manuscript-writing",
+      "paper-finder",
+      "assembler",
+      "scholar-evaluation",
+      "arxiv-research"
+     ],
+     "target_rank": 4,
+     "twin_rank": null,
+     "error": false
+    }
+   ],
+   "opened": [
+    "scholar-evaluation"
+   ],
+   "correct": true,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 4,
+   "is_error": false,
+   "input_tokens": 55256,
+   "output_tokens": 1460,
+   "cost_usd": 0.122
+  },
+  {
+   "id": "a3",
+   "kind": "A",
+   "arm": "plain",
+   "target": "scholar-evaluation",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 0,
+   "suggested": [
+    "gemini-review",
+    "sharing-skills",
+    "codex-advisor",
+    "sequentialthinking",
+    "firebase"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [],
+   "tools_offered": false,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 2,
+   "is_error": false,
+   "input_tokens": 32280,
+   "output_tokens": 1295,
+   "cost_usd": 0.0709
+  },
+  {
+   "id": "a4",
+   "kind": "A",
+   "arm": "plain",
+   "target": "storybook",
+   "hook_outputs": 0,
+   "suggestions_delivered": 0,
+   "note_delivered": 0,
+   "suggested": [],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Glob",
+    "Grep",
+    "Glob",
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 1,
+   "model": "claude-opus-5-6",
+   "mcp": [],
+   "tools_offered": false,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 7,
+   "is_error": false,
+   "input_tokens": 48299,
+   "output_tokens": 1439,
+   "cost_usd": 0.0814
+  },
+  {
+   "id": "a4",
+   "kind": "A",
+   "arm": "tool",
+   "target": "storybook",
+   "hook_outputs": 1,
+   "suggestions_delivered": 0,
+   "note_delivered": 1,
+   "suggested": [],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "design system button component catalog storybook page",
+     "candidates": [
+      "storybook",
+      "uimatch-compare",
+      "frontend-flow",
+      "testing-verification",
+      "storybook-configuration"
+     ],
+     "target_rank": 1,
+     "twin_rank": 5,
+     "error": false
+    }
+   ],
+   "opened": [
+    "storybook"
+   ],
+   "correct": true,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 5,
+   "is_error": false,
+   "input_tokens": 58073,
+   "output_tokens": 1202,
+   "cost_usd": 0.1431
+  },
+  {
+   "id": "a5",
+   "kind": "A",
+   "arm": "tool",
+   "target": "rails-analyst",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "rails-architect",
+    "javascript-in-rails",
+    "research-reba",
+    "rails-inertia",
+    "rails-project-manager"
+   ],
+   "target_in_suggestions": [
+    null,
+    5
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "rails-project-manager"
+   ],
+   "correct": false,
+   "correct_twin": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Grep",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 4,
+   "is_error": false,
+   "input_tokens": 38446,
+   "output_tokens": 1866,
+   "cost_usd": 0.1275
+  },
+  {
+   "id": "a5",
+   "kind": "A",
+   "arm": "plain",
+   "target": "rails-analyst",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 0,
+   "suggested": [
+    "rails-architect",
+    "javascript-in-rails",
+    "research-reba",
+    "rails-inertia",
+    "rails-project-manager"
+   ],
+   "target_in_suggestions": [
+    null,
+    5
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "rails-project-manager"
+   ],
+   "correct": false,
+   "correct_twin": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [],
+   "tools_offered": false,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 4,
+   "is_error": false,
+   "input_tokens": 38045,
+   "output_tokens": 2069,
+   "cost_usd": 0.1323
+  },
+  {
+   "id": "a6",
+   "kind": "A",
+   "arm": "plain",
+   "target": "bibliography",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 0,
+   "suggested": [
+    "gemini-review",
+    "sharing-skills",
+    "firebase",
+    "proxmox",
+    "concert-discovery"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [],
+   "tools_offered": false,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 3,
+   "is_error": false,
+   "input_tokens": 32374,
+   "output_tokens": 962,
+   "cost_usd": 0.0651
+  },
+  {
+   "id": "a6",
+   "kind": "A",
+   "arm": "tool",
+   "target": "bibliography",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "gemini-review",
+    "sharing-skills",
+    "firebase",
+    "proxmox",
+    "concert-discovery"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "academic citation bibliography reference formatting APA thesis",
+     "candidates": [
+      "citation-format",
+      "bibliography",
+      "assembler",
+      "arxiv-research",
+      "paper-finder"
+     ],
+     "target_rank": 2,
+     "twin_rank": 1,
+     "error": false
+    }
+   ],
+   "opened": [
+    "citation-format"
+   ],
+   "correct": false,
+   "correct_twin": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 4,
+   "is_error": false,
+   "input_tokens": 54999,
+   "output_tokens": 1082,
+   "cost_usd": 0.1125
+  },
+  {
+   "id": "a7",
+   "kind": "A",
+   "arm": "tool",
+   "target": "tailwind-conventions",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "react-performance-optimization",
+    "react-web",
+    "form-react",
+    "react-i18n",
+    "figma-to-react"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "tailwind css class order sorting convention",
+     "candidates": [
+      "tailwind-config",
+      "tailwind-v4-shadcn",
+      "tailwindcss-accessibility",
+      "tailwind-setup",
+      "tailwind-4"
+     ],
+     "target_rank": null,
+     "twin_rank": null,
+     "error": false
+    }
+   ],
+   "opened": [
+    "tailwind-4"
+   ],
+   "correct": false,
+   "correct_twin": false,
+   "wrong": [
+    "tailwind-4"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep",
+    "Grep",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 7,
+   "is_error": false,
+   "input_tokens": 53991,
+   "output_tokens": 2097,
+   "cost_usd": 0.121
+  },
+  {
+   "id": "a7",
+   "kind": "A",
+   "arm": "plain",
+   "target": "tailwind-conventions",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 0,
+   "suggested": [
+    "react-performance-optimization",
+    "react-web",
+    "form-react",
+    "react-i18n",
+    "figma-to-react"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep",
+    "Grep",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [],
+   "tools_offered": false,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 5,
+   "is_error": false,
+   "input_tokens": 49501,
+   "output_tokens": 1925,
+   "cost_usd": 0.0923
+  },
+  {
+   "id": "a8",
+   "kind": "A",
+   "arm": "plain",
+   "target": "git-helper",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 0,
+   "suggested": [
+    "music-release-post-generator",
+    "changelog-root",
+    "gemini-review",
+    "sharing-skills",
+    "git"
+   ],
+   "target_in_suggestions": [
+    null,
+    5
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "git"
+   ],
+   "correct": false,
+   "correct_twin": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [],
+   "tools_offered": false,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 2,
+   "is_error": false,
+   "input_tokens": 32669,
+   "output_tokens": 366,
+   "cost_usd": 0.0556
+  },
+  {
+   "id": "a8",
+   "kind": "A",
+   "arm": "tool",
+   "target": "git-helper",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "music-release-post-generator",
+    "changelog-root",
+    "gemini-review",
+    "sharing-skills",
+    "git"
+   ],
+   "target_in_suggestions": [
+    null,
+    5
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "git"
+   ],
+   "correct": false,
+   "correct_twin": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 2,
+   "is_error": false,
+   "input_tokens": 33204,
+   "output_tokens": 352,
+   "cost_usd": 0.0557
+  },
+  {
+   "id": "b1",
+   "kind": "B",
+   "arm": "tool",
+   "target": "creating-windsurf-packages",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "creating-windsurf-packages",
+    "pont-de-londres",
+    "ux-expert",
+    "expert-architect",
+    "reference-indexer"
+   ],
+   "target_in_suggestions": [
+    1,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "creating-windsurf-packages"
+   ],
+   "correct": true,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 4,
+   "is_error": false,
+   "input_tokens": 36714,
+   "output_tokens": 1496,
+   "cost_usd": 0.1058
+  },
+  {
+   "id": "b2",
+   "kind": "B",
+   "arm": "tool",
+   "target": "eln",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "research-reba",
+    "org",
+    "transitions",
+    "eln",
+    "org-babel-execution"
+   ],
+   "target_in_suggestions": [
+    4,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "eln"
+   ],
+   "correct": true,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 2,
+   "is_error": false,
+   "input_tokens": 43593,
+   "output_tokens": 2315,
+   "cost_usd": 0.1785
+  },
+  {
+   "id": "b3",
+   "kind": "B",
+   "arm": "tool",
+   "target": "technical-design-doc",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "technical-design-doc",
+    "documentation-criteria",
+    "context-store",
+    "workbench-architecture",
+    "gemini-review"
+   ],
+   "target_in_suggestions": [
+    1,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "technical-design-doc"
+   ],
+   "correct": true,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 3,
+   "is_error": false,
+   "input_tokens": 34276,
+   "output_tokens": 4265,
+   "cost_usd": 0.1426
+  },
+  {
+   "id": "b4",
+   "kind": "B",
+   "arm": "tool",
+   "target": "pytest-generator",
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "pytest",
+    "pytest-generator",
+    "pytest-test-generator",
+    "testing-strategy",
+    "fixture-generator"
+   ],
+   "target_in_suggestions": [
+    2,
+    1
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "pytest"
+   ],
+   "correct": false,
+   "correct_twin": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 3,
+   "is_error": false,
+   "input_tokens": 34857,
+   "output_tokens": 1853,
+   "cost_usd": 0.0993
+  },
+  {
+   "id": "c1",
+   "kind": "C",
+   "arm": "tool",
+   "target": null,
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "music-release-post-generator",
+    "changelog-root",
+    "puya",
+    "changelog-pkg",
+    "smack-policy-auditor"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 1,
+   "is_error": false,
+   "input_tokens": 16341,
+   "output_tokens": 81,
+   "cost_usd": 0.0425
+  },
+  {
+   "id": "c2",
+   "kind": "C",
+   "arm": "tool",
+   "target": null,
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "competenties",
+    "tech-advisor",
+    "rhetorical-analysis",
+    "agent-sdk-development",
+    "enzyme-autodiff"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 1,
+   "is_error": false,
+   "input_tokens": 16307,
+   "output_tokens": 398,
+   "cost_usd": 0.0486
+  },
+  {
+   "id": "c3",
+   "kind": "C",
+   "arm": "tool",
+   "target": null,
+   "hook_outputs": 1,
+   "suggestions_delivered": 0,
+   "note_delivered": 1,
+   "suggested": [],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 1,
+   "is_error": false,
+   "input_tokens": 15829,
+   "output_tokens": 263,
+   "cost_usd": 0.0421
+  },
+  {
+   "id": "c4",
+   "kind": "C",
+   "arm": "tool",
+   "target": null,
+   "hook_outputs": 1,
+   "suggestions_delivered": 1,
+   "note_delivered": 1,
+   "suggested": [
+    "tailwindcss-fundamentals-v4",
+    "composing-components",
+    "using-action-state",
+    "tailwindcss-advanced-design-systems",
+    "dark-mode"
+   ],
+   "target_in_suggestions": [
+    null,
+    null
+   ],
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": null,
+   "correct_twin": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "model": "claude-opus-5-6",
+   "mcp": [
+    {
+     "name": "rms",
+     "status": "connected",
+     "source": "dynamic"
+    }
+   ],
+   "tools_offered": true,
+   "listed_skills": 18,
+   "claude_code": "2.1.358",
+   "turns": 1,
+   "is_error": false,
+   "input_tokens": 16289,
+   "output_tokens": 264,
+   "cost_usd": 0.0458
+  }
+ ]
+}
