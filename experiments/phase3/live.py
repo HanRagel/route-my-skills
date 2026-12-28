@@ -175,8 +175,12 @@ def run(work, out, n):
         row = summarise(p, arm, stem.with_suffix(".jsonl"))
         print(f"{time.perf_counter() - t:.0f}s total ${spent + row['cost_usd']:.2f}",
               json.dumps({k: v for k, v in row.items() if k not in ("suggested",)}, ensure_ascii=False), flush=True)
-        if row["suggestions_delivered"] != 1 or row["library_reads_denied"] or row["failed_loads"] or row["is_error"]:
-            print("stopped: the setup needs a look (delivery, permission, load or call error)")
+        # The hook is allowed to stay silent in the plain arm when the index has no candidate for the request; in the
+        # tool arm the note always goes out, so there the output must arrive exactly once. Permission refusals outside
+        # the library are intended and do not stop the run (as in 4.9, deviation 1).
+        too_quiet = row["suggestions_delivered"] > 1 or (row["suggestions_delivered"] == 0 and arm == "tool")
+        if too_quiet or row["library_reads_denied"] or row["failed_loads"] or row["is_error"]:
+            print("stopped: the setup needs a look (delivery, library permission, load or call error)")
             return
 
 
