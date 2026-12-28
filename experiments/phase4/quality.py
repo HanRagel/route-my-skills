@@ -130,10 +130,8 @@ def spent(out):
 
 def phase_cost(out, folder, floor):
     """The most expensive call of this phase so far, or `floor` before there is one."""
-    costs = [result_event(events(f)).get("total_cost_usd") or 0.0
-             for f in sorted((out / folder).glob("*.jsonl")) if folder else []]
-    costs += [result_event(events(f)).get("total_cost_usd") or 0.0 for f in sorted(out.glob("criteria*.jsonl"))] \
-        if not folder else []
+    files = sorted((out / folder).glob("*.jsonl")) if folder else sorted(out.glob("criteria*.jsonl"))
+    costs = [result_event(events(f)).get("total_cost_usd") or 0.0 for f in files]
     return max(costs + [floor])
 
 
