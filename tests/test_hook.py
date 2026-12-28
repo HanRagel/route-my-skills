@@ -134,3 +134,33 @@ def test_synced_claude_ai_skills_are_scanned_and_lose_to_local_ones(tmp_path, mo
     idx, _ = SkillIndex.build(default_roots(work))
     assert {e["name"]: e["description"] for e in idx.entries} == {"pdf": "personal pdf", "docx": "synced docx"}
     idx.close()
+
+
+@pytest.fixture
+def go_on_index(tmp_path):
+    """An index in which every go-on word would match a skill, so silence can only come from the rule."""
+    make_skill(tmp_path / "words", "all-words", " ".join(sorted(hook.GO_ON)))
+    make_skill(tmp_path / "words", "pdf-creator", "Create PDF files")
+    idx, _ = SkillIndex.build([tmp_path / "words"])
+    idx.save(tmp_path / "words.db")
+    idx.close()
+    return tmp_path / "words.db"
+
+
+@pytest.mark.parametrize("prompt", ["devam et", "Devam et.", "DEVAM ET!", "tamam", "TAMAMDIR", "evet, devam edelim", "Onaylıyorum",
+                                    "lütfen devam et", "ok", "OK, go ahead", "Yes please", "continue", "peki 👍"])
+def test_go_on_messages_are_silent_but_logged(go_on_index, tmp_path, prompt):
+    log = tmp_path / "log.jsonl"
+    assert run(prompt, go_on_index, log) == b""
+    row = json.loads(log.read_text(encoding="utf-8"))
+    assert row["request"] == prompt and row["suggestions"] == [] and "error" not in row
+
+
+@pytest.mark.parametrize("prompt", ["pdf oluştur", "pdf", "evet, pdf oluştur", "ok pdf", "devam et ve pdf oluştur"])
+def test_short_messages_with_any_other_word_are_searched(go_on_index, prompt):
+    assert "- pdf-creator:" in context(run(prompt, go_on_index))
+
+
+def test_go_on_words_are_stored_normalised():
+    assert all(hook.normalise(w) == w for w in hook.GO_ON)
+    assert not hook.only_go_on("") and not hook.only_go_on("...")

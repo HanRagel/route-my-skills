@@ -548,3 +548,14 @@ verildiğinde doğru skill'i seçip seçmediğinin ölçümü (`claude -p` gerek
 
 **Sonraki adım (kullanıcı kararı):** hook'u gerçek bir oturumda denemek; Türkçe getirmeyi ve "skill gerekmiyor"
 ayrımını iyileştirmek (ör. takip mesajları için §3.5 kuralı).
+
+## 2026-12-28 — Oturum 15, devam: gerçek oturum denemesinin hazırlığı
+
+- **Susma kuralı:** bütün sözcükleri sabit TR+EN onay/devam listesinde olan mesajlarda hook boş dönüyor ("devam et",
+  "OK, go ahead"). Uzunluğa bakılmıyor; "pdf oluştur" ve "ok pdf" öneri alıyor. Bu mesajlar günlüğe boş öneriyle
+  yazılıyor, böylece "hook çalışmadı" ile "hook sustu" ayırt edilebiliyor.
+- Hook `C:\rms-phase0\proj_hook` projesine `--log` ile kuruldu, library için `Read` izni aynı ayar dosyasında.
+  Beş deneme mesajı ve beklenenler PLAN §4.8'de. Kurulan komutla dışarıdan denendi: ilk dördü öneri aldı, "devam et" boş döndü.
+- Bu bir çalışma denemesi, isabet ölçümü değil. `claude -p` çağrısı yapılmadı.
+
+**Sonraki adım:** kullanıcı denemeyi elle yapacak; sonra hook günlüğü ve oturum kaydı okunup raporlanacak.

@@ -245,7 +245,27 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
   from claude.ai"). `rms index` artık tarıyor; aynı adda yerel skill kazanır. Birden çok hesap varsa hangisinin
   etkin olduğu belgeden anlaşılmıyor, hepsi taranıyor.
 - `disable-model-invocation: true` olan skill'ler indekse alınmaz, çünkü yazarı modelin kendiliğinden çağırmasını istemiyor.
-- §3.4 (tekrar önermeme) ve §3.5 (takip mesajları) bu sürümde yok.
+- §3.4 (tekrar önermeme) bu sürümde yok. §3.5'ten yalnızca saf onay/devam mesajı kuralı var: mesajın **bütün** sözcükleri
+  küçük ve sabit bir TR+EN listesindeyse (`hook.py`, `GO_ON`) hook boş döner. Mesaj yalnızca kısa olduğu için susturulmaz;
+  §3.5'teki "3'ten az içerik kelimesi" ölçütü bilerek uygulanmadı ("pdf oluştur" öneri almalı).
+
+### 4.8 Gerçek oturum denemesi (2026-12-28'de hazırlandı, sonucu bekleniyor)
+**Bu yalnızca bir çalışma denemesidir, isabet ölçümü değildir.** Beş mesajı Claude, yönlendiricinin çıktısına bakarak seçti;
+bu yüzden buradan doğruluk ya da benimseme oranı çıkarılamaz. Mesajlar kapı deneyinden alınmadı.
+- **Soru:** hook gerçek bir Claude Code oturumunda çalışıyor mu, öneri modele ulaşıyor mu, model `SKILL.md` dosyasını okuyabiliyor mu?
+- **Düzenek:** `C:\rms-phase0\proj_hook`, 2.994 skill'lik indeks, `--log` açık, library için `Read` izni. Mesajları kullanıcı
+  elle, tek oturumda gönderir; `claude -p` yok. Kanıt: hook günlüğü ve oturum kaydı.
+
+| # | Mesaj | Hook'tan beklenen |
+|---|---|---|
+| 1 | Write a conventional commit message for this change: added retry with backoff to the payment client. Just show the message, do not run git. | ilk sırada `git-commit` |
+| 2 | Nginx için reverse proxy ayarı yaz: example.com, localhost:3000 adresine gitsin. Dosya oluşturma, cevapta göster. | ilk sırada `nginx-configuration` |
+| 3 | Write a short, funny toast for my sister's wedding. Her name is Elif and she loves cats. | 5 yanlış aday (`research-reba`, `transitions`, …) |
+| 4 | What is the capital of Australia? | 5 gereksiz aday |
+| 5 | devam et | boş |
+
+Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model kendi karar verir, skill okumaması hook'un
+çalışmadığı anlamına gelmez.
 
 ## 5. Yol haritası
 

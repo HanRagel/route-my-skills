@@ -186,7 +186,8 @@ rms uninstall --project path/to/a/project
   `--user`). The file is backed up next to itself first, and other settings are kept. The entry holds paths of your
   computer, so do not commit it.
 - **What it never does:** block a message. On an error, a missing index, or after 2 seconds, it adds nothing.
-- **When it stays silent:** empty messages, messages that start with `/`, and reports of background tasks.
+- **When it stays silent:** empty messages, messages that start with `/`, reports of background tasks, and messages made
+  only of words from a short English and Turkish list, such as "ok, continue". Other short messages are searched.
 - **Reading library skills:** Claude Code may ask before it reads files outside the project. The installer does not
   change permissions; you can allow your library folder with a `Read(...)` rule.
 - **Log:** off by default. `rms install --log` writes requests, suggestions and times to a file next to the index, in

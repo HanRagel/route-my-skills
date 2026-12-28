@@ -4,8 +4,9 @@ Input and output follow code.claude.com/docs/en/hooks (read 2026-12-28): a JSON 
 `hookSpecificOutput.additionalContext` on stdout. Claude Code measures that string against a 10,000-character cap.
 
 The hook never blocks a message. On an error, a missing or old index, or after DEADLINE seconds, it prints nothing
-and exits with 0. It also stays silent for empty messages, for messages that start with "/", and for messages that
-Claude Code sends by itself where that can be seen (see `request_text`).
+and exits with 0. It also stays silent for empty messages, for messages that start with "/", for messages
+made only of words like "ok" or "devam et" (GO_ON), and for messages that Claude Code sends by itself where that can
+be seen (see `request_text`).
 
 Only what every message needs is imported here; the start of Python is most of the hook's time.
 """
@@ -17,6 +18,7 @@ import sys
 import time
 
 from .search import open_index, search
+from .text import WORD_RE, normalise
 
 DEADLINE = 2.0  # seconds; the timeout in the settings entry is a second net, but Claude Code shows a notice for it
 MAX_SKILLS = 5
@@ -25,6 +27,12 @@ DESCRIPTION_CHARS = 120
 HEAD = ("route-my-skills: skills from a local library that share words with this message. This is an automatic keyword "
         "match and may be wrong. If none fits the request, ignore this list. If one fits, its instructions are in the "
         "SKILL.md file at the path shown.")
+
+# "Go on" messages, in the form that `normalise` gives. A message is silenced only if all of its words are here; a short
+# message with any other word ("pdf oluştur") is searched as usual.
+GO_ON = frozenset(
+    "evet tamam tamamdir olur peki aynen onay onayliyorum devam et edelim edebilirsin lutfen "
+    "yes yep yeah ok okay sure continue proceed go on ahead please".split())
 
 PASTE_MARK = re.compile(r"</?pasted_content\b[^>\n]*>")
 IDE_BLOCK = re.compile(r"\s*<(ide_[a-z_]+)>.*?</\1>", re.S)  # VS Code can put the open file or selection first
@@ -49,6 +57,11 @@ def request_text(prompt):
     return text
 
 
+def only_go_on(text):
+    words = WORD_RE.findall(normalise(text))
+    return bool(words) and GO_ON.issuperset(words)
+
+
 def one_line(text, limit):
     """Collapse whitespace, cut, and escape angle brackets so that a description cannot imitate a system tag."""
     text = " ".join(text.split())
@@ -64,7 +77,7 @@ def suggestion(hits):
 def respond(raw, index):
     """(text searched, hits, JSON output) for the hook's stdin; the output is "" when there is nothing to add."""
     text = request_text(json.loads(raw).get("prompt"))
-    if not text or not os.path.isfile(index):
+    if not text or only_go_on(text) or not os.path.isfile(index):
         return text, [], ""
     db = open_index(index)
     try:
