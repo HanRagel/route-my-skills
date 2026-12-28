@@ -610,3 +610,17 @@ gerçek yönlendirici önerileriyle karşılaştırmak (`claude -p` gerektirir, 
 - README'deki yeniden ölçüm notu silindi. `claude -p` çağrısı yok.
 
 **Sonraki adım:** PR 7'nin birleştirilmesi (kullanıcı onayıyla).
+
+## 2026-12-28 — Oturum 18 (Windows): İngilizce anahtar kelime denemesi
+
+- PR 7 `main`'e birleşmişti. `search_skills` aracı yazılmadan önceki deneme (Adım 1); plan ve kural PLAN §4.10'da, çağrılardan önce
+  commit'lendi (`f5e1d7a`). Eski sayılar çağrılardan önce birebir doğrulandı.
+- 100 Türkçe istek için Opus 5.6'ya yalnızca Türkçe metin verildi, İngilizce anahtar kelime yazdırıldı. **4 `claude -p` çağrısı,
+  0,20 dolar** (sınır 4 çağrı, 0,50 dolar); 100 satırın 100'ü geçerli.
+- **Sonuç:** doğru skill ilk 5'te 33'ten **74**'e (+41 puan, %95 aralık [31; 51]; 42 kazanç, 1 kayıp), ilk 10'da 40'tan 85'e
+  (+45 [35; 56]; 47 kazanç, 2 kayıp). İngilizce metin 72 / 79 veriyor. **Karar: devam.**
+- Sınırlar: sentetik set, Türkçe metinler Claude'un çevirisi, istekler toplu verildi. Aracın gerçekten çağrılıp çağrılmayacağı
+  ölçülmedi. Arama ayarları ve `src/` değişmedi, kapının 30 isteği kullanılmadı.
+
+**Sonraki adım (kullanıcı kararı):** `search_skills` aracının tasarımı ve Claude'un onu kendiliğinden çağırıp çağırmadığını ölçen
+küçük bir deneme.

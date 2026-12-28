@@ -1,0 +1,1696 @@
+{
+ "model": "claude-opus-5-6",
+ "calls": 4,
+ "cost_usd": 0.2042,
+ "valid_rows": 100,
+ "skills": 10123,
+ "found": {
+  "tr": {
+   "top5": 33,
+   "top10": 40
+  },
+  "en": {
+   "top5": 72,
+   "top10": 79
+  },
+  "keywords": {
+   "top5": 74,
+   "top10": 85
+  }
+ },
+ "keywords_vs_turkish": {
+  "top5": {
+   "diff_points_95ci": [
+    41.0,
+    31.0,
+    51.0
+   ],
+   "won": 42,
+   "lost": 1
+  },
+  "top10": {
+   "diff_points_95ci": [
+    45.0,
+    35.0,
+    56.0
+   ],
+   "won": 47,
+   "lost": 2
+  }
+ },
+ "decision": "go",
+ "rows": [
+  {
+   "n": 1,
+   "query_id": "q-train-023193",
+   "target": "codegen-bug-fix",
+   "keywords": [
+    "race condition",
+    "debugging",
+    "test-driven development",
+    "failing test",
+    "concurrency",
+    "shared slice",
+    "Go"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": null
+  },
+  {
+   "n": 2,
+   "query_id": "q-train-037177",
+   "target": "frontend-developer",
+   "keywords": [
+    "React",
+    "collaborative whiteboard",
+    "infinite canvas",
+    "multi-touch gestures",
+    "WebSocket",
+    "live cursors",
+    "frontend component"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 8
+  },
+  {
+   "n": 3,
+   "query_id": "q-train-019360",
+   "target": "session-start-hook",
+   "keywords": [
+    "session start hook",
+    "cloud development environment",
+    "install dependencies",
+    "environment variables",
+    "database URL",
+    "startup automation"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 4,
+   "query_id": "q-train-048707",
+   "target": "go-nil-interface",
+   "keywords": [
+    "Go",
+    "error handling",
+    "typed nil",
+    "nil interface",
+    "custom error",
+    "debugging"
+   ],
+   "rank_tr": null,
+   "rank_en": 5,
+   "rank_keywords": 1
+  },
+  {
+   "n": 5,
+   "query_id": "q-train-019636",
+   "target": "python-fastapi",
+   "keywords": [
+    "Python",
+    "FastAPI",
+    "production API",
+    "async SQLAlchemy",
+    "PostgreSQL",
+    "JWT authentication",
+    "project structure"
+   ],
+   "rank_tr": 6,
+   "rank_en": 2,
+   "rank_keywords": 2
+  },
+  {
+   "n": 6,
+   "query_id": "q-train-058046",
+   "target": "Versioning Strategy",
+   "keywords": [
+    "API versioning",
+    "breaking changes",
+    "URL prefix",
+    "deprecation plan",
+    "backward compatibility",
+    "REST API design"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 9
+  },
+  {
+   "n": 7,
+   "query_id": "q-train-012486",
+   "target": "finishing-a-development-branch",
+   "keywords": [
+    "finish feature branch",
+    "verify tests",
+    "Django",
+    "git merge",
+    "pull request",
+    "branch cleanup"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 1
+  },
+  {
+   "n": 8,
+   "query_id": "q-train-003288",
+   "target": "tasks",
+   "keywords": [
+    "task breakdown",
+    "user stories",
+    "acceptance criteria",
+    "spec.md",
+    "plan.md",
+    "dependency order",
+    "spec-driven development"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 2
+  },
+  {
+   "n": 9,
+   "query_id": "q-train-053963",
+   "target": "Anomaly Detection",
+   "keywords": [
+    "anomaly detection",
+    "sensor data",
+    "time series",
+    "outliers",
+    "Python script",
+    "manufacturing quality"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 10,
+   "query_id": "q-train-051790",
+   "target": "optimize-throttles",
+   "keywords": [
+    "workload management",
+    "Teradata",
+    "throttle limits",
+    "ruleset tuning",
+    "batch jobs",
+    "performance statistics",
+    "dashboard delay"
+   ],
+   "rank_tr": null,
+   "rank_en": 2,
+   "rank_keywords": 3
+  },
+  {
+   "n": 11,
+   "query_id": "q-train-018436",
+   "target": "repomix-explorer",
+   "keywords": [
+    "codebase summary",
+    "monorepo",
+    "token-efficient exploration",
+    "code architecture",
+    "authentication files",
+    "Python",
+    "TypeScript"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 12,
+   "query_id": "q-train-058923",
+   "target": "generating-ovn-topology",
+   "keywords": [
+    "OVN-Kubernetes",
+    "network topology diagram",
+    "logical switches",
+    "logical routers",
+    "pod ports",
+    "IP MAC addresses"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 13,
+   "query_id": "q-train-005699",
+   "target": "rama-gay-clojure",
+   "keywords": [
+    "Clojure",
+    "Rama",
+    "Red Planet Labs",
+    "S-expression",
+    "nesting depth",
+    "ternary color mapping",
+    "visual debugging"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 14,
+   "query_id": "q-train-007940",
+   "target": "netbox-powerdns-integration",
+   "keywords": [
+    "Terraform",
+    "Kubernetes control plane",
+    "node provisioning",
+    "IPAM",
+    "IP allocation",
+    "DNS record",
+    "infrastructure as code"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 15,
+   "query_id": "q-train-062959",
+   "target": "flowmvi",
+   "keywords": [
+    "Kotlin",
+    "MVI",
+    "Orbit migration",
+    "FlowMVI",
+    "store plugins",
+    "intent logging",
+    "retry"
+   ],
+   "rank_tr": 9,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 16,
+   "query_id": "q-train-038258",
+   "target": "covenant-patterns",
+   "keywords": [
+    "multi-agent orchestration",
+    "refactor script",
+    "fail fast",
+    "no fallback",
+    "deterministic IDs",
+    "tool dependency check"
+   ],
+   "rank_tr": null,
+   "rank_en": 10,
+   "rank_keywords": 6
+  },
+  {
+   "n": 17,
+   "query_id": "q-train-047449",
+   "target": "tune-workloads",
+   "keywords": [
+    "query band",
+    "Teradata",
+    "workload management",
+    "ETL job",
+    "workload classification",
+    "queue routing",
+    "legacy scripts"
+   ],
+   "rank_tr": null,
+   "rank_en": 3,
+   "rank_keywords": 3
+  },
+  {
+   "n": 18,
+   "query_id": "q-train-018712",
+   "target": "Enterprise RBAC Models",
+   "keywords": [
+    "authorization system",
+    "multi-tenant",
+    "RBAC",
+    "permission inheritance",
+    "SQL schema",
+    "access control",
+    "organization team project"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 7
+  },
+  {
+   "n": 19,
+   "query_id": "q-train-039071",
+   "target": "mobile-app-testing",
+   "keywords": [
+    "Detox",
+    "iOS",
+    "flaky test",
+    "end-to-end testing",
+    "wait synchronization",
+    "React Native",
+    "device farm"
+   ],
+   "rank_tr": 2,
+   "rank_en": 2,
+   "rank_keywords": 1
+  },
+  {
+   "n": 20,
+   "query_id": "q-train-043765",
+   "target": "strategy-translator",
+   "keywords": [
+    "trading strategy",
+    "mean reversion",
+    "Bollinger Bands",
+    "RSI",
+    "position sizing",
+    "stop loss",
+    "markdown to code"
+   ],
+   "rank_tr": 2,
+   "rank_en": 4,
+   "rank_keywords": 2
+  },
+  {
+   "n": 21,
+   "query_id": "q-train-029453",
+   "target": "TDD Methodology",
+   "keywords": [
+    "test-driven development",
+    "red-green-refactor",
+    "Python",
+    "ISO 8601 duration",
+    "parser utility",
+    "unit test"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 7
+  },
+  {
+   "n": 22,
+   "query_id": "q-train-055379",
+   "target": "sonoscli",
+   "keywords": [
+    "Sonos",
+    "speaker discovery",
+    "macOS",
+    "local network privacy",
+    "no route to host",
+    "speaker grouping",
+    "troubleshooting"
+   ],
+   "rank_tr": 8,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 23,
+   "query_id": "q-train-011797",
+   "target": "Docs Indexing Strategy",
+   "keywords": [
+    "RAG",
+    "document indexing",
+    "taxonomy design",
+    "metadata schema",
+    "Markdown documentation",
+    "retrieval search"
+   ],
+   "rank_tr": null,
+   "rank_en": 2,
+   "rank_keywords": 5
+  },
+  {
+   "n": 24,
+   "query_id": "q-train-007818",
+   "target": "canvas-assignment-design",
+   "keywords": [
+    "peer review assignment",
+    "learning science",
+    "instructional design",
+    "graphic design course",
+    "critique rubric",
+    "student feedback"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 25,
+   "query_id": "q-train-036183",
+   "target": "customer-feedback-analyzer",
+   "keywords": [
+    "user research synthesis",
+    "churn interviews",
+    "support tickets",
+    "NPS",
+    "feature requests",
+    "thematic analysis",
+    "customer feedback"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 26,
+   "query_id": "q-train-062574",
+   "target": "meteora",
+   "keywords": [
+    "solana",
+    "token launchpad",
+    "alpha vault",
+    "anti-bot",
+    "concentrated liquidity pool",
+    "meteora",
+    "typescript"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 27,
+   "query_id": "q-train-046391",
+   "target": "trakt",
+   "keywords": [
+    "watch history",
+    "tv episodes",
+    "recently watched",
+    "season finale",
+    "trakt",
+    "tv tracking"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 28,
+   "query_id": "q-train-040780",
+   "target": "managing-session-continuity",
+   "keywords": [
+    "save session context",
+    "handoff",
+    "progress checkpoint",
+    "architecture decisions",
+    "open tasks",
+    "resume work"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 29,
+   "query_id": "q-train-053648",
+   "target": "brevo",
+   "keywords": [
+    "email marketing",
+    "mailing list",
+    "audience management",
+    "add subscribers",
+    "welcome campaign",
+    "campaign draft"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 30,
+   "query_id": "q-train-045725",
+   "target": "git-workflow-patterns",
+   "keywords": [
+    "git history",
+    "interactive rebase",
+    "squash commits",
+    "force push",
+    "shared branch",
+    "git workflow review"
+   ],
+   "rank_tr": null,
+   "rank_en": 3,
+   "rank_keywords": 9
+  },
+  {
+   "n": 31,
+   "query_id": "q-train-007327",
+   "target": "research",
+   "keywords": [
+    "official documentation lookup",
+    "react 19",
+    "next.js 15",
+    "server components",
+    "breaking changes",
+    "migration"
+   ],
+   "rank_tr": null,
+   "rank_en": 8,
+   "rank_keywords": null
+  },
+  {
+   "n": 32,
+   "query_id": "q-train-057073",
+   "target": "nodejs-backend",
+   "keywords": [
+    "express",
+    "typescript",
+    "order processing service",
+    "domain-driven design",
+    "clean architecture",
+    "repository pattern",
+    "backend"
+   ],
+   "rank_tr": 7,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 33,
+   "query_id": "q-train-045929",
+   "target": "wiring",
+   "keywords": [
+    "dead code detection",
+    "entry point registration",
+    "call graph",
+    "code audit",
+    "wiring verification",
+    "orchestrator"
+   ],
+   "rank_tr": null,
+   "rank_en": 3,
+   "rank_keywords": 1
+  },
+  {
+   "n": 34,
+   "query_id": "q-train-007850",
+   "target": "api-design-fundamentals",
+   "keywords": [
+    "api design",
+    "rest",
+    "graphql",
+    "grpc",
+    "protocol comparison",
+    "public api",
+    "mobile clients"
+   ],
+   "rank_tr": 4,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 35,
+   "query_id": "q-train-020811",
+   "target": "OVS Database and Flow Analysis",
+   "keywords": [
+    "sosreport",
+    "open vswitch",
+    "ovs flow tables",
+    "drop flows",
+    "openflow",
+    "kubernetes pods",
+    "network troubleshooting"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 36,
+   "query_id": "q-train-061501",
+   "target": "map-reduce",
+   "keywords": [
+    "refactoring",
+    "parallel design alternatives",
+    "compare approaches",
+    "monolith",
+    "payment router",
+    "testability",
+    "architecture"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 37,
+   "query_id": "q-train-028496",
+   "target": "gpui-components",
+   "keywords": [
+    "rust",
+    "gpui",
+    "zed",
+    "command palette",
+    "fuzzy search",
+    "autocomplete",
+    "popover input component"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 38,
+   "query_id": "q-train-011317",
+   "target": "land-adopt-expand-blueprint",
+   "keywords": [
+    "customer success plan",
+    "enterprise pilot",
+    "stakeholder mapping",
+    "decision makers",
+    "adoption",
+    "account management"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": null
+  },
+  {
+   "n": 39,
+   "query_id": "q-train-055031",
+   "target": "nativewind-patterns",
+   "keywords": [
+    "expo",
+    "react native",
+    "nativewind",
+    "tailwind",
+    "settings screen",
+    "dark mode",
+    "ios android"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 1
+  },
+  {
+   "n": 40,
+   "query_id": "q-train-039550",
+   "target": "pydantic-ai-common-pitfalls",
+   "keywords": [
+    "openai agents sdk",
+    "function tool",
+    "RunContext",
+    "UserError",
+    "decorator",
+    "database search tool",
+    "python debugging"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 41,
+   "query_id": "q-train-035899",
+   "target": "fix-review-issues",
+   "keywords": [
+    "code review feedback",
+    "fix review findings",
+    "authentication module",
+    "critical high severity",
+    "project conventions",
+    "security"
+   ],
+   "rank_tr": null,
+   "rank_en": 6,
+   "rank_keywords": 5
+  },
+  {
+   "n": 42,
+   "query_id": "q-train-060156",
+   "target": "mhc",
+   "keywords": [
+    "jax",
+    "transformer",
+    "residual connections",
+    "manifold-constrained hyper-connections",
+    "deep network stability",
+    "custom layer"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 43,
+   "query_id": "q-train-051449",
+   "target": "flask",
+   "keywords": [
+    "python",
+    "flask",
+    "app factory pattern",
+    "microservice",
+    "sqlalchemy",
+    "postgresql",
+    "jwt authentication",
+    "pagination"
+   ],
+   "rank_tr": 5,
+   "rank_en": 9,
+   "rank_keywords": 3
+  },
+  {
+   "n": 44,
+   "query_id": "q-train-056726",
+   "target": "query-language",
+   "keywords": [
+    "dealflow",
+    "deal pipeline report",
+    "crm",
+    "aggregate by status",
+    "group by having",
+    "sql query",
+    "company details"
+   ],
+   "rank_tr": 10,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 45,
+   "query_id": "q-train-030914",
+   "target": "implementation-plans",
+   "keywords": [
+    "migration plan",
+    "node.js monolith",
+    "go microservices",
+    "postgresql",
+    "jsonb",
+    "schema validation",
+    "implementation planning"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 46,
+   "query_id": "q-train-015167",
+   "target": "benchmarking",
+   "keywords": [
+    "pytest",
+    "benchmark",
+    "vector search",
+    "performance testing",
+    "baseline comparison",
+    "python"
+   ],
+   "rank_tr": 1,
+   "rank_en": 2,
+   "rank_keywords": 1
+  },
+  {
+   "n": 47,
+   "query_id": "q-train-038853",
+   "target": "awareness-analyzer",
+   "keywords": [
+    "market research",
+    "market awareness",
+    "market sophistication",
+    "competitor analysis",
+    "copywriting",
+    "ai code review",
+    "positioning"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 48,
+   "query_id": "q-train-041787",
+   "target": "similarity-led",
+   "keywords": [
+    "electronic components",
+    "cross-reference matching",
+    "led",
+    "cree xpered",
+    "part number",
+    "metadata specs",
+    "similarity logic audit"
+   ],
+   "rank_tr": 2,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 49,
+   "query_id": "q-train-022217",
+   "target": "opensaas-migration",
+   "keywords": [
+    "keystonejs",
+    "opensaas stack",
+    "migration guide",
+    "package removal",
+    "import rewriting",
+    "blog"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 50,
+   "query_id": "q-train-027346",
+   "target": "concatenative",
+   "keywords": [
+    "python",
+    "forth",
+    "stack-based interpreter",
+    "concatenative language",
+    "class implementation",
+    "program string execution"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 51,
+   "query_id": "q-train-009934",
+   "target": "skill-creator",
+   "keywords": [
+    "skill creation",
+    "workflow automation",
+    "microservice onboarding",
+    "reusable skill",
+    "structured process"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 9
+  },
+  {
+   "n": 52,
+   "query_id": "q-train-026200",
+   "target": "analyzing-liquidity-pools",
+   "keywords": [
+    "DeFi",
+    "liquidity pool comparison",
+    "Uniswap V3",
+    "Curve",
+    "Balancer",
+    "TVL",
+    "trading volume",
+    "fee tiers"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 53,
+   "query_id": "q-train-057062",
+   "target": "ZX FFI Reference",
+   "keywords": [
+    "ZX console",
+    "Mega Drive",
+    "camera follow",
+    "3D model ROM",
+    "matrix stack",
+    "transform",
+    "delayed movement"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 54,
+   "query_id": "q-train-022157",
+   "target": "AEM Block Reusability",
+   "keywords": [
+    "AEM Edge Delivery Services",
+    "block collection",
+    "find existing block",
+    "product comparison",
+    "reference implementation"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 55,
+   "query_id": "q-train-012286",
+   "target": "learning-language-level-calibration",
+   "keywords": [
+    "readability",
+    "reading level",
+    "plain English",
+    "onboarding documentation",
+    "simplify vocabulary",
+    "ESL audience"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 56,
+   "query_id": "q-train-000267",
+   "target": "redaction-tool",
+   "keywords": [
+    "redaction patterns",
+    "regex",
+    "case number",
+    "PII detection",
+    "TypeScript",
+    "unit tests"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 57,
+   "query_id": "q-train-017179",
+   "target": "tmdb",
+   "keywords": [
+    "movie recommendations",
+    "science fiction",
+    "ratings filter",
+    "trending films",
+    "watchlist",
+    "genre exclusion"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 1
+  },
+  {
+   "n": 58,
+   "query_id": "q-train-051962",
+   "target": "project-context",
+   "keywords": [
+    "load rules",
+    "architecture compliance",
+    "deployment region",
+    "code audit",
+    "services directory",
+    "rule violations"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 59,
+   "query_id": "q-train-054230",
+   "target": "gradle-expert",
+   "keywords": [
+    "Kotlin Multiplatform",
+    "secp256k1",
+    "UnsatisfiedLinkError",
+    "source set dependencies",
+    "JNI native library",
+    "Gradle",
+    "macOS packaging"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 60,
+   "query_id": "q-train-046763",
+   "target": "compatibility-testing",
+   "keywords": [
+    "cross-browser testing",
+    "Playwright",
+    "BrowserStack",
+    "mobile devices",
+    "parallel tests",
+    "checkout flow",
+    "iOS Safari"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 61,
+   "query_id": "q-train-054726",
+   "target": "maplibre-camera",
+   "keywords": [
+    "Mapbox",
+    "flyTo",
+    "camera animation",
+    "marker click",
+    "pitch",
+    "bearing",
+    "interactive map"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 62,
+   "query_id": "q-train-014356",
+   "target": "kirby-content-migration",
+   "keywords": [
+    "CMS",
+    "bulk field rename",
+    "content migration",
+    "landing page templates",
+    "published pages",
+    "alt text"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 1
+  },
+  {
+   "n": 63,
+   "query_id": "q-train-014360",
+   "target": "applesauce-core",
+   "keywords": [
+    "Nostr",
+    "reactive timeline",
+    "event store",
+    "notes and reposts",
+    "feed",
+    "RxJS",
+    "caching"
+   ],
+   "rank_tr": 5,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 64,
+   "query_id": "q-train-035477",
+   "target": "task-create",
+   "keywords": [
+    "epic creation",
+    "story breakdown",
+    "database sharding",
+    "billing migration",
+    "acceptance criteria",
+    "task tracking",
+    "structured file"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 65,
+   "query_id": "q-train-036439",
+   "target": "presentations",
+   "keywords": [
+    "animation script",
+    "Manim",
+    "staggered animation",
+    "trend lines",
+    "line chart",
+    "fade out",
+    "easing"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 9
+  },
+  {
+   "n": 66,
+   "query_id": "q-train-013557",
+   "target": "operational-excellence",
+   "keywords": [
+    "Kubernetes cost allocation",
+    "cost center",
+    "FinOps",
+    "disaster recovery",
+    "readiness validation",
+    "chargeback report"
+   ],
+   "rank_tr": null,
+   "rank_en": 2,
+   "rank_keywords": 1
+  },
+  {
+   "n": 67,
+   "query_id": "q-train-057460",
+   "target": "skill-validation-gf3",
+   "keywords": [
+    "GF(3) conservation",
+    "validation script",
+    "deterministic coloring",
+    "triads",
+    "monorepo",
+    "ternary roles"
+   ],
+   "rank_tr": 4,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 68,
+   "query_id": "q-train-033225",
+   "target": "theme-creation",
+   "keywords": [
+    "Savoy theme",
+    "Umbraco",
+    "theme setup",
+    "theme inheritance",
+    "color palette",
+    "layout folders",
+    "hotel website"
+   ],
+   "rank_tr": null,
+   "rank_en": 7,
+   "rank_keywords": 1
+  },
+  {
+   "n": 69,
+   "query_id": "q-train-031030",
+   "target": "academic-task-planner",
+   "keywords": [
+    "PDF extraction",
+    "assignment deliverables",
+    "markdown checklist",
+    "coursework",
+    "study planning"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 2
+  },
+  {
+   "n": 70,
+   "query_id": "q-train-025828",
+   "target": "ln-200-scope-decomposer",
+   "keywords": [
+    "Linear",
+    "issue creation",
+    "epics and stories",
+    "project breakdown",
+    "scope decomposition",
+    "team ID discovery",
+    "automation"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 71,
+   "query_id": "q-train-050162",
+   "target": "gemini-review",
+   "keywords": [
+    "code review",
+    "second opinion",
+    "cross-model review",
+    "pull request",
+    "authentication refactor",
+    "pre-PR check"
+   ],
+   "rank_tr": 3,
+   "rank_en": 6,
+   "rank_keywords": null
+  },
+  {
+   "n": 72,
+   "query_id": "q-train-061534",
+   "target": "group-sequential-methods",
+   "keywords": [
+    "group sequential design",
+    "clinical trial",
+    "interim analysis",
+    "alpha spending",
+    "oncology",
+    "R",
+    "gsDesign"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 73,
+   "query_id": "q-train-044091",
+   "target": "sfh-viz",
+   "keywords": [
+    "3D visualization",
+    "Hilbert curve",
+    "fractal pipe",
+    "cross section",
+    "rendering",
+    "geometry"
+   ],
+   "rank_tr": null,
+   "rank_en": 2,
+   "rank_keywords": 1
+  },
+  {
+   "n": 74,
+   "query_id": "q-train-036186",
+   "target": "Nodes Credentials Patterns",
+   "keywords": [
+    "n8n",
+    "custom node",
+    "credentials",
+    "OAuth2",
+    "API key",
+    "token refresh",
+    "TypeScript"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 75,
+   "query_id": "q-train-039944",
+   "target": "b2c-logging",
+   "keywords": [
+    "Salesforce B2C Commerce",
+    "custom logging",
+    "named log file",
+    "SFCC",
+    "product feed export",
+    "job",
+    "ERP integration"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 76,
+   "query_id": "q-train-060666",
+   "target": "dna-insert",
+   "keywords": [
+    "primer design",
+    "molecular cloning",
+    "pET-28a vector",
+    "restriction sites",
+    "linker insertion",
+    "plasmid"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 2
+  },
+  {
+   "n": 77,
+   "query_id": "q-train-009560",
+   "target": "clickup",
+   "keywords": [
+    "create task",
+    "task management",
+    "assign task",
+    "due date",
+    "priority",
+    "project list"
+   ],
+   "rank_tr": null,
+   "rank_en": 5,
+   "rank_keywords": 8
+  },
+  {
+   "n": 78,
+   "query_id": "q-train-020900",
+   "target": "terraform-infra-ops",
+   "keywords": [
+    "Terraform",
+    "Cloudflare Pages",
+    "state backend",
+    "infrastructure audit",
+    "R2 bucket",
+    "deployment failure",
+    "configuration validation"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 79,
+   "query_id": "q-train-055841",
+   "target": "test-strategy",
+   "keywords": [
+    "test strategy",
+    "test pyramid",
+    "coverage requirements",
+    "strategy document",
+    "payment reconciliation",
+    "test planning"
+   ],
+   "rank_tr": null,
+   "rank_en": 2,
+   "rank_keywords": 1
+  },
+  {
+   "n": 80,
+   "query_id": "q-train-005199",
+   "target": "tidying",
+   "keywords": [
+    "refactoring",
+    "tidy first",
+    "Kent Beck",
+    "structural changes",
+    "error handling",
+    "code cleanup",
+    "OAuth2"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 81,
+   "query_id": "q-train-018053",
+   "target": "grpo",
+   "keywords": [
+    "GRPO training",
+    "unsloth",
+    "trl",
+    "reinforcement learning",
+    "LLM fine-tuning",
+    "reasoning model",
+    "mixed precision"
+   ],
+   "rank_tr": 6,
+   "rank_en": 1,
+   "rank_keywords": 2
+  },
+  {
+   "n": 82,
+   "query_id": "q-train-011669",
+   "target": "codex-iterative-fix",
+   "keywords": [
+    "fix failing tests",
+    "CI pipeline",
+    "integration tests",
+    "autonomous loop",
+    "timeout",
+    "assertion mismatch",
+    "payment service"
+   ],
+   "rank_tr": null,
+   "rank_en": 4,
+   "rank_keywords": 2
+  },
+  {
+   "n": 83,
+   "query_id": "q-train-053700",
+   "target": "Obsidian Workflows & Second Brain Methodology",
+   "keywords": [
+    "note-taking system",
+    "personal knowledge management",
+    "inbox capture",
+    "weekly review",
+    "daily notes",
+    "Obsidian"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 84,
+   "query_id": "q-train-013389",
+   "target": "ml-pipeline-automation",
+   "keywords": [
+    "Airflow",
+    "DAG",
+    "sensor timeout",
+    "XCom",
+    "retry",
+    "Slack alert",
+    "ML retraining pipeline"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 85,
+   "query_id": "q-train-002284",
+   "target": "quota-setting-calculator",
+   "keywords": [
+    "sales forecasting",
+    "quota setting",
+    "top-down bottom-up",
+    "revenue planning",
+    "calculator",
+    "spreadsheet model",
+    "market growth"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 86,
+   "query_id": "q-train-048486",
+   "target": "BPM Transformation Partner",
+   "keywords": [
+    "maturity assessment",
+    "process maturity",
+    "healthcare organization",
+    "roadmap",
+    "governance",
+    "capability model"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 2
+  },
+  {
+   "n": 87,
+   "query_id": "q-train-021188",
+   "target": "analytic-functions",
+   "keywords": [
+    "complex analysis",
+    "Cauchy-Riemann equations",
+    "differentiability",
+    "mathematical proof",
+    "homework verification"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 88,
+   "query_id": "q-train-023008",
+   "target": "learned-skills-index",
+   "keywords": [
+    "multi-tenant",
+    "prorated billing",
+    "PostgreSQL",
+    "row-level security",
+    "Node.js service",
+    "tenant isolation",
+    "subscription billing"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 89,
+   "query_id": "q-train-030848",
+   "target": "implementing-query-pagination",
+   "keywords": [
+    "cursor pagination",
+    "Prisma",
+    "offset pagination",
+    "activity feed",
+    "database query",
+    "duplicate records"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 90,
+   "query_id": "q-train-020225",
+   "target": "slim-skill-creator",
+   "keywords": [
+    "skill creation",
+    "workflow orchestration",
+    "compliance audit",
+    "fintech",
+    "requirements gathering",
+    "dependencies",
+    "skill integration"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 91,
+   "query_id": "q-train-003459",
+   "target": "threat-modeling",
+   "keywords": [
+    "threat modeling",
+    "STRIDE",
+    "data flow",
+    "multi-tenant",
+    "security analysis",
+    "document upload",
+    "API storage"
+   ],
+   "rank_tr": 5,
+   "rank_en": 3,
+   "rank_keywords": 2
+  },
+  {
+   "n": 92,
+   "query_id": "q-train-041811",
+   "target": "decision-graph-analyzer",
+   "keywords": [
+    "decision graph",
+    "health check",
+    "orphan nodes",
+    "similarity scores",
+    "schema migration",
+    "graph integrity"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 93,
+   "query_id": "q-train-010897",
+   "target": "word-template-generator",
+   "keywords": [
+    "docx",
+    "OOXML",
+    "Word document",
+    "document export",
+    "investor materials",
+    "formatting"
+   ],
+   "rank_tr": 1,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 94,
+   "query_id": "q-train-046794",
+   "target": "google-workspace",
+   "keywords": [
+    "Google Docs",
+    "markdown conversion",
+    "Google Drive",
+    "bar chart",
+    "insert image",
+    "performance review",
+    "schedule"
+   ],
+   "rank_tr": 7,
+   "rank_en": 5,
+   "rank_keywords": 2
+  },
+  {
+   "n": 95,
+   "query_id": "q-train-026052",
+   "target": "agent-creator",
+   "keywords": [
+    "skill creation",
+    "security audit",
+    "secret scanning",
+    "dependency vulnerabilities",
+    "Python microservices",
+    "pre-merge check"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  },
+  {
+   "n": 96,
+   "query_id": "q-train-012168",
+   "target": "python-regression-statistics",
+   "keywords": [
+    "regression diagnostics",
+    "heteroscedasticity",
+    "outliers",
+    "linear regression",
+    "robust standard errors",
+    "housing prices",
+    "statistical modeling"
+   ],
+   "rank_tr": null,
+   "rank_en": 1,
+   "rank_keywords": 1
+  },
+  {
+   "n": 97,
+   "query_id": "q-train-018218",
+   "target": "component-development",
+   "keywords": [
+    "nmap",
+    "port scanning",
+    "Docker container",
+    "scanning service",
+    "dynamic ports",
+    "retry policy",
+    "network security"
+   ],
+   "rank_tr": null,
+   "rank_en": 2,
+   "rank_keywords": 4
+  },
+  {
+   "n": 98,
+   "query_id": "q-train-042422",
+   "target": "gabb-code-navigation",
+   "keywords": [
+    "code navigation",
+    "find function definition",
+    "file outline",
+    "code structure",
+    "symbol search",
+    "AST"
+   ],
+   "rank_tr": null,
+   "rank_en": 6,
+   "rank_keywords": 10
+  },
+  {
+   "n": 99,
+   "query_id": "q-train-020472",
+   "target": "mermaid-diagram-generator",
+   "keywords": [
+    "workflow diagram",
+    "flowchart",
+    "Mermaid",
+    "process visualization",
+    "parallel agents",
+    "triage routing"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": 6
+  },
+  {
+   "n": 100,
+   "query_id": "q-train-044269",
+   "target": "implementation-planner",
+   "keywords": [
+    "requirements clarification",
+    "implementation planning",
+    "event sourcing",
+    "monolith migration",
+    "microservices",
+    "integration points",
+    "research.md"
+   ],
+   "rank_tr": null,
+   "rank_en": null,
+   "rank_keywords": null
+  }
+ ]
+}

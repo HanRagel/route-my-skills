@@ -349,6 +349,23 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   kullanıcı isteklerinden kolay olabilir. SkillRet istekleri skill gövdelerinden üretildi. İstekler tek tek değil toplu verilir.
   Deneme, Claude'un aracı gerçekten çağırıp çağırmayacağını ölçmez.
 
+**Sonuç** (`experiments/phase3/results/keywords.json`; 4 çağrı, 0,20 dolar, 100 satırın 100'ü geçerli, sapma yok)
+
+| 100 istek | ilk 5 | ilk 10 |
+|---|---|---|
+| Türkçe metin (bugünkü) | 33 | 40 |
+| İngilizce anahtar kelimeler | **74** | **85** |
+| İngilizce metin (karşılaştırma) | 72 | 79 |
+| Kelimeler − Türkçe metin, %95 aralık | **+41** [31; 51] | +45 [35; 56] |
+| Kazanılan / kaybedilen istek | 42 / 1 | 47 / 2 |
+
+- **Karar: devam.** Fark +20'nin, aralığın altı +10'un üstünde. Bu, `search_skills` tasarımına geçmeye değer demektir;
+  aracın işe yaradığını göstermez.
+- Kelimeler Türkçe açığını bu sette kapatıyor: sonuç, aynı isteklerin İngilizce metniyle aynı düzeyde.
+- **Dikkat:** 10 istekte hedef skill'in adı kelimelerin içinde geçiyor. Model adı görmedi, işi tarif ederken kendisi yazdı;
+  gerçek kullanımda da olabilir. Yukarıdaki sınırlar geçerli: sayı gerçek Türkçe isteklerde daha düşük çıkabilir.
+- **Açık soru:** Claude aracı kendiliğinden çağıracak mı ve bunun ek süre ile token maliyeti ne olacak? Ölçülecek.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
