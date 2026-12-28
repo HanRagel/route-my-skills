@@ -185,3 +185,35 @@ def test_short_messages_with_any_other_word_are_searched(go_on_index, prompt):
 def test_go_on_words_are_stored_normalised():
     assert all(hook.normalise(w) == w for w in hook.GO_ON)
     assert not hook.only_go_on("") and not hook.only_go_on("...")
+
+
+SEARCH_SENTENCE = "the search_skills tool can search again with English keywords"
+
+
+def test_search_note_only_for_turkish_messages_and_only_with_the_option(index):
+    turkish = context(run("PDF şablon dosyalarını birleştir", index, "--search"))
+    assert turkish.endswith(SEARCH_SENTENCE + ".") and "- pdf-tools:" in turkish
+    english = context(run("merge pdf files", index, "--search"))
+    assert SEARCH_SENTENCE not in english and "- pdf-tools:" in english
+
+
+def test_search_note_alone_when_nothing_matches(index):
+    assert context(run("zeplin kurulumunu değiştirelim", index, "--search")) == hook.SEARCH_NOTE
+
+
+@pytest.mark.parametrize("prompt", ["", "  \n ", "/pdf şablon birleştir", "devam et", "tamamdır, onaylıyorum"])
+def test_search_note_keeps_the_silent_messages_silent(index, prompt):
+    assert run(prompt, index, "--search") == b""
+
+
+def test_without_the_option_the_output_is_unchanged(index, tmp_path):
+    for prompt in ("PDF şablon dosyalarını birleştir", "merge pdf files", "zeplin kurulumunu değiştirelim", "devam et"):
+        plain, logged = run(prompt, index), run(prompt, index, str(tmp_path / "log.jsonl"))
+        assert plain == logged and SEARCH_SENTENCE not in plain.decode()
+
+
+def test_log_works_next_to_the_option(index, tmp_path):
+    log = tmp_path / "log.jsonl"
+    assert SEARCH_SENTENCE in context(run("PDF şablon birleştir", index, "--search", str(log)))
+    assert json.loads(log.read_text(encoding="utf-8"))["suggestions"][0]["name"] == "pdf-tools"
+    assert SEARCH_SENTENCE in context(run("PDF şablon birleştir", index, str(log), "--search"))  # either order

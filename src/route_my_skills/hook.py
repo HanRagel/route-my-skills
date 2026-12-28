@@ -18,7 +18,7 @@ import sys
 import time
 
 from .search import open_index, search
-from .text import WORD_RE, normalise
+from .text import WORD_RE, looks_turkish, normalise, one_line
 
 DEADLINE = 2.0  # seconds; the timeout in the settings entry is a second net, but Claude Code shows a notice for it
 MAX_SKILLS = 5
@@ -27,6 +27,10 @@ DESCRIPTION_CHARS = 120
 HEAD = ("route-my-skills: skills from a local library that share words with this message. This is an automatic keyword "
         "match and may be wrong. If none fits the request, ignore this list. If one fits, its instructions are in the "
         "SKILL.md file at the path shown.")
+# Added for a Turkish-looking message when the installer was run with --search, because the descriptions in the index
+# are English and the keyword match misses more often there (docs/PLAN.md 4.10).
+SEARCH_NOTE = ("The skill descriptions are in English. If none of the suggested skills fits and the task may need one, "
+               "the search_skills tool can search again with English keywords.")
 
 # "Go on" messages, in the form that `normalise` gives. A message is silenced only if all of its words are here; a short
 # message with any other word ("pdf oluştur") is searched as usual.
@@ -62,19 +66,12 @@ def only_go_on(text):
     return bool(words) and GO_ON.issuperset(words)
 
 
-def one_line(text, limit):
-    """Collapse whitespace, cut, and escape angle brackets so that a description cannot imitate a system tag."""
-    text = " ".join(text.split())
-    text = text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
-    return text.replace("<", "&lt;").replace(">", "&gt;")
-
-
 def suggestion(hits):
     return "\n".join([HEAD] + [f"- {one_line(name, 64)}: {one_line(desc, DESCRIPTION_CHARS)} ({path})"
                                for name, desc, path, _ in hits])
 
 
-def respond(raw, index):
+def respond(raw, index, search_note=False):
     """(text searched, hits, JSON output) for the hook's stdin; the output is "" when there is nothing to add."""
     text = request_text(json.loads(raw).get("prompt"))
     if not text or only_go_on(text) or not os.path.isfile(index):
@@ -84,11 +81,13 @@ def respond(raw, index):
         hits = search(db, text, MAX_SKILLS)
     finally:
         db.close()
-    if not hits:
+    note = SEARCH_NOTE if search_note and looks_turkish(text) else ""
+    if not hits and not note:
         return text, [], ""
+    context = "\n\n".join(part for part in (suggestion(hits) if hits else "", note) if part)
     # ASCII-only JSON, so the console code page does not matter
     return text, hits, json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
-                                                          "additionalContext": suggestion(hits)}})
+                                                          "additionalContext": context}})
 
 
 def write_log(path, start, text, hits, error=None):
@@ -106,15 +105,18 @@ def _give_up():
 
 
 def main(args):
+    """args: the index, then any of `--search` (the note above) and a log file, in any order."""
     start = time.perf_counter()
     _thread.start_new_thread(_give_up, ())
+    flags = args[1:]
+    log = next((a for a in flags if not a.startswith("--")), None)
     text, hits, out, error = "", [], "", None
     try:
-        text, hits, out = respond(sys.stdin.buffer.read(), args[0])
+        text, hits, out = respond(sys.stdin.buffer.read(), args[0], "--search" in flags)
         if out:
             sys.stdout.write(out)
             sys.stdout.flush()
     except Exception as e:
         error = f"{type(e).__name__}: {e}"
-    if len(args) > 1 and (text or error):  # the log is off unless the installer was run with --log
-        write_log(args[1], start, text, hits, error)
+    if log and (text or error):  # the log is off unless the installer was run with --log
+        write_log(log, start, text, hits, error)

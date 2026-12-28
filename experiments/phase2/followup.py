@@ -21,18 +21,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fields import KS, ROOT, TR_STOP, build, query_tokens, read_jsonl, summary  # noqa: E402
-from route_my_skills.text import WORD_RE, normalise  # noqa: E402
+from route_my_skills.text import TR_EVIDENCE, looks_turkish  # noqa: E402
 
-TR_CHARS = set("çğışöüÇĞİŞÖÜ")
+# The rule and its word list now live in src/route_my_skills/text.py, because the hook and the MCP server use them too.
 # English words that are also in the Turkish stop list after normalisation do not count as evidence.
-TR_EVIDENCE = TR_STOP - {"o", "da", "de", "mi", "ben", "her", "once", "bin", "ya", "ki", "var", "su", "en", "cok", "bir"} | {"bir", "cok"}
-
-
-def looks_turkish(text):
-    """At least 15 % of the words have a Turkish letter or are common Turkish function words."""
-    words = WORD_RE.findall(text)
-    hits = sum(bool(TR_CHARS & set(w)) or normalise(w) in TR_EVIDENCE for w in words)
-    return bool(words) and hits >= 0.15 * len(words)
+assert TR_EVIDENCE == TR_STOP - {"o", "da", "de", "mi", "ben", "her", "once", "bin", "ya", "ki", "var", "su", "en",
+                                 "cok", "bir"} | {"bir", "cok"}
 
 
 class FastBM25F:

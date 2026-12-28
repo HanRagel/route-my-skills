@@ -366,6 +366,27 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   gerçek kullanımda da olabilir. Yukarıdaki sınırlar geçerli: sayı gerçek Türkçe isteklerde daha düşük çıkabilir.
 - **Açık soru:** Claude aracı kendiliğinden çağıracak mı ve bunun ek süre ile token maliyeti ne olacak? Ölçülecek.
 
+### 4.11 search_skills aracının ilk sürümü (2026-12-28)
+§4.10'un "devam" kararı üzerine yazıldı. Deneysel ve varsayılan olarak kapalı.
+- **Sunucu** (`src/route_my_skills/mcp_server.py`): stdio üzerinden satır başına bir JSON-RPC mesajı, yalnızca stdlib,
+  SDK yok. Tek araç `search_skills`, tek zorunlu alan `query`, en fazla 5 aday (ad, kısa açıklama, SKILL.md yolu).
+  Araç tanımı 807 karakter, açıklaması 408.
+- **Sürüm anlaşması:** Claude Code'un yeni istemcisi önce `server/discover` soruyor; sunucu -32601 dönüyor, belgelenmiş
+  geri dönüş yolu da `initialize` el sıkışması (MCP 2026-07-28, stdio geriye dönük uyumluluk). `initialize`'da
+  istemcinin sürümü destekleniyorsa aynısı, değilse en yenisi (2025-11-25) dönüyor.
+- **İndeks her aramada açılıp kapanıyor**, yoksa Windows'ta sunucu açıkken `rms index` dosyayı değiştiremez. Bir test
+  bunu sunucu açıkken indeksi yenileyerek doğruluyor.
+- **Hook:** seçenek açıkken ve mesaj Türkçe görünüyorsa (`looks_turkish`, §4.4'ün kuralı, artık `src/` içinde) öneriye
+  aracı hatırlatan bir cümle ekleniyor. Seçenek kapalıyken çıktı birebir eskisi gibi; bir test bunu karşılaştırıyor.
+- **Kurulum:** `rms install --search`. `~/.claude.json` dosyasına dokunulmuyor; `claude mcp add` komutu ve izin kuralı
+  yalnızca ekrana yazılıyor, çalıştırmak kullanıcıya bırakılıyor. Eski kurulumlar aynı şekilde çalışmaya devam ediyor.
+- **Ölçüm** (aynı bilgisayar, Store Python'u, 3.000 skill, 200'er çalıştırma): seçenek açıkken hook p95 **172 ms**
+  (sınır 200 ms; aynı koşuda Python'un boş açılışı p95 105 ms, seçeneksiz ölçümdeki 97 ms'ye karşı, yani farkın bir
+  kısmı makinenin o anki durumu). Sunucunun açılıp `initialize`'a cevap vermesi p95 103 ms; açık sunucuda bir arama
+  p95 **2,8 ms**; aracın cevabı p95 1.202 karakter.
+- **Ölçülmedi:** Claude aracı kendiliğinden çağırıyor mu, çağırınca doğru skill'i açıyor mu, ek token maliyeti ne.
+  Sıradaki deney bu.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |

@@ -624,3 +624,28 @@ gerçek yönlendirici önerileriyle karşılaştırmak (`claude -p` gerektirir, 
 
 **Sonraki adım (kullanıcı kararı):** `search_skills` aracının tasarımı ve Claude'un onu kendiliğinden çağırıp çağırmadığını ölçen
 küçük bir deneme.
+
+## 2026-12-28 — Oturum 19 (Windows): search_skills aracının ilk sürümü
+
+- `phase4-search-skills` dalı. Yeni: `src/route_my_skills/mcp_server.py` (stdio MCP sunucusu, tek araç `search_skills`),
+  `_mcp_entry.py`, `rms mcp` komutu, `rms install --search` seçeneği ve hook'un Türkçe mesajlara eklediği tek cümlelik
+  hatırlatma. `looks_turkish` kuralı değişmeden `src/route_my_skills/text.py` içine taşındı; `experiments/phase2/followup.py`
+  artık oradan alıyor ve eski türetmeyi bir `assert` ile doğruluyor. Kararlar PLAN §4.11'de.
+- **Ölçüm** (Store Python'u, 3.000 skill, 200'er çalıştırma): seçenek açıkken hook p95 **172 ms** (sınır 200 ms; aynı koşuda
+  Python'un boş açılışı 105 ms, önceki koşuda 97 ms idi). Sunucunun açılışı p95 103 ms, açık sunucuda arama p95 **2,8 ms**,
+  araç tanımı 807 karakter.
+- **Testler:** 114 test geçti, 1'i atlandı (yalnızca POSIX izinleri). `tests/test_mcp.py` eklendi (9 test: gerçek alt süreçle protokol akışı, sürüm
+  anlaşması, bozuk girdi, bilinmeyen araç, Türkçe sorgu, eksik ve bozuk indeks, sunucu açıkken indeksin yenilenmesi, uzun
+  sorgu). Hook ve kurulum testlerine 7 test eklendi.
+- `~/.claude.json` dosyasına dokunulmadı, `claude mcp add` komutu yalnızca ekrana yazılıyor. `claude -p` çağrısı yok.
+  `main`'e birleştirme ve PR yok.
+
+## 2026-12-28 — Oturum 20 (bulut): PR 8 incelemesi ve düzeltmeler
+
+- `claude mcp add` komutu artık hangi klasörde çalıştırılacağını söylüyor; `--user` kurulumunda kapsam `user`.
+- Bozuk UTF-8, yarım surrogate ya da çok derin JSON içeren bir satır sunucuyu kapatıyordu; artık hata cevabı dönüyor.
+- `one_line` tek yerde (`text.py`). PLAN.md'de silinen "5. Yol haritası" başlığı geri kondu. `claude -p` çağrısı yok.
+- Windows süreleri bu düzeltmelerden önce ölçüldü; yeniden ölçülmedi.
+
+**Sonraki adım (kullanıcı kararı):** Claude'un aracı kendiliğinden çağırıp çağırmadığını ve ek token maliyetini ölçen
+küçük bir canlı deneme.

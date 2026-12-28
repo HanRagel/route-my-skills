@@ -192,6 +192,13 @@ rms uninstall --project path/to/a/project
   change permissions; you can allow your library folder with a `Read(...)` rule.
 - **Log:** off by default. `rms install --log` writes requests, suggestions and times to a file next to the index, in
   plain text and only on your computer.
+- **Experimental, off by default:** `rms install --search` adds a `search_skills` tool, so that Claude can search the
+  library itself with its own English keywords. With the option on, the hook adds one sentence about the tool to
+  messages that look Turkish, and the installer prints the `claude mcp add` command for the server; you run that
+  command yourself. The server speaks MCP over stdin and stdout and needs no extra package. Why: English keywords
+  written by Claude found the right skill in the top five for 74 of 100 Turkish requests, against 33 for the Turkish
+  text ([section 4.10](docs/PLAN.md)). Whether Claude calls the tool when it would help is **not measured yet**, so the
+  tool may be useless in practice.
 - **Without folders,** `rms index` reads the folders Claude Code uses, including skills synced from claude.ai. Skills
   with `disable-model-invocation: true` are left out.
 
@@ -250,7 +257,7 @@ embedding-only search, meta-router and SkillRoute. The full plan is in [`docs/PL
 | [`experiments/phase1/`](experiments/phase1) | Retrieval comparisons and results |
 | [`experiments/phase2/`](experiments/phase2) | Retrieval experiments: skill body, Turkish translation, long requests |
 | [`experiments/phase3/`](experiments/phase3) | The shipped router and hook: quality, speed and the threshold experiment |
-| [`src/route_my_skills/`](src/route_my_skills) | The router: parser, index, search, command line, hook and installer |
+| [`src/route_my_skills/`](src/route_my_skills) | The router: parser, index, search, command line, hook, installer and MCP server |
 | [`tests/`](tests) | Tests for the router, the hook, the installer and the statistical analysis |
 
 To run the tests:
@@ -280,6 +287,10 @@ skill'i gerçekten kullanıyor mu?
   eşdeğerlerle 13). Türkçe 15 istekte bu sayı yalnızca 2 (eşdeğerlerle 3). Şu anki öncelik bu.
 - Hook'un tamamı, Python'un açılışı dahil, 3.000 skill'de p95 155 ms sürüyor (tek bir Windows bilgisayarda, Microsoft
   Store Python'uyla). Mesaj başına yaklaşık 300 token ekliyor.
+- Türkçe istekler için Claude'un yazdığı İngilizce anahtar kelimeler, doğru skill'i 100 istekten 74'ünde ilk beşe
+  koydu; Türkçe metnin kendisiyle bu sayı 33. Buna dayanarak Claude'un kütüphaneyi kendi arayabilmesi için deneysel bir
+  `search_skills` aracı eklendi (`rms install --search`, varsayılan olarak kapalı). **Claude'un aracı gerçekten
+  çağırıp çağırmadığı henüz ölçülmedi.**
 - Skill gerekmeyen mesajları ayıracak güvenilir bir eşik bulunamadı. Hook bu mesajlarda da öneri verebiliyor.
 
 Ayrıntılı plan [`docs/PLAN.md`](docs/PLAN.md), çalışma günlüğü [`docs/GUNLUK.md`](docs/GUNLUK.md) dosyasında.

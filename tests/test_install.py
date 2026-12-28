@@ -123,3 +123,39 @@ def test_empty_index_warns(tmp_path, capsys):
     assert rms(tmp_path, "index", str(tmp_path / "empty")) == 0
     err = capsys.readouterr().err
     assert "WARNING: no skills were found" in err and str(tmp_path / "empty") in err
+
+
+def test_search_option_writes_the_flag_and_prints_the_commands(tmp_path, project, capsys):
+    assert rms(tmp_path, "install", "--project", str(project), "--search") == 0
+    h = read(project / ".claude" / "settings.local.json")["hooks"]["UserPromptSubmit"][0]["hooks"][0]
+    assert h["args"][-1] == "--search" and str(install.ENTRY) in h["args"]
+    out = capsys.readouterr().out
+    assert "claude mcp add --transport stdio --scope local rms -- " in out
+    assert f'"{install.SERVER}" "{tmp_path / "index.db"}"' in out
+    assert "mcp__rms__search_skills" in out and "claude mcp remove --scope local rms" in out
+    assert f"in {project.resolve()} " in out  # local scope depends on the folder the command is run in
+
+
+def test_search_option_for_the_user_adds_the_server_for_all_projects(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(install.Path, "home", lambda: tmp_path)
+    assert rms(tmp_path, "install", "--user", "--search") == 0
+    out = capsys.readouterr().out
+    assert "--scope user rms -- " in out and "claude mcp remove --scope user rms" in out and "--scope local" not in out
+
+
+def test_without_the_search_option_the_entry_is_unchanged(tmp_path, project, capsys):
+    assert rms(tmp_path, "install", "--project", str(project)) == 0
+    h = read(project / ".claude" / "settings.local.json")["hooks"]["UserPromptSubmit"][0]["hooks"][0]
+    assert h == install.handler(tmp_path / "index.db") and "--search" not in h["args"]
+    assert "claude mcp add" not in capsys.readouterr().out
+
+
+def test_search_entry_is_replaced_and_removed(tmp_path, project):
+    settings = project / ".claude" / "settings.local.json"
+    assert rms(tmp_path, "install", "--project", str(project), "--search") == 0
+    assert rms(tmp_path, "install", "--project", str(project)) == 0  # installing again drops the option
+    groups = read(settings)["hooks"]["UserPromptSubmit"]
+    assert len(groups) == 1 and "--search" not in groups[0]["hooks"][0]["args"]
+    assert rms(tmp_path, "install", "--project", str(project), "--search") == 0
+    assert rms(tmp_path, "uninstall", "--project", str(project)) == 0
+    assert "hooks" not in read(settings)

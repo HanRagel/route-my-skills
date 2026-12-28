@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 ENTRY = Path(__file__).resolve().with_name("_hook_entry.py")
+SERVER = Path(__file__).resolve().with_name("_mcp_entry.py")
 # One line without quotes, so that it is passed unchanged on every system. If the package was moved or deleted, or another
 # branch is checked out, it exits with 0; `python <missing file>` would exit with 2, which blocks every message.
 BOOT = ("import os,sys;p=sys.argv[1];os.path.isfile(p) or os._exit(0);"
@@ -36,8 +37,10 @@ def is_store_python(exe):
     return "windowsapps" in str(exe).lower()
 
 
-def handler(index, log=None, python=None):
+def handler(index, log=None, python=None, search=False):
     args = ["-I", "-S", "-c", BOOT, str(ENTRY), str(Path(index).resolve())]
+    if search:
+        args.append("--search")
     return {"type": "command", "command": str(python or hook_python()),
             "args": args + ([str(Path(log).resolve())] if log else []), "timeout": TIMEOUT}
 
@@ -113,11 +116,11 @@ def _backup_dir(index):
     return Path(index).resolve().parent / "settings-backups"
 
 
-def install(path, index, log=None, python=None):
+def install(path, index, log=None, python=None, search=False):
     """Returns (changed, backup path or None). Installing again replaces our entry. Backups go next to the index."""
     path, old = Path(path), _read(Path(path))
     new = _without_ours(old)
-    new.setdefault("hooks", {}).setdefault(EVENT, []).append({"hooks": [handler(index, log, python)]})
+    new.setdefault("hooks", {}).setdefault(EVENT, []).append({"hooks": [handler(index, log, python, search)]})
     if new == old:
         return False, None
     return True, _write(path, new, _backup_dir(index))
@@ -129,3 +132,13 @@ def uninstall(path, index):
     if new == old:
         return False, None
     return True, _write(path, new, _backup_dir(index))
+
+
+def mcp_add_command(index, python=None, scope="local"):
+    """The `claude mcp add` command for the search_skills server, from code.claude.com/docs/en/mcp (read 2026-12-28).
+
+    Local scope adds the server to the folder the command is run in; user scope adds it to all projects.
+    Everything after `--` is the command Claude Code runs, untouched. We print the command instead of writing
+    ~/.claude.json ourselves, because that file is Claude Code's own."""
+    return (f'claude mcp add --transport stdio --scope {scope} rms -- "{python or hook_python()}" -I '
+            f'"{SERVER}" "{Path(index).resolve()}"')

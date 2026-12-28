@@ -1,4 +1,5 @@
-"""Command line: `rms index`, `rms route "..."`, and `rms install` / `rms uninstall` for the Claude Code hook."""
+"""Command line: `rms index`, `rms route "..."`, `rms install` / `rms uninstall` for the Claude Code hook, and
+`rms mcp` for the experimental search_skills server."""
 import argparse
 import json
 import sys
@@ -54,12 +55,18 @@ def cmd_route(args):
     return 0
 
 
+def cmd_mcp(args):
+    from .mcp_server import main as serve  # imported here, so `rms index` does not pay for it
+
+    return serve(args.index)
+
+
 def cmd_install(args):
     path = install.settings_path(args.project)
     log = Path(args.index).resolve().with_name("hook-log.jsonl") if args.log else None
     python = install.hook_python()
     try:
-        changed, backup = install.install(path, args.index, log, python)
+        changed, backup = install.install(path, args.index, log, python, args.search)
     except install.SettingsError as e:
         print(e, file=sys.stderr)
         return 2
@@ -73,6 +80,16 @@ def cmd_install(args):
               "longer than with Python from python.org.", file=sys.stderr)
     if not Path(args.index).is_file():
         print(f"warning: no index at {args.index}; the hook stays silent until you run `rms index`", file=sys.stderr)
+    if args.search:
+        scope = "user" if args.user else "local"
+        where = "in any folder" if args.user else f"in {Path(args.project).resolve()} (it adds the tool to that folder only)"
+        print("\nThe hook will now also tell Claude about the search_skills tool for messages that look Turkish. The "
+              "tool itself is a separate MCP server, which Claude Code starts. To add it, run this "
+              f"{where}:\n\n"
+              f"  {install.mcp_add_command(args.index, python, scope)}\n\n"
+              "and allow the tool, either by answering the question Claude Code asks the first time, or by adding this "
+              'to your settings:\n\n  "permissions": {"allow": ["mcp__rms__search_skills"]}\n\n'
+              f"To take the server out again, run in the same place: claude mcp remove --scope {scope} rms")
     return 0
 
 
@@ -95,6 +112,7 @@ def main(argv=None):
     pi.add_argument("skills", nargs="*", help="skill folders, first wins on a name clash "
                     "(default: managed, ~/.claude/skills, .claude/skills from here up to the git root, then skills synced "
                     "from claude.ai)")
+    sub.add_parser("mcp", help="run the experimental search_skills MCP server on stdin and stdout")
     pr = sub.add_parser("route", help="show the best skills for a request")
     pr.add_argument("query")
     pr.add_argument("-k", type=int, default=5)
@@ -107,11 +125,14 @@ def main(argv=None):
         if name == "install":
             p.add_argument("--log", action="store_true", help="keep a local log of requests, suggestions and times "
                            "next to the index (off by default)")
+            p.add_argument("--search", action="store_true", help="experimental: tell Claude about the search_skills "
+                           "tool for messages that look Turkish, and print how to add the MCP server (off by default)")
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):  # piped output on Windows defaults to a legacy code page
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
-    return {"index": cmd_index, "route": cmd_route, "install": cmd_install, "uninstall": cmd_uninstall}[args.cmd](args)
+    return {"index": cmd_index, "route": cmd_route, "mcp": cmd_mcp,
+            "install": cmd_install, "uninstall": cmd_uninstall}[args.cmd](args)
 
 
 if __name__ == "__main__":
