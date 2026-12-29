@@ -118,6 +118,7 @@ scorer, also Opus 5.6, compared each pair twice with the order swapped; a win ne
 - **"Without" means Claude with no skill library at all.** The test does not say whether the router is better or worse
   than installing the same 3,000 skills in the normal way.
 - The score is one model's preference, not the satisfaction of real users.
+- The search settings have changed since this trial, and it has not been repeated.
 
 Data: [quality trial](experiments/phase4/results/quality.json) · design and details in [`docs/PLAN.md`](docs/PLAN.md),
 section 4.13 (Turkish)
