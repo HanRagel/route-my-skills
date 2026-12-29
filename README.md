@@ -132,13 +132,13 @@ section 4.13 (Turkish)
 | Library with suggestions | **25 / 30** (83%) |
 
 The difference is +63 points (97.5% CI +37 to +78). **This is an upper bound:** the suggestions were written by hand, with
-the right skill always first. On the same requests, the real search puts it in the top three for only 13 of 30, counting
-equivalents accepted in advance. The library setup also removes the long list, and the experiment cannot separate that
+the right skill always first. On the same requests, the real search puts it in the five suggestions for only 15 of 30,
+and in the first three for 10, counting equivalents accepted in advance. The library setup also removes the long list, and the experiment cannot separate that
 from the effect of the suggestion. In an earlier probe with other requests, Claude Code's own list did better (5 of 8).
 
 Data: [decision](experiments/phase0/results/gate_decision_look1.json) ·
 [no hook](experiments/phase0/results/gate_A_summary.json) · [with suggestions](experiments/phase0/results/gate_C_summary.json) ·
-[probe](experiments/phase0/results/scale_summary.json) · [real search](experiments/phase2/results/gate_final.json)
+[probe](experiments/phase0/results/scale_summary.json) · [real search](experiments/phase5/results/gate.json)
 
 ### 3. Do English keywords help with Turkish requests?
 
@@ -150,7 +150,8 @@ Data: [decision](experiments/phase0/results/gate_decision_look1.json) ·
 | English keywords that Claude wrote from the Turkish request | **74 / 100** |
 | The same request in English | 72 / 100 |
 
-The Turkish requests were translated from English, so real ones may be harder.
+The Turkish requests were translated from English, so real ones may be harder. The search settings have changed since
+this trial; with the current ones the three rows give 36, 78 and 81.
 
 Data: [keyword trial](experiments/phase3/results/keywords.json)
 
@@ -174,15 +175,18 @@ Data: [live trial](experiments/phase3/results/live.json)
 
 | Test | Result |
 |---|---|
-| Right skills found in the top 5, 2,000 SkillRet requests, 10,123 skills | 66.3% |
+| Right skill in the top 5, 4,000 SkillRet requests with one right skill, 9,168 skills | 93.7% |
+| The same requests cut to 8 random words | 54.7% |
+| Right skills found in the top 5, 2,000 mixed SkillRet requests, 10,123 skills | 66.9% |
 | Whole hook, about 3,000 skills, one Windows 11 laptop, 200 runs | 141 ms median, 155 ms p95 |
 | Tokens added per message (estimate) | about 300 |
 
-SkillRet requests were generated from the skill texts, which probably inflates the first number. More than half of the
+SkillRet requests were generated from the skill texts, which probably inflates these numbers. In the mixed set, many
+requests have two or three listed skills, and some of those do not fit the request. More than half of the
 hook's time is the start of Python (Microsoft Store version). Adding `multilingual-e5-small` embeddings made an earlier version worse
 (−4.1 points), so the router uses keywords only.
 
-Data: [search](experiments/phase3/results/check_router.json) · [hook timing](experiments/phase3/results/hook_windows.json) ·
+Data: [one right skill](experiments/phase5/results/siblings.json) · [mixed](experiments/phase5/results/router.json) · [hook timing](experiments/phase3/results/hook_windows.json) ·
 [embeddings](experiments/phase1/results/compare_train_2000.json)
 
 ## Known limits

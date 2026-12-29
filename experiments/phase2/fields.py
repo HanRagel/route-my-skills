@@ -66,7 +66,7 @@ def build(skills, body=None, body_weight=0.0, translations=None):
         fields["body"] = (body_weight, 0.75)
     if translations is not None:
         fields.update(name_tr=DEFAULT_FIELDS["name"], description_tr=DEFAULT_FIELDS["description"])
-    m = BM25F(fields)
+    m = BM25F(fields, k1=1.2)  # the default when this experiment ran
     for s in skills:
         doc = {"name": tokens(s["name"].replace("-", " ")), "description": tokens(s.get("description") or "")}
         if body:
