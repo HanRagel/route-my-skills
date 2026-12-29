@@ -533,6 +533,21 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   takipleri `TODO` olarak işaretledi, router kolu işaretlemedi; s05'te (Next.js iskeleti) router iki skill açıp daha
   dağınık ve uzun bir cevap verdi.
 
+### 4.15 Ne zaman susmalı? İkinci deneme: ön kayıt (2026-12-29, ölçümden önce yazıldı)
+- **Neden:** §4.13'te skill gerektirmeyen isteklerde zarar işareti çıktı ve yönlendirici kolu %76 fazla girdi token'ı kullandı.
+  İlk denemede (`experiments/phase3/threshold.py`) dört sinyalin hiçbiri ölçütü geçmedi; eşikler uzun isteklerden kısalara
+  taşınmıyordu.
+- **Yeni sinyaller** (`experiments/phase6/silence.py`): eşleşen en ayırt edici kelime (ad + açıklamada ya da yalnızca adda),
+  isteğin ne kadarının tek bir skill'in ad ve açıklamasında geçtiği, ilk beş skill'in birbirine benzerliği ve bunları eski
+  dört sinyalle birleştiren lojistik regresyon (sinyalleri ağırlıklandırıp tek puana çeviren basit bir model).
+- **Ayar** yalnızca SkillRet train havuzundaki 1.000 ayar isteğinde. Her istek üç uzunlukta kullanılıyor: bütün, rastgele
+  16 ve 8 kelimelik parça. Eşik, üçünde de doğru ilk beşlerin %95'ini tutan en yüksek değer. Seçim: doğru skill'ler
+  çıkarılınca aynı istekleri en çok susturan sinyal.
+- **Kabul kuralı ilk denemeyle aynı:** seçilen sinyal, 10.123 ve 3.000 skill'de her rapor setinde (train_2000, kısa EN,
+  kısa TR) doğru ilk beşlerin en az %90'ını tutmalı ve "skill gerekmiyor" mesajlarının her dilde en az %50'sini susturmalı.
+  Tek bir koşul bile tutmazsa hook değişmez. Seçilmeyen bir sinyal bu koşudan benimsenemez.
+- §4.13'ün 26 isteği seçimden sonra bir kez, yalnızca bilgi için puanlanır. Kapı istekleri ve eval havuzu okunmaz.
+- **Bilinen sınırlar:** "skill gerekmiyor" mesajları sentetik ve 60 tane; bu rapor seti ikinci kez kullanılıyor.
 
 
 | Aşama | İçerik | Çıkış ölçütü |
