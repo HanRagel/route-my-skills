@@ -55,7 +55,7 @@ def run_bm25f(skills, queries, k):
     from route_my_skills.bm25f import BM25F
     from route_my_skills.text import tokens
 
-    m = BM25F()
+    m = BM25F(k1=1.2)  # the default when this experiment ran
     for s in skills:
         m.add({"name": tokens(s["name"].replace("-", " ")), "description": tokens(s.get("description") or "")})
     return [[skills[d]["id"] for d, _ in m.top(tokens(q["query"]), k)] for q in queries]

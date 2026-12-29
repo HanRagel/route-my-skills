@@ -533,6 +533,49 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   takipleri `TODO` olarak işaretledi, router kolu işaretlemedi; s05'te (Next.js iskeleti) router iki skill açıp daha
   dağınık ve uzun bir cevap verdi.
 
+### 4.14 Benzer skill'ler arasından seçim (2026-12-28)
+Soru: birbirine benzeyen çok sayıda skill yarışınca doğru olanı ilk 5'e daha sık sokabilir miyiz? Yöntem ve karar kuralı,
+doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c2a8`); bu bölüm sonuçtan sonra yazıldı.
+`claude -p` çağrısı yok, eval havuzu okunmadı.
+
+- **Veri:** SkillRet train havuzu, her addan bir skill (9.168), yalnızca **tek hedefli** istekler. Çok hedefli isteklerde
+  bazı etiketler istekle ilgisiz (ör. fiyatlandırma testi isteğinde `close` skill'i). Ayar setinde eski R@5: 1 hedefte %93,
+  2 hedefte %64, 3 hedefte %49. Yani %66'lık genel sayı aramayı olduğundan kötü gösteriyor olabilir; payı ölçülmedi.
+- **Kısaltılmış istek:** isteğin rastgele 8 farklı kelimesi; kısa mesaj yerine geçen yapay ve zor bir ölçü.
+- **Kalabalık hedef:** en yakın komşusuyla TF-IDF kosinüsü ≥ 0,50 (Aşama 0'daki "zor" sınıfı).
+- **Karar: `weights` kabul edildi.** Gövde ağırlığı 0,1 → 0,2, gövde uzunluk düzeltmesi b 0,75 → 1,0, k1 1,2 → 0,8.
+
+| R@5, ayrılmış 4.000 istek (kısa setler 93'er) | Eski | Yeni | Fark [%95] |
+|---|---|---|---|
+| kalabalık, tam istek (938) | 88,8 | 92,3 | +3,5 [2,1; 5,0] |
+| kalabalık, kısaltılmış (938) | 40,5 | **49,6** | **+9,1 [6,9; 11,3]** |
+| diğer, tam istek (3.062) | 92,0 | 94,1 | +2,0 [1,4; 2,7] |
+| diğer, kısaltılmış (3.062) | 47,0 | 56,3 | +9,3 [8,2; 10,5] |
+| kısa İngilizce | 76,3 | 83,9 | +7,5 [2,2; 14,0] |
+| kısa Türkçe | 35,5 | 38,7 | +3,2 [−3,2; 9,7] |
+
+- **Kapının 30 isteğinde kazanç yok:** ilk 5 (ikizlerle) 15 → 15, ilk 3 13 → **10**, hedefin kendisi ilk 5'te 13 → 14. Veto
+  sınırı ilk 5'te 3 düşüştü, aşılmadı. SkillRet istekleri gövdelerden üretildiği için kazancın bir kısmı bu veriye özgü olabilir.
+- **a7 (Tailwind) çözülmedi:** aynı arama sorgusunda hedef 12. sıradan 14. sıraya geçti.
+- **Hafif İngilizce ek atma kabul edilmedi:** kısaltılmış isteklerde +2 puan, ama kısa Türkçe sette −2,15 puan (93 istekte 2);
+  kural en çok 2 puan kayba izin veriyordu.
+- **Ayar setinde (1.500 istek, yaklaşık 40 ayar) elenenler:** adaylar arasında yeniden hesaplanan kelime ağırlığı (yerel IDF,
+  en çok +0,4 puan), başlık alanı, isteğin kapsanma oranı, alanları ayrı doyurma, ikizleri toplama.
+- **İkizleri toplama neden elendi:** ilk 5'teki yerlerin yalnızca %2'si gövdesi çok benzer (≥ 0,80) bir skill'e gidiyor ve
+  toplama R@5'i artırmadı (0 ile −0,3 puan). Gövdesi benzer skill'ler çoğu zaman aynı işi yapmıyor: `ftpc-storage` okur,
+  `ftpc-storage-write` yazar. SkillRet ikizleri baştan birleştirdiği için gerçek bir kütüphanede oran daha yüksek olabilir.
+- **Tüm havuz (10.123 skill, gönderilen kod):** 2.000 istekte R@5 66,3 → 66,9; kısa İngilizce 72 → 81; kısa Türkçe 33 → 36;
+  §4.10'daki İngilizce anahtar kelimelerle 74 → 78. Hook süresi Linux'ta aynı (p95 36 ve 32 ms); Windows'ta ölçülecek.
+- **Ek denetim, kural ölçümden önce yazıldı:** §4.13'ün 20 S isteği (gövde okunmadan yazıldılar) eski ve yeni ağırlıklarla bir
+  kez aranır; `siblings.py quality`. Hedefin kendisi sayılır, bu sette kabul edilmiş ikiz yok. İlk 5 ve ilk 3'ün ikisi de
+  düşmezse birleştirme önerilir; biri 2 ya da daha fazla düşerse PR'ın kapatılması önerilir; arası belirsizdir ve `main`
+  olduğu gibi kalır. Bu isteklerle ayar yapılmaz.
+  - **Sonuç: birleştirme öneriliyor.** İlk 5 11 → 11, ilk 3 7 → 9 (20 istekte). Hedefin sırası 9 istekte iyileşti, 3'ünde
+    kötüleşti, 8'inde aynı. İlk 5'e bir hedef girdi (s10), biri çıktı (s01).
+  - 20 istek yalnızca büyük bir bozulmayı gösterebilir. Kapının 30 isteğiyle birlikte hedef ilk 5'te 24 → 25, ilk 3'te
+    16 → 16: SkillRet dışında ne kazanç ne zarar gösterildi.
+- Ağırlıklar indeks kurulurken uygulanır: etkili olması için `rms index` yeniden çalıştırılmalı.
+
 ### 4.15 Ne zaman susmalı? İkinci deneme: ön kayıt (2026-12-29, ölçümden önce yazıldı)
 - **Neden:** §4.13'te skill gerektirmeyen isteklerde zarar işareti çıktı ve yönlendirici kolu %76 fazla girdi token'ı kullandı.
   İlk denemede (`experiments/phase3/threshold.py`) dört sinyalin hiçbiri ölçütü geçmedi; eşikler uzun isteklerden kısalara
@@ -564,7 +607,10 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Sonradan görülen, kanıt sayılmayan bir ipucu:** `top` (en iyi skor) bu daha düşük eşikle "skill gerekmiyor" mesajlarının
   %77–93'ünü susturdu, ama 3.000 skill'de kısa TR'de doğru ilk beşlerin %83,3'ünü tuttu (18'de 15; sınır %90). Seçilen sinyal o olmadığı ve
   60 mesaj iki kez kullanıldığı için benimsenemez; sınanması yeni ve tercihen gerçek mesajlar gerektirir.
+- **Not:** ölçüm §4.14'teki yeni arama ağırlıklarından önce, `c10c033` commit'indeki ağırlıklarla yapıldı; yenileriyle yeniden
+  ölçülmedi. Aynı sayıları üretmek için betik o commit'te çalıştırılmalı.
 
+## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
 |---|---|---|

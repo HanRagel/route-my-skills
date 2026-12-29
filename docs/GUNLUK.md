@@ -684,6 +684,20 @@ durumlar için aynı ailedeki skill'leri ayırt eden bir iyileştirme.
 **Sonraki adım (kullanıcı kararı):** Bu sonuçla aracın ve hook'un varsayılan davranışını gözden geçirmek; N'deki zarar
 işareti için önerinin "gerekmiyorsa yok say" tarafını güçlendirmeyi ya da eşiği yeniden denemeyi tartışmak.
 
+## 2026-12-28 — Oturum 22 (bulut): benzer skill'ler arasından seçim
+
+- `experiments/phase5/siblings.py`: kural doğrulamadan önce commit'lendi (`ef4c2a8`). Ayrıntı PLAN §4.14'te.
+- **Kabul edildi:** yeni BM25F ağırlıkları (gövde 0,2, b 1,0, k1 0,8). Ayrılmış isteklerde kalabalık hedefler R@5 88,8 → 92,3,
+  8 kelimeye kısaltılmış hâlinde 40,5 → 49,6. Kapının 30 isteğinde ilk 5 değişmedi (15), ilk 3 13'ten 10'a düştü.
+- **Elendi:** ikizleri tek satırda toplama, yerel IDF, hafif ek atma. a7 (Tailwind) hâlâ bulunamıyor.
+- **Bulgu:** SkillRet'in çok hedefli isteklerinde ilgisiz etiketler var; arama tek hedefli isteklerle ölçülmeli.
+- Aşama 1 ve 2 betiklerinde k1 1,2'ye sabitlendi, böylece eski sayılar yeniden üretilebilir. Aşama 3 betikleri gönderilen
+  ağırlıkları kullanır; eski sonuçları kendi commit'lerinde üretilir. PLAN'daki "5. Yol haritası" başlığı geri kondu.
+- §4.13'ün 20 S isteğinde (kural önce commit'lendi, `7dc6036`) hedef ilk 5'te 11 → 11, ilk 3'te 7 → 9: birleştirme öneriliyor.
+- 152 test geçti. `claude -p` çağrısı yok.
+
+**Sonraki adım:** birleştirme (kullanıcı onayıyla), ardından Windows'ta `git pull`, `rms index` ve hook süresi ölçümü.
+
 ## 2026-12-29 — Oturum 23 (bulut, gece): hook ne zaman susmalı, ikinci deneme
 
 - Kural ve betik ölçümden önce commit'lendi (`d4409e5`, PLAN §4.15). Dört yeni sinyal, eski dört sinyal ve hepsini birleştiren
@@ -692,6 +706,7 @@ işareti için önerinin "gerekmiyorsa yok say" tarafını güçlendirmeyi ya da
   mesajlarının EN'de %13–17'sini, TR'de %43–47'sini susturdu (kural %50). §4.13'ün skill gerekmeyen 6 isteğinin hiçbirini susturmadı.
 - İki denemede de kelime eşleşmesinin skorları "skill gerekiyor mu" sorusunu yanıtlamadı. Aynı 60 sentetik mesajla üçüncü bir
   deneme yapılmamalı.
+- **Not:** ölçüm PR 11'den önceki arama ağırlıklarıyla yapıldı (`c10c033`); yeni ağırlıklarla yeniden ölçülmedi.
 
 **Sonraki adım (kullanıcı kararı):** gerçek mesaj toplamak (`rms install --log`, günlük yalnızca kullanıcının bilgisayarında
 kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda sınamak.

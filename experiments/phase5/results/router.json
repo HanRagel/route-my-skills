@@ -1,0 +1,37 @@
+{
+ "index": {
+  "build_and_save_seconds": 30.1,
+  "index_mb": 40.5
+ },
+ "train_2000": {
+  "recall@1": 50.75,
+  "recall@3": 63.39,
+  "recall@5": 66.92,
+  "recall@10": 70.83,
+  "recall@20": 74.0,
+  "latency_ms_p50": 6.7,
+  "latency_ms_p95": 12.4
+ },
+ "short_en": {
+  "recall@1": 56.0,
+  "recall@3": 70.0,
+  "recall@5": 81.0,
+  "recall@10": 84.0,
+  "recall@20": 86.0,
+  "latency_ms_p50": 3.1,
+  "latency_ms_p95": 4.0
+ },
+ "short_tr": {
+  "recall@1": 27.0,
+  "recall@3": 29.0,
+  "recall@5": 36.0,
+  "recall@10": 41.0,
+  "recall@20": 44.0,
+  "latency_ms_p50": 1.5,
+  "latency_ms_p95": 2.4
+ },
+ "english_keywords_of_phase3": {
+  "recall@5": 78.0,
+  "recall@10": 85.0
+ }
+}
