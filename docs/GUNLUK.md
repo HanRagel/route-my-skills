@@ -697,3 +697,16 @@ işareti için önerinin "gerekmiyorsa yok say" tarafını güçlendirmeyi ya da
 - 152 test geçti. `claude -p` çağrısı yok.
 
 **Sonraki adım:** birleştirme (kullanıcı onayıyla), ardından Windows'ta `git pull`, `rms index` ve hook süresi ölçümü.
+
+## 2026-12-29 — Oturum 23 (bulut, gece): hook ne zaman susmalı, ikinci deneme
+
+- Kural ve betik ölçümden önce commit'lendi (`d4409e5`, PLAN §4.15). Dört yeni sinyal, eski dört sinyal ve hepsini birleştiren
+  bir model denendi. Ayar yalnızca 1.000 train ayar isteğinde; kapı istekleri ve eval havuzu okunmadı. `claude -p` çağrısı yok.
+- **Sonuç: ölçüt geçilmedi, `src/` değişmedi.** Seçilen `lead` doğru önerilerin en az %93,9'unu tuttu ama "skill gerekmiyor"
+  mesajlarının EN'de %13–17'sini, TR'de %43–47'sini susturdu (kural %50). §4.13'ün skill gerekmeyen 6 isteğinin hiçbirini susturmadı.
+- İki denemede de kelime eşleşmesinin skorları "skill gerekiyor mu" sorusunu yanıtlamadı. Aynı 60 sentetik mesajla üçüncü bir
+  deneme yapılmamalı.
+- **Not:** ölçüm PR 11'den önceki arama ağırlıklarıyla yapıldı (`c10c033`); yeni ağırlıklarla yeniden ölçülmedi.
+
+**Sonraki adım (kullanıcı kararı):** gerçek mesaj toplamak (`rms install --log`, günlük yalnızca kullanıcının bilgisayarında
+kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda sınamak.

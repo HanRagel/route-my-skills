@@ -237,8 +237,8 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
   çalıştırma). Sınırın altında. Eski başlatmayla 163 ve 179 ms idi.
 - **Servis yok.** §3'teki servis tasarımı bu sürümde geçerli değil: embedding kullanılmadığı için modeli bellekte tutmaya
   gerek kalmadı. İndeks SQLite'tan doğrudan okunuyor.
-- **Güven eşiği yok.** Dört basit sinyalin hiçbiri önceden yazılan ölçütü geçmedi (`experiments/phase3/threshold.py`).
-  §3.2'deki "sessiz" durumu hâlâ açık.
+- **Güven eşiği yok.** Dört basit sinyalin hiçbiri önceden yazılan ölçütü geçmedi (`experiments/phase3/threshold.py`);
+  ikinci deneme de geçmedi (§4.15). §3.2'deki "sessiz" durumu hâlâ açık.
 - **Kullanıcının yazmadığı mesajlar:** belgelenen girdide kaynağı gösteren alan yok. Alt ajan ve arka plan raporları
   metnin başındaki `<task-notification>` etiketinden tanınıyor (belgede yok, yerel oturum kayıtlarında görüldü).
   Zamanlanmış görevler ve başka oturumların mesajları **ayırt edilemiyor**; bilinen sınırlama.
@@ -533,7 +533,6 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   takipleri `TODO` olarak işaretledi, router kolu işaretlemedi; s05'te (Next.js iskeleti) router iki skill açıp daha
   dağınık ve uzun bir cevap verdi.
 
-
 ### 4.14 Benzer skill'ler arasından seçim (2026-12-28)
 Soru: birbirine benzeyen çok sayıda skill yarışınca doğru olanı ilk 5'e daha sık sokabilir miyiz? Yöntem ve karar kuralı,
 doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c2a8`); bu bölüm sonuçtan sonra yazıldı.
@@ -576,6 +575,40 @@ doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c
   - 20 istek yalnızca büyük bir bozulmayı gösterebilir. Kapının 30 isteğiyle birlikte hedef ilk 5'te 24 → 25, ilk 3'te
     16 → 16: SkillRet dışında ne kazanç ne zarar gösterildi.
 - Ağırlıklar indeks kurulurken uygulanır: etkili olması için `rms index` yeniden çalıştırılmalı.
+
+### 4.15 Ne zaman susmalı? İkinci deneme: ön kayıt (2026-12-29, ölçümden önce yazıldı)
+- **Neden:** §4.13'te skill gerektirmeyen isteklerde zarar işareti çıktı ve yönlendirici kolu %76 fazla girdi token'ı kullandı.
+  İlk denemede (`experiments/phase3/threshold.py`) dört sinyalin hiçbiri ölçütü geçmedi; eşikler uzun isteklerden kısalara
+  taşınmıyordu.
+- **Yeni sinyaller** (`experiments/phase6/silence.py`): eşleşen en ayırt edici kelime (ad + açıklamada ya da yalnızca adda),
+  isteğin ne kadarının tek bir skill'in ad ve açıklamasında geçtiği, ilk beş skill'in birbirine benzerliği ve bunları eski
+  dört sinyalle birleştiren lojistik regresyon (sinyalleri ağırlıklandırıp tek puana çeviren basit bir model).
+- **Ayar** yalnızca SkillRet train havuzundaki 1.000 ayar isteğinde. Her istek üç uzunlukta kullanılıyor: bütün, rastgele
+  16 ve 8 kelimelik parça. Eşik, üçünde de doğru ilk beşlerin %95'ini tutan en yüksek değer. Seçim: doğru skill'ler
+  çıkarılınca aynı istekleri en çok susturan sinyal.
+- **Kabul kuralı ilk denemeyle aynı:** seçilen sinyal, 10.123 ve 3.000 skill'de her rapor setinde (train_2000, kısa EN,
+  kısa TR) doğru ilk beşlerin en az %90'ını tutmalı ve "skill gerekmiyor" mesajlarının her dilde en az %50'sini susturmalı.
+  Tek bir koşul bile tutmazsa hook değişmez. Seçilmeyen bir sinyal bu koşudan benimsenemez.
+- §4.13'ün 26 isteği seçimden sonra bir kez, yalnızca bilgi için puanlanır. Kapı istekleri ve eval havuzu okunmaz.
+- **Bilinen sınırlar:** "skill gerekmiyor" mesajları sentetik ve 60 tane; bu rapor seti ikinci kez kullanılıyor.
+
+**Sonuç** (`experiments/phase6/results/silence.json`; ön kayıt `d4409e5`; `claude -p` çağrısı yok): **ölçüt geçilmedi, hook değişmiyor.**
+
+| Seçilen sinyal: `lead` (1. ile 5. skorun oranı) | 10.123 skill | 3.000 skill | kural |
+|---|---|---|---|
+| doğru ilk beşten kalan: train / kısa EN / kısa TR | %98,1 / %98,6 / %93,9 | %98,4 / %100 / %100 | ≥ %90, geçti |
+| "skill gerekmiyor" susan: EN / TR | %16,7 / %43,3 | %13,3 / %46,7 | ≥ %50, **kaldı** |
+
+- Ayarda en çok susturan yine eski bir sinyal oldu (ortalama %14,8; birleşik model %13,0). Dört yeni sinyalin hiçbiri tek başına
+  %6,3'ü geçmedi. Yani doğru skill kurulu değilken eşleşme, kuruluykenki kadar iyi görünüyor.
+- Susan TR mesajların bir kısmı eşik olmadan da sessiz (30'da 10 ve 11).
+- §4.13'ün 26 isteğinde (yalnızca bilgi): skill gerekmeyen 6 isteğin **hiçbiri** susmadı; hedefi ilk beşte olan 10 S
+  isteğinden biri yanlışlıkla sustu. Bu kural oradaki zararı gidermezdi.
+- **Sonradan görülen, kanıt sayılmayan bir ipucu:** `top` (en iyi skor) bu daha düşük eşikle "skill gerekmiyor" mesajlarının
+  %77–93'ünü susturdu, ama 3.000 skill'de kısa TR'de doğru ilk beşlerin %83,3'ünü tuttu (18'de 15; sınır %90). Seçilen sinyal o olmadığı ve
+  60 mesaj iki kez kullanıldığı için benimsenemez; sınanması yeni ve tercihen gerçek mesajlar gerektirir.
+- **Not:** ölçüm §4.14'teki yeni arama ağırlıklarından önce, `c10c033` commit'indeki ağırlıklarla yapıldı; yenileriyle yeniden
+  ölçülmedi. Aynı sayıları üretmek için betik o commit'te çalıştırılmalı.
 
 ## 5. Yol haritası
 
