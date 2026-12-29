@@ -59,7 +59,7 @@ def bootstrap(a, b, n=10000, seed=SEED):
 class Router:
     def __init__(self, skills, e5, cache):
         self.ids = [s["id"] for s in skills]
-        self.bm = BM25F()
+        self.bm = BM25F(k1=1.2)  # the default when this experiment ran
         for s in skills:
             self.bm.add({"name": tokens(s["name"].replace("-", " ")), "description": tokens(s.get("description") or "")})
         cache = Path(cache)
