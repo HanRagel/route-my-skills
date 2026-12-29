@@ -237,8 +237,8 @@ Hepsi `dev` ve kilitli `test` olarak bölünecek; kaynağına göre etiketlenece
   çalıştırma). Sınırın altında. Eski başlatmayla 163 ve 179 ms idi.
 - **Servis yok.** §3'teki servis tasarımı bu sürümde geçerli değil: embedding kullanılmadığı için modeli bellekte tutmaya
   gerek kalmadı. İndeks SQLite'tan doğrudan okunuyor.
-- **Güven eşiği yok.** Dört basit sinyalin hiçbiri önceden yazılan ölçütü geçmedi (`experiments/phase3/threshold.py`).
-  §3.2'deki "sessiz" durumu hâlâ açık.
+- **Güven eşiği yok.** Dört basit sinyalin hiçbiri önceden yazılan ölçütü geçmedi (`experiments/phase3/threshold.py`);
+  ikinci deneme de geçmedi (§4.15). §3.2'deki "sessiz" durumu hâlâ açık.
 - **Kullanıcının yazmadığı mesajlar:** belgelenen girdide kaynağı gösteren alan yok. Alt ajan ve arka plan raporları
   metnin başındaki `<task-notification>` etiketinden tanınıyor (belgede yok, yerel oturum kayıtlarında görüldü).
   Zamanlanmış görevler ve başka oturumların mesajları **ayırt edilemiyor**; bilinen sınırlama.
@@ -548,6 +548,22 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
   Tek bir koşul bile tutmazsa hook değişmez. Seçilmeyen bir sinyal bu koşudan benimsenemez.
 - §4.13'ün 26 isteği seçimden sonra bir kez, yalnızca bilgi için puanlanır. Kapı istekleri ve eval havuzu okunmaz.
 - **Bilinen sınırlar:** "skill gerekmiyor" mesajları sentetik ve 60 tane; bu rapor seti ikinci kez kullanılıyor.
+
+**Sonuç** (`experiments/phase6/results/silence.json`; ön kayıt `d4409e5`; `claude -p` çağrısı yok): **ölçüt geçilmedi, hook değişmiyor.**
+
+| Seçilen sinyal: `lead` (1. ile 5. skorun oranı) | 10.123 skill | 3.000 skill | kural |
+|---|---|---|---|
+| doğru ilk beşten kalan: train / kısa EN / kısa TR | %98,1 / %98,6 / %93,9 | %98,4 / %100 / %100 | ≥ %90, geçti |
+| "skill gerekmiyor" susan: EN / TR | %16,7 / %43,3 | %13,3 / %46,7 | ≥ %50, **kaldı** |
+
+- Ayarda en çok susturan yine eski bir sinyal oldu (ortalama %14,8; birleşik model %13,0). Dört yeni sinyalin hiçbiri tek başına
+  %6,3'ü geçmedi. Yani doğru skill kurulu değilken eşleşme, kuruluykenki kadar iyi görünüyor.
+- Susan TR mesajların bir kısmı eşik olmadan da sessiz (30'da 10 ve 11).
+- §4.13'ün 26 isteğinde (yalnızca bilgi): skill gerekmeyen 6 isteğin **hiçbiri** susmadı; hedefi ilk beşte olan 10 S
+  isteğinden biri yanlışlıkla sustu. Bu kural oradaki zararı gidermezdi.
+- **Sonradan görülen, kanıt sayılmayan bir ipucu:** `top` (en iyi skor) bu daha düşük eşikle "skill gerekmiyor" mesajlarının
+  %77–93'ünü susturdu, ama 3.000 skill'de kısa TR'de doğru ilk beşlerin %83,3'ünü tuttu (18'de 15; sınır %90). Seçilen sinyal o olmadığı ve
+  60 mesaj iki kez kullanıldığı için benimsenemez; sınanması yeni ve tercihen gerçek mesajlar gerektirir.
 
 
 | Aşama | İçerik | Çıkış ölçütü |
