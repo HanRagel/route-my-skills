@@ -610,6 +610,49 @@ doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c
 - **Not:** ölçüm §4.14'teki yeni arama ağırlıklarından önce, `c10c033` commit'indeki ağırlıklarla yapıldı; yenileriyle yeniden
   ölçülmedi. Aynı sayıları üretmek için betik o commit'te çalıştırılmalı.
 
+### 4.16 Plan: yönlendirici mi, aynı skill'lerin normal kurulumu mu? (2026-12-30, onay bekliyor)
+**Bu bir plan; hiçbir çağrı yapılmadı.** Kural, istekler ve betik ayrıca çağrılardan önce commit'lenir.
+- **Soru:** Aynı ~3.000 skill varken, yönlendirici doğru skill'i Claude Code'un kendi listesinden daha sık açtırıyor mu?
+  Önceki iki deneme bunu yanıtlamıyor: kapıda (§5.0) öneriler elle doğru verildi ve model Opus 5.5'ti; §4.13'te karşı kol
+  hiç skill'i olmayan Claude'du.
+- **Kollar:** *router* = güncel `main` (sabit commit, `--search` açık, §4.13'teki gibi), skill'ler proje dışındaki
+  library'de. *native* = aynı skill'ler projenin `.claude/skills` klasöründe, hook ve MCP yok, liste ayarları varsayılan.
+  İki kolda aynı dosyalar (bozuk 6 skill ikisinde de yok), `claude-opus-5-6`, aynı Claude Code sürümü, izinler ve
+  `harness.py` yalıtımı; bir isteğin iki kolu art arda, ilk çalışan kol dönüşümlü.
+- **İstekler:** 30 **yeni** istek (15 TR, 15 EN). Hedefler seed ile çekilir, eski denemelerin hedefleri atlanır; istek
+  yalnızca ad ve açıklamaya bakılarak yazılır, adı içermez. Kabul edilen ikizler çağrılardan önce listelenir. Hook'un ne
+  bulduğuna önceden bakılmaz. §4.13'ün istekleri kullanılmaz, çünkü router sonucu biliniyor.
+- **Ana ölçüt:** doğru skill (ya da kabul edilen ikizi) açıldı mı; kayıttan otomatik okunur, puanlayıcı gerekmez.
+- **Karar kuralı:** 30 çiftte iki yönlü kesin McNemar testi (yalnızca iki kolun ayrıştığı istekleri sayar). p < 0,05 ve
+  router önde ise **daha iyi**, native önde ise **daha kötü**, yoksa **belirsiz**; eksik çift varsa karar yok. En küçük
+  anlamlı sonuç 6-0. "Belirsiz", "eşit" demek değildir.
+- **İkincil, karara girmez:** aynı 30 çiftte §4.13'ün kör puanlaması; ilk isteğin bağlamı, toplam token ve maliyet; yanlış
+  skill açma. Kör puanlamada eşitler çıkınca 24 çift kalırsa anlamlılık 18-6 ister, yani yalnızca büyük fark görünür.
+
+**Maliyet tahmini** (CLI'nın bildirdiği API karşılığı). Kaynak: router çağrısı 0,163 dolar (§4.13, S), native 0,315 (kapı, 30 çağrı) ile
+0,415 (yoklamanın en pahalısı), puanlama 0,049, ölçüt yazımı toplam 0,15. Native Opus 5.5 ile ölçüldü; **5.6'da ölçülmedi**.
+
+| İstek | Cevap çağrısı | Cevaplar | + puanlama | Güç: native %20 | native %30 | native %40 |
+|---|---|---|---|---|---|---|
+| 20 | 40 | 10–12 $ | 12–14 $ | %62 | %34 | %15 |
+| **30 (öneri)** | 60 | **14–17 $** | **17–20 $** | **%84** | %55 | %25 |
+| 40 | 80 | 19–23 $ | 23–27 $ | %94 | %70 | %34 |
+
+- **Güç** = gerçekten fark varsa testin onu yakalama olasılığı. Router %60 varsayıldı (§4.13'te 12/20) ve kolların bağımsız
+  olduğu kabul edildi. Native Opus 5.5'te kapıda 6/30, yoklamada 5/8 idi; 5/8 doğruysa 40 istek de yetmez.
+- **Kota:** §4.13'te 5 saatlik pencere yaklaşık 6,5 dolarlık çağrıdan sonra doldu (aynı penceredeki başka kullanım bilinmiyor).
+  30 istek bu hızla yaklaşık 3 pencere sürer; betik kaldığı yerden devam eder.
+- **Durma:** toplam sınır **21 dolar**. Önce 1 istek (2 çağrı): native'de skill'lerin listelendiği, router'da hook'un ulaştığı
+  doğrulanır; bir çağrı 0,50 doları aşarsa durulur ve sorulur. Beğenilmeyen cevap için tekrar yok.
+- **Ucuz seçenek, önerilmiyor:** yalnızca native'i §4.13'ün 26 isteğinde çalıştırmak (yaklaşık 8–11 $). Router sonucu bilindiği, o
+  kol eski ağırlıklarla çalıştığı ve iki kol ayrı zamanda koşulacağı için sonuç zayıf kalır.
+- **Sınırlar:** tek model, kol başına tek çalıştırma, sentetik istekler. Native'de hiçbir skill'in kullanım geçmişi yok;
+  Claude Code bütçe aşılınca önce en az çağrılanların açıklamasını düşürüyor (belge: "Skill descriptions are cut short",
+  2026-12-30'da okundu), yani düzenli kullanan biri native'de daha iyi sonuç alabilir. `skillListingBudgetFraction` artırılmış
+  native de sınanmıyor. Sonuç yalnızca ~3.000 skill için geçerli; küçük kurulumlar hakkında bir şey söylemez.
+- **Hazırlık (kota harcamaz):** `quality.py`'ye native kolu ve McNemar raporu eklemek, sahte çıktılarla test yazmak, istekleri
+  ve ikizleri hazırlayıp commit'lemek. Çağrılar kullanıcının bilgisayarında, ayrı onayla yapılır.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |

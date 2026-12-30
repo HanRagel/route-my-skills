@@ -710,3 +710,12 @@ işareti için önerinin "gerekmiyorsa yok say" tarafını güçlendirmeyi ya da
 
 **Sonraki adım (kullanıcı kararı):** gerçek mesaj toplamak (`rms install --log`, günlük yalnızca kullanıcının bilgisayarında
 kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda sınamak.
+
+## 2026-12-30 — Oturum 24 (bulut, gece): normal kurulumla karşılaştırma planı
+
+- PLAN §4.16 yazıldı: yönlendirici ile aynı ~3.000 skill'in normal kurulumu, 30 yeni istek, ana ölçüt doğru skill'in açılması.
+  Yalnızca plan; `claude -p` çağrısı yok, `src/` ve deney betikleri değişmedi.
+- Tahmin eski çağrıların kayıtlı maliyetlerinden: cevaplar 14–17 dolar, kör puanlamayla 17–20 dolar, sınır 21 dolar.
+  Native kolunun Opus 5.6'daki maliyeti ve başarısı ölçülmedi.
+
+**Sonraki adım (kullanıcı kararı):** denemenin bu boyutta yapılıp yapılmayacağı. Onaylanırsa önce kota harcamayan hazırlık.
