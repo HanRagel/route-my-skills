@@ -127,6 +127,13 @@ def test_a_bundled_skill_with_a_catalog_name_is_not_a_leak(tmp_path):
     assert r["listed"] == len(names) and native.setup_trouble(r, names, "2.1.400") is None
 
 
+@pytest.mark.parametrize("arm", native.ARMS)
+def test_only_a_catalog_skill_that_fails_to_load_stops_the_trial(tmp_path, arm):
+    r = native.answer_row(PID, arm, put(tmp_path, PID, arm), NAMES)
+    assert native.setup_trouble({**r, "failed_loads": ["update-config"]}, NAMES, "2.1.400") is None
+    assert "opened" in native.setup_trouble({**r, "failed_loads": ["unrelated-skill"]}, NAMES, "2.1.400")
+
+
 def test_no_bundled_name_is_an_answer():
     assert not native.BUNDLED & {n for p in native.PROMPTS for n in (p["target"], *p["accepted"])}
 

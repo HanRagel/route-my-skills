@@ -139,7 +139,8 @@ def setup_trouble(row, names, version):
             return "a trace of the router in the native arm"
         if row["listed"] != len(names):
             return f"the native arm lists {row['listed']} of {len(names)} skills"
-    if row["library_reads_denied"] or row["failed_loads"]:
+    # Some of Claude Code's own skills ask for permission, which nobody can give here ("Sapma 2" in PLAN.md, 4.16).
+    if row["library_reads_denied"] or names & set(row["failed_loads"]):
         return "a skill could not be opened"
     return None
 

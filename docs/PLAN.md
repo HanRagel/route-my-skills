@@ -665,6 +665,11 @@ betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
   İstekler, ana ölçüt, karar kuralı ve sınırlar aynı; ilk cevap geçerli ve yinelenmez. **Görülen sonuç bilgisi:** çıktı süzülürken
   bu çağrının tek turda bittiği görüldü, yani router bu istekte skill açmadı. Tur sayısı artık gösterilmiyor; ara sonuca
   60 çağrı bitmeden bakılmaz.
+- **Sapma 2 (2026-12-30, 5 çağrıdan sonra, kalan 55 çağrıdan önce yazıldı):** 5. çağrıda (`v21`, router) model Claude Code'un kendi
+  `update-config` skill'ini açmak istedi; bu skill izin istediği ve denemede izin verecek kimse olmadığı için reddedildi, betik de
+  "bir skill açılamadı" diyerek durdu. Skill katalogda yok, hiçbir istekte hedef ya da ikiz değil. Kural artık iki kolda da aynı:
+  yalnızca **katalogdaki** bir skill açılamazsa durulur. Çağrı yinelenmez ve öbürleriyle aynı otomatik ölçütle sayılır.
+  **Görülen sonuç bilgisi:** router'ın bu istekte `update-config`'i seçtiği görüldü. İstekler, ana ölçüt ve karar kuralı aynı.
 
 ## 5. Yol haritası
 
