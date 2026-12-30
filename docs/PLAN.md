@@ -658,6 +658,13 @@ betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
   olmamalı; model ve Claude Code sürümü değişmemeli. Kullanım penceresi dolduğu için kesilen çağrı "başarısız" sayılmaz,
   pencere açılınca yeniden yapılır; maliyeti yine toplama girer. `tests/test_native_eval.py` bunları sahte çıktılarla sınar.
 - Çağrılar kullanıcının bilgisayarında yapılır. Kör puanlama ayrı komuttur ve ayrıca sorulur.
+- **Sapma 1 (2026-12-30, 1 çağrıdan sonra, kalan 59 çağrıdan önce yazıldı):** ilk çağrıda (`v12`, router) betik "router kolu
+  katalogdan skill listeliyor" diyerek durdu. Listelenen tek ad `debug`: Claude Code 2.1.358'in kendi skill'i, katalogda da aynı
+  adda bir skill var. Hata ayıklama kaydında klasörden yüklenen skill sayısı 0, yani sızıntı yok. Denetim artık yalnızca router
+  kolunda bu adı saymıyor; başka her katalog adı yine durdurur. `debug` hiçbir istekte hedef ya da kabul edilen ikiz değil.
+  İstekler, ana ölçüt, karar kuralı ve sınırlar aynı; ilk cevap geçerli ve yinelenmez. **Görülen sonuç bilgisi:** çıktı süzülürken
+  bu çağrının tek turda bittiği görüldü, yani router bu istekte skill açmadı. Tur sayısı artık gösterilmiyor; ara sonuca
+  60 çağrı bitmeden bakılmaz.
 
 ## 5. Yol haritası
 

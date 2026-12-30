@@ -117,6 +117,20 @@ def test_a_broken_setup_is_noticed(tmp_path, arm, kw, word):
     assert word in native.setup_trouble(r, NAMES, "2.1.400")
 
 
+def test_a_bundled_skill_with_a_catalog_name_is_not_a_leak(tmp_path):
+    names = NAMES | native.BUNDLED
+    r = native.answer_row(PID, "router", put(tmp_path, PID, "router", listed=["debug"]), names)
+    assert r["listed"] == 0 and native.setup_trouble(r, names, "2.1.400") is None
+    r = native.answer_row(PID, "router", put(tmp_path, PID, "router", listed=["debug", "unrelated-skill"]), names)
+    assert "lists" in native.setup_trouble(r, names, "2.1.400")
+    r = native.answer_row(PID, "native", put(tmp_path, PID, "native", listed=sorted(names)), names)
+    assert r["listed"] == len(names) and native.setup_trouble(r, names, "2.1.400") is None
+
+
+def test_no_bundled_name_is_an_answer():
+    assert not native.BUNDLED & {n for p in native.PROMPTS for n in (p["target"], *p["accepted"])}
+
+
 @pytest.mark.parametrize("router, nat, decision", [(6, 0, "router better"), (5, 0, "unclear"), (0, 6, "router worse"),
                                                    (12, 4, "unclear"), (13, 3, "router better")])
 def test_the_decision_rule(router, nat, decision):

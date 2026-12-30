@@ -26,6 +26,9 @@ q = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(q)
 
 ARMS = ("router", "native")
+# Claude Code 2.1.358 ships these skills itself and the catalog has the same name, so the init event lists them even when
+# no skill of the catalog is installed. Found by the first call; see "Sapma 1" in PLAN.md, 4.16.
+BUNDLED = {"debug"}
 MAX_CALL = 0.50  # stop and ask when one answer costs more than this
 PROMPTS = json.loads((HERE / "native_prompts.json").read_text(encoding="utf-8"))["prompts"]
 BY_ID = {p["id"]: p for p in PROMPTS}
@@ -106,11 +109,14 @@ def answer_row(pid, arm, path, names):
     """Phase 4's row, plus: accepted twins count as correct, and only skills of the catalog count as wrong."""
     row, evs = q.answer_row(pid, arm, path), q.events(path)
     init = next((e for e in evs if e.get("subtype") == "init"), {})
+    listed = names & set(init.get("skills") or [])
+    if arm == "router":
+        listed -= BUNDLED
     good = {BY_ID[pid]["target"], *BY_ID[pid]["accepted"]}
     reads = [str(b["input"].get("file_path", "")).replace("\\", "/").lower() for b in q.blocks(evs, "tool_use")
              if b["name"] == "Read"]
     row.update(correct=bool(good & set(row["opened"])), target_opened=BY_ID[pid]["target"] in row["opened"],
-               wrong=sorted((set(row["opened"]) - good) & names), listed=len(names & set(init.get("skills") or [])),
+               wrong=sorted((set(row["opened"]) - good) & names), listed=len(listed),
                library_reads=sum("/library/" in r for r in reads), first_context=first_context(evs),
                claude_code=init.get("claude_code_version"))
     return row
