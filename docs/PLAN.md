@@ -610,8 +610,9 @@ doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c
 - **Not:** ölçüm §4.14'teki yeni arama ağırlıklarından önce, `c10c033` commit'indeki ağırlıklarla yapıldı; yenileriyle yeniden
   ölçülmedi. Aynı sayıları üretmek için betik o commit'te çalıştırılmalı.
 
-### 4.16 Plan: yönlendirici mi, aynı skill'lerin normal kurulumu mu? (2026-12-30, onay bekliyor)
-**Bu bir plan; hiçbir çağrı yapılmadı.** Kural, istekler ve betik ayrıca çağrılardan önce commit'lenir.
+### 4.16 Yönlendirici mi, aynı skill'lerin normal kurulumu mu? Ön kayıt (2026-12-30, çağrılardan önce yazıldı)
+**Henüz çağrı yapılmadı.** Kullanıcı denemeyi onayladı; ücretli çağrılar `/usage` değeri görüldükten sonra başlar. İstekler ve
+betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
 - **Soru:** Aynı ~3.000 skill varken, yönlendirici doğru skill'i Claude Code'un kendi listesinden daha sık açtırıyor mu?
   Önceki iki deneme bunu yanıtlamıyor: kapıda (§5.0) öneriler elle doğru verildi ve model Opus 5.5'ti; §4.13'te karşı kol
   hiç skill'i olmayan Claude'du.
@@ -620,8 +621,10 @@ doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c
   İki kolda aynı dosyalar (bozuk 6 skill ikisinde de yok), `claude-opus-5-6`, aynı Claude Code sürümü, izinler ve
   `harness.py` yalıtımı; bir isteğin iki kolu art arda, ilk çalışan kol dönüşümlü.
 - **İstekler:** 30 **yeni** istek (15 TR, 15 EN). Hedefler seed ile çekilir, eski denemelerin hedefleri atlanır; istek
-  yalnızca ad ve açıklamaya bakılarak yazılır, adı içermez. Kabul edilen ikizler çağrılardan önce listelenir. Hook'un ne
-  bulduğuna önceden bakılmaz. §4.13'ün istekleri kullanılmaz, çünkü router sonucu biliniyor.
+  yalnızca ad ve açıklamaya bakılarak yazılır, adı içermez. Hook'un ne bulduğuna önceden bakılmaz.
+  **Kabul edilen ikizler** istek dosyasında: açıklamasına göre o istekteki aynı işi yapan komşular. Kapıdaki 0,50 yerine
+  TF-IDF kosinüsü ≥ 0,25 olan en yakın 12 komşuya bakıldı, çünkü 0,50 aynı işi yapan bazı skill'leri (ör. `email-sequence`, 0,49)
+  dışarıda bırakıyordu. İki kolda aynı liste geçerli. §4.13'ün istekleri kullanılmaz, çünkü router sonucu biliniyor.
 - **Ana ölçüt:** doğru skill (ya da kabul edilen ikizi) açıldı mı; kayıttan otomatik okunur, puanlayıcı gerekmez.
 - **Karar kuralı:** 30 çiftte iki yönlü kesin McNemar testi (yalnızca iki kolun ayrıştığı istekleri sayar). p < 0,05 ve
   router önde ise **daha iyi**, native önde ise **daha kötü**, yoksa **belirsiz**; eksik çift varsa karar yok. En küçük
@@ -650,8 +653,11 @@ doğrulamadan önce `experiments/phase5/siblings.py` içinde commit'lendi (`ef4c
   Claude Code bütçe aşılınca önce en az çağrılanların açıklamasını düşürüyor (belge: "Skill descriptions are cut short",
   2026-12-30'da okundu), yani düzenli kullanan biri native'de daha iyi sonuç alabilir. `skillListingBudgetFraction` artırılmış
   native de sınanmıyor. Sonuç yalnızca ~3.000 skill için geçerli; küçük kurulumlar hakkında bir şey söylemez.
-- **Hazırlık (kota harcamaz):** `quality.py`'ye native kolu ve McNemar raporu eklemek, sahte çıktılarla test yazmak, istekleri
-  ve ikizleri hazırlayıp commit'lemek. Çağrılar kullanıcının bilgisayarında, ayrı onayla yapılır.
+- **Düzenek denetimi:** betik, her çağrıda iki kolu kayıttan denetler ve sapmada durur: router'da hook tam bir kez ulaşmalı, arama
+  aracı bağlı olmalı ve katalogdan hiçbir skill listelenmemeli; native'de bütün skill'ler listelenmeli ve yönlendirici izi
+  olmamalı; model ve Claude Code sürümü değişmemeli. Kullanım penceresi dolduğu için kesilen çağrı "başarısız" sayılmaz,
+  pencere açılınca yeniden yapılır; maliyeti yine toplama girer. `tests/test_native_eval.py` bunları sahte çıktılarla sınar.
+- Çağrılar kullanıcının bilgisayarında yapılır. Kör puanlama ayrı komuttur ve ayrıca sorulur.
 
 ## 5. Yol haritası
 
