@@ -1,0 +1,338 @@
+{
+ "note": "Router against a normal install of the same skills (docs/PLAN.md, 4.16). SYNTHETIC: Claude wrote the 30 requests. Targets come from the 3,000-skill catalog (name-sorted, shuffled with seed 20261231, in draw order), without any target or accepted twin of an earlier experiment. The rules for skipping are those of phase 4; reasons are in skipped_targets. Languages alternate in draw order. Each request was written from the name and description only; no body was opened. `accepted` lists skills whose description says they do the same job for this request, judged from descriptions among the 12 nearest neighbours with TF-IDF cosine of at least 0.25; opening one counts as correct in both arms. What the router finds for these requests was NOT looked at.",
+ "skipped_targets": {
+  "dqmc-analyze": "needs simulation output",
+  "discord-get-messages": "needs the Discord service",
+  "routing-dex-trades": "needs live prices",
+  "chrome-devtools-debugging": "needs a browser",
+  "geiser-chicken": "needs a running REPL",
+  "temporary-license-expert": "law",
+  "dog": "no everyday request",
+  "diagram": "needs an external image service",
+  "torr": "needs an external service",
+  "crewai": "a request cannot be written without the skill's name",
+  "julien-ref-notion-markdown": "belongs to a packaged uploader",
+  "workers-security": "security",
+  "discover-tui": "points to other skills, not a task",
+  "context-tools": "needs a packaged tool",
+  "fix-pr-review": "needs a pull request",
+  "prowler-docs": "security product",
+  "tdd-powerhouse": "needs packaged tools",
+  "hook-system": "points to other skills, not a task",
+  "moai-workflow-testing": "needs to run browsers",
+  "firecrawl-scraper": "needs an external service",
+  "project-spawn": "starts sessions",
+  "issue-linker": "needs an issue tracker",
+  "kirby-project-tour": "needs a project and an MCP server",
+  "swarm": "starts sessions",
+  "literature-research": "needs the internet",
+  "task-execution-engine": "needs a project",
+  "songsee": "runs a command",
+  "planning-inventory": "needs a project",
+  "memory-augmented-dev": "needs packaged tools",
+  "provider-architecture": "needs the project's code",
+  "onvifscan": "security",
+  "compliance-statement-library": "law",
+  "kanban-initializer": "needs a board",
+  "working-with-mcp": "needs an MCP server",
+  "prompt-improver": "a rule for handling prompts, not a task",
+  "ci": "the name is a common letter pair, so no request can avoid it",
+  "prowler-provider": "security product",
+  "accessing-github": "needs GitHub access",
+  "full-compliance-check": "law"
+ },
+ "prompts": [
+  {
+   "id": "v01",
+   "kind": "S",
+   "lang": "tr",
+   "target": "axiom-storage-diag",
+   "accepted": [
+    "axiom-storage-management-ref"
+   ],
+   "text": "iPhone uygulamamız kullanıcının indirdiği PDF'leri Caches klasörüne yazıyor, veritabanında da tam yolu tutuyoruz. Kullanıcılar birkaç gün sonra belgelerin yok olduğunu, güncellemeden sonra da listede görünüp açılmadığını söylüyor. İki sorunun olası nedenlerini sırala, her birini nasıl doğrulayacağımı ve Swift'te nasıl düzelteceğimi yaz."
+  },
+  {
+   "id": "v02",
+   "kind": "S",
+   "lang": "en",
+   "target": "ticketmaster-api",
+   "accepted": [],
+   "text": "I'm building a small concert finder in Node.js. Write a function that asks Ticketmaster for upcoming music events in a given city and date range, walks through all result pages, stays under 5 requests per second, and returns the name, date, venue and ticket link of each event. The key comes from an environment variable."
+  },
+  {
+   "id": "v03",
+   "kind": "S",
+   "lang": "tr",
+   "target": "community-sentiment-dashboard",
+   "accepted": [
+    "customer-insights"
+   ],
+   "text": "Yazılım ürünümüzün 4.000 kişilik Discord topluluğu için yönetime her ay bir sayfalık durum raporu göndereceğim. İnsanların genel havasını, büyüyen şikâyetleri ve bizi gönüllü olarak öven üyeleri göstersin. Doldurabileceğim bir şablon hazırla ve bir ay için uydurma sayılarla örnek doldur; sayıların örnek olduğunu belirt."
+  },
+  {
+   "id": "v04",
+   "kind": "S",
+   "lang": "en",
+   "target": "zod",
+   "accepted": [],
+   "text": "Our Express endpoint takes a sign-up body with email, age (optional, arrives as a string from an HTML form), and a list of 1 to 5 tags. In TypeScript I want to check the body at runtime, get the static type from the same definition instead of writing an interface twice, and return readable messages per field. Show me the code."
+  },
+  {
+   "id": "v05",
+   "kind": "S",
+   "lang": "tr",
+   "target": "grant",
+   "accepted": [
+    "grant-application-setup"
+   ],
+   "text": "ERC Starting başvurusu yazıyorum. Fikrim: şehirlerdeki arı kolonilerinin ses kayıtlarından hastalığı iki hafta önceden tahmin etmek. Elimde 12 kovanlık bir ön çalışma var ve isabet %78. Bunu değerlendiricileri ikna edecek bir sayfalık proje özetine çevir: sorun, yenilik, hedefler, yöntem, risk ve beklenen etki."
+  },
+  {
+   "id": "v06",
+   "kind": "S",
+   "lang": "en",
+   "target": "cost-latency-optimizer",
+   "accepted": [],
+   "text": "Our support chatbot sends every message to a large language model with a 6,000-token system prompt and the last 20 turns. We handle 40,000 messages a day, half of them are the same 50 questions, and people wait 7 seconds for a reply. Give me a prioritised plan to cut the bill and the wait, with a rough saving for each step."
+  },
+  {
+   "id": "v07",
+   "kind": "S",
+   "lang": "tr",
+   "target": "fullstack-debugger",
+   "accepted": [
+    "supabase-admin"
+   ],
+   "text": "Next.js uygulamam Supabase kullanıyor, önünde de Cloudflare üzerinde çalışan küçük bir ara katman var. Giriş yapan kullanıcı kendi notlarını isteyince boş liste dönüyor, SQL editöründe satırlar görünüyor. Tarayıcı bazen de 'No Access-Control-Allow-Origin header' diyor. İki belirtiyi birbirinden ayırarak adım adım nasıl teşhis edeceğimi ve olası düzeltmeleri yaz."
+  },
+  {
+   "id": "v08",
+   "kind": "S",
+   "lang": "en",
+   "target": "websocket-implementation",
+   "accepted": [
+    "websockets-realtime"
+   ],
+   "text": "I need live cursors and chat in a shared whiteboard app, Node.js on the server and plain JavaScript in the browser. About 3,000 people will be online across 4 server instances. Show the server and client code for rooms, reconnecting after a dropped connection and detecting dead clients, and explain how messages reach people on another instance."
+  },
+  {
+   "id": "v09",
+   "kind": "S",
+   "lang": "tr",
+   "target": "aksel-spacing",
+   "accepted": [],
+   "text": "NAV'ın Aksel tasarım sistemiyle React'te bir başvuru sayfası yapıyorum. Telefonda alt alta, geniş ekranda iki sütun olsun: solda form, sağda özet kartı. Bölümler arasındaki boşluklar da ekran büyüdükçe artsın. Elle CSS yazmadan, kütüphanenin yerleşim bileşenleri ve hazır boşluk değerleriyle kodu yaz."
+  },
+  {
+   "id": "v10",
+   "kind": "S",
+   "lang": "en",
+   "target": "one-ui-migration",
+   "accepted": [],
+   "text": "We are moving an Angular 16 app to version 20. This component uses NgModules, constructor injection, a BehaviorSubject in OrderService for state, and *ngFor in the template to list orders with a status filter. Show how I would restructure it with domain, data and feature layers, a signal-based store, standalone components and the new control flow."
+  },
+  {
+   "id": "v11",
+   "kind": "S",
+   "lang": "tr",
+   "target": "tailwind-config",
+   "accepted": [
+    "tailwind-design-system",
+    "tailwindcss-advanced-design-systems",
+    "tailwindcss",
+    "tailwind-conventions"
+   ],
+   "text": "Monorepo'muzda web ve yönetim paneli adlı iki paket var, ikisi de Tailwind v3 kullanıyor. Yeni marka rengimiz #0F766E; 50'den 900'e tonlarını, ayrıca 18 ve 22 birimlik iki yeni boşluk değerini ikisinde de kullanmak istiyorum. Tekrar yazmadan ortak bir ön ayarla nasıl tanımlarım? Dosyaları göster."
+  },
+  {
+   "id": "v12",
+   "kind": "S",
+   "lang": "en",
+   "target": "test-review",
+   "accepted": [
+    "testing-principles",
+    "testing-strategies",
+    "analyzing-unit-tests"
+   ],
+   "text": "How good are these pytest tests, and what do they miss? def discount(price, pct): return price - price * pct / 100. Tests: def test_1(): assert discount(100, 10) == 90. def test_2(): assert discount(100, 10) is not None. def test_3(): x = discount(50, 0); assert x == x. Rate them, name the gaps in what they cover, and say what you would change first. Don't rewrite the whole file."
+  },
+  {
+   "id": "v13",
+   "kind": "S",
+   "lang": "tr",
+   "target": "shell-quality",
+   "accepted": [
+    "shell-scripting-standards"
+   ],
+   "text": "ShellCheck şu betikte SC2086, SC2164 ve SC2046 uyarılarını veriyor: `cd $1; for f in $(ls *.log); do rm $f; done; kill $(cat app.pid)`. Her uyarı ne anlama geliyor, hangisi gerçekten tehlikeli, hangisini bilerek susturabilirim? Düzeltilmiş hâlini de yaz."
+  },
+  {
+   "id": "v14",
+   "kind": "S",
+   "lang": "en",
+   "target": "fact-checking",
+   "accepted": [],
+   "text": "Before I merge, check whether the README is true to the code. README: 'The cache keeps at most 100 entries, drops the least recently used one, and is thread-safe.' Code: class Cache: def __init__(self): self.d = {}; def get(self, k): return self.d.get(k); def put(self, k, v): if len(self.d) > 100: self.d.pop(next(iter(self.d))); self.d[k] = v. Give a verdict for each statement with the line that proves it."
+  },
+  {
+   "id": "v15",
+   "kind": "S",
+   "lang": "tr",
+   "target": "editorial-ops",
+   "accepted": [],
+   "text": "Üç kişilik pazarlama ekibimiz blog, LinkedIn, bülten ve YouTube'u birlikte yürütüyor ama herkes ayrı takvim tutuyor, yazılar gecikiyor. Ekim ayı için haftalık yayın sıklığını, bir içeriğin kanallara hangi sırayla dağıtılacağını, kimin neyi ne zaman teslim edeceğini gösteren tek bir plan hazırla."
+  },
+  {
+   "id": "v16",
+   "kind": "S",
+   "lang": "en",
+   "target": "python-coding-standards",
+   "accepted": [
+    "python-best-practices",
+    "python-pro",
+    "python-patterns",
+    "python",
+    "coding-standards",
+    "coding-rules"
+   ],
+   "text": "Clean this up so it would pass a strict code review, and explain each change in one line: def Calc(l,t=[]):\n  for i in range(len(l)):\n    if l[i]['type']=='A': t.append(l[i]['amt']*1.2)\n    else:\n      try: t.append(l[i]['amt'])\n      except: pass\n  return sum(t)\nAdd type annotations and a couple of tests. Python 3.12."
+  },
+  {
+   "id": "v17",
+   "kind": "S",
+   "lang": "tr",
+   "target": "email-deliverability",
+   "accepted": [],
+   "text": "Bültenimiz iki haftadır Gmail'de spam klasörüne düşüyor. Geçen ay yeni bir gönderim servisine geçtik, liste 30.000 kişi ve yarısı bir yıldır hiçbir şey açmadı. SPF kaydımız var, diğerlerinden emin değilim. Neyi hangi sırayla kontrol edip düzelteyim? DNS kayıtlarını örnekle göster."
+  },
+  {
+   "id": "v18",
+   "kind": "S",
+   "lang": "en",
+   "target": "breaking-change-detector",
+   "accepted": [
+    "api-changelog-versioning"
+   ],
+   "text": "Mobile apps already in the stores call GET /v1/orders/{id}, which returns {id, total: 12.5, status: 'paid', customer_name}. I plan to rename customer_name to customer.name, send total as a string, add a currency field, and drop the orders.note column from the database. Which of these would hurt existing clients, and how do I roll out each one safely?"
+  },
+  {
+   "id": "v19",
+   "kind": "S",
+   "lang": "tr",
+   "target": "postgresql-rails-analyzer",
+   "accepted": [
+    "database-patterns",
+    "rails-architect",
+    "sql-optimization",
+    "sql-query-optimization",
+    "postgres-pro"
+   ],
+   "text": "Rails 7 uygulamamızda sipariş listesi 4 saniyede açılıyor. Denetleyici: `@orders = Order.where(status: 'open').order(created_at: :desc)`; görünümde her satırda `order.customer.name` ve `order.items.count` var. Tabloda 2 milyon satır, yalnızca birincil anahtar indeksi bulunuyor. Postgres varsayılan ayarlarla 16 GB'lık bir makinede. Yavaşlığın nedenlerini ve düzeltmeleri kodla yaz."
+  },
+  {
+   "id": "v20",
+   "kind": "S",
+   "lang": "en",
+   "target": "email-sequences",
+   "accepted": [
+    "email-sequence"
+   ],
+   "text": "People sign up for the 14-day trial of our invoicing app, but only 6% become paying customers and most never create a second invoice. Plan the automatic emails they should get from sign-up until a week after the trial ends: when each one goes out, what triggers or stops it, and the subject and body text."
+  },
+  {
+   "id": "v21",
+   "kind": "S",
+   "lang": "tr",
+   "target": "building-hooks",
+   "accepted": [
+    "creating-claude-hooks",
+    "hook-developer",
+    "hook-factory",
+    "hook-management"
+   ],
+   "text": "Claude Code bir Python dosyasını her değiştirdiğinde ruff format kendiliğinden çalışsın, .env dosyasına yazmaya kalkarsa da engellensin istiyorum. Bunun için ayar dosyasına ne eklemem gerekiyor, betikleri nasıl yazmalıyım? Dosyaları tam olarak ver."
+  },
+  {
+   "id": "v22",
+   "kind": "S",
+   "lang": "en",
+   "target": "goth-fundamentals",
+   "accepted": [],
+   "text": "I have a small web server in Go using net/http. I want visitors to log in with Google or GitHub through one library that supports many providers, rather than writing each flow myself. Show the routes, the callback handler, where the session is kept and which environment variables I need."
+  },
+  {
+   "id": "v23",
+   "kind": "S",
+   "lang": "tr",
+   "target": "competenties",
+   "accepted": [],
+   "text": "Hogeschool Utrecht'te Open-ICT okuyorum. Dönem projemde bir belediye için API tasarladım, kullanıcı görüşmeleri yaptım ve sunucuyu kurdum. Bu işlerin HBO-I çerçevesinde hangi mimari katmana ve hangi etkinliğe karşılık geldiğini tabloyla göster, her biri için portfolyoma koyabileceğim bir kanıt öner."
+  },
+  {
+   "id": "v24",
+   "kind": "S",
+   "lang": "en",
+   "target": "bundle-size-optimization",
+   "accepted": [
+    "performance",
+    "react-performance-optimization"
+   ],
+   "text": "Our React shop built with Vite ships a single 2.4 MB script. The report shows moment with all locales, the whole of lodash, a chart library used only on the admin page, and three icon packs. First load on a phone takes 9 seconds. What should I change first, and what would the code and the build settings look like?"
+  },
+  {
+   "id": "v25",
+   "kind": "S",
+   "lang": "tr",
+   "target": "microdf",
+   "accepted": [],
+   "text": "Python'da hanehalkı anketi verim var: her satırda gelir ve o hanenin kaç haneyi temsil ettiğini söyleyen ağırlık sütunu. Ağırlıkları her hesapta elle çarpmadan Gini katsayısını, yoksulluk oranını ve en zengin %10'un gelir payını bulmak istiyorum. Hazır bir kütüphaneyle nasıl yapılır, küçük bir örnek veriyle göster."
+  },
+  {
+   "id": "v26",
+   "kind": "S",
+   "lang": "en",
+   "target": "thinking-first-principles",
+   "accepted": [],
+   "text": "Everyone in our industry says a grocery delivery service must have its own warehouses to make money. I run a team of six in a town of 80,000 people and can't afford one. Take that belief apart: what is actually true about the costs, what is only habit, and what kind of service could we build up from what remains?"
+  },
+  {
+   "id": "v27",
+   "kind": "S",
+   "lang": "tr",
+   "target": "configuration-patterns",
+   "accepted": [
+    "direnv"
+   ],
+   "text": "Ekibimizde herkesin bilgisayarında farklı Python sürümü var. Sistem araçlarını Nix flake ile, Python paketlerini Pixi ile yönetmek ve klasöre girince ortamın kendiliğinden açılmasını istiyorum. Kişisel kabuk ayarlarım da Home Manager'da kalsın. Hangi dosyada ne durmalı? Dosyaları örnek içerikle yaz."
+  },
+  {
+   "id": "v28",
+   "kind": "S",
+   "lang": "en",
+   "target": "ios-ux-prototype",
+   "accepted": [],
+   "text": "I want to show our investors how someone books a dog walker in our iPhone app before we build anything: home, walker list, walker profile, pick a time, confirm. Give me one web page I can open in a browser that shows these five screens side by side as phones, with arrows for what leads where and short notes on each."
+  },
+  {
+   "id": "v29",
+   "kind": "S",
+   "lang": "tr",
+   "target": "devops-cloud",
+   "accepted": [
+    "devops-specialist",
+    "devops-cicd",
+    "aws-solution-architect"
+   ],
+   "text": "Küçük bir Node.js uygulamamız ve bir Postgres veritabanımız var, şu an sunucuya elle kopyalıyoruz. main dalına her birleştirmede test edilsin, sonra kesinti olmadan yayına çıksın, sorun olursa geri dönülebilsin istiyoruz. Aylık bütçe 100 dolar. Hangi bulut yapısını önerirsin? Dağıtım dosyasını da yaz."
+  },
+  {
+   "id": "v30",
+   "kind": "S",
+   "lang": "en",
+   "target": "career-biographer",
+   "accepted": [],
+   "text": "Help me tell my working life as one story. I was a nurse for 8 years, taught myself SQL to fix our ward's shift planning, moved to the hospital's data team in 2021, and now lead three analysts. I want a short bio for a conference page, a longer version for my website, and the five questions you would still ask me to make it stronger."
+  }
+ ]
+}

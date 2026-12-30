@@ -719,3 +719,12 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
   Native kolunun Opus 5.6'daki maliyeti ve başarısı ölçülmedi.
 
 **Sonraki adım (kullanıcı kararı):** denemenin bu boyutta yapılıp yapılmayacağı. Onaylanırsa önce kota harcamayan hazırlık.
+
+## 2026-12-30 — Oturum 25 (bulut): karşılaştırma denemesinin hazırlığı
+
+- Kullanıcı denemeyi onayladı. 30 istek, kabul edilen ikizler, `experiments/phase7/native.py` ve testleri yazıldı; ön kayıt PLAN
+  §4.16'da. `claude -p` çağrısı yok, `src/` değişmedi. Yönlendiricinin bu isteklerde ne bulduğuna bakılmadı.
+- Kabul edilen ikizlerde benzerlik eşiği kapıdaki 0,50'den 0,25'e indi (gerekçe §4.16'da). Betik, kullanım penceresinin aynı
+  çağrıyı birden çok kez kesmesine dayanıklı; `quality.py` bunu iki seferden sonra "başarısız" sayıyordu.
+
+**Sonraki adım:** birleştirme, Windows'ta çağrısız kurulum, `/usage` değeri; sonra ilk 2 çağrı.
