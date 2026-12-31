@@ -728,3 +728,15 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
   çağrıyı birden çok kez kesmesine dayanıklı; `quality.py` bunu iki seferden sonra "başarısız" sayıyordu.
 
 **Sonraki adım:** birleştirme, Windows'ta çağrısız kurulum, `/usage` değeri; sonra ilk 2 çağrı.
+
+## 2026-12-31 — Oturum 26 (bulut, gece): 20 turluk oturumda token hesabı
+
+- §4.5'in hesap kısmı yapıldı (PLAN §4.17, `experiments/phase8/`). Kural ve betik hesaptan önce commit'lendi (`3bbf8dd`); sonra
+  yalnızca katalog dosyasını okuma hatası düzeltildi. Kayıtlı ölçümler ve güncel fiyatlar kullanıldı; `claude -p` çağrısı yok.
+- **Sonuç (hesap, ölçülmüş oturum değil):** 1M pencerede hook, bağlamda 49–161 skill'den sonra normal listeden az yer tutuyor;
+  önbellekli fiyatta sınır 52–1.125. 200k pencerede sınırlar 332–870 ve 368–1.497. Daha küçük kataloglarda kazanç yok.
+- **Bulgu:** §4.13'ün tek turluk çiftlerinde `--search` kurulu hook 679–783 token ekledi; "öneri başına yaklaşık 300" yalnızca
+  hook metninin tahmini. Ne kadarının her turda tekrarlandığı ölçülmedi.
+- `src/`, README ve §4.16 değişmedi.
+
+**Sonraki adım (kullanıcı kararı):** birleştirme. Sonra, ayrı onayla, tur başına eklenen token'ı iki turlu kısa bir oturumda ölçmek.

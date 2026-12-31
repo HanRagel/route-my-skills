@@ -675,6 +675,27 @@ betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
 - **Dışarıda kalanlar:** açılan skill'in gövdesi, `search_skills` çağrıları, bağlam sıkıştırma, cevap kalitesi. Kazanç
   çıkmayan boyutlar da yazılır.
 
+**Sonuç** (`experiments/phase8/results/session_tokens.json`; ön kayıt `3bbf8dd`; hesap, ölçülmüş oturum değil): geçerlilik kuralı
+tuttu, 400 skill'lik liste 9.416 token tahmin edildi (ölçülen 9.188, hata +%2,5).
+
+| 20 tur | hook, 300/tur | 430 + 300/tur | 730/tur |
+|---|---|---|---|
+| ortalama bağlam yükü (token) | 3.150 | 3.580 | 7.665 |
+| başabaş skill sayısı, bağlam: 1M pencere, %1 bütçe | 49 | 56 | 161 |
+| aynı, önbellekli fiyat (bütün modeller ve ayarlar) | 52–85 | 58–91 | 184–1.125 |
+| başabaş, bağlam: 200k pencere, %1 bütçe | 332 | 409 | 870 |
+| aynı, önbellekli fiyat | 368–617 | 430–666 | 922–1.497 |
+| başabaş, bağlam: 1M pencere, %10 bütçe | 49 | 56 | 120 |
+
+- Listenin tahmini boyu (1M, %1): 10 skill'de 649, 100'de 6.398, 400'de 9.416, 1.000'de 12.318, 3.000'de 26.450, 10.000'de
+  88.264 token. Yani 3.000 skill'de ortalama yük 3,5–8,4 kat az; **birkaç düzine skill'de ise kazanç yok, hook daha pahalı.**
+- 200k pencerede liste bütçesi beş kat küçük olduğundan kazanç ancak birkaç yüz skill'den sonra başlıyor.
+- Hook'un birikimi oturum uzadıkça büyür: 3.000 skill'de ortalama yük, turda 730 token'la yaklaşık 71, 300'le yaklaşık 175
+  turda listeye yetişir (sıkıştırma hesaba katılmadan).
+- **Sınırlar:** en belirsiz girdi, tur başına eklenen token (300 mü, 730 mu); iki turlu bir oturumun `usage` kaydı bunu ayırır.
+  10.000 skill ölçülen aralığın dışında. Liste ölçümleri Opus 5.5 ile yapıldı; öteki modellerde aynı token sayısı varsayıldı.
+  `search_skills` çağrıları hesapta yok ve kazancı azaltır. Haiku fiyatı 100k'nın altındaki istekler içindir.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |

@@ -72,7 +72,7 @@ def break_even(points, value):
 
 
 def main(pool_path, catalog_path, out=None):
-    catalog = json.loads(Path(catalog_path).read_text(encoding="utf-8"))
+    catalog = json.loads(Path(catalog_path).read_text(encoding="utf-8"))["skills"]
     with open(pool_path, encoding="utf-8") as f:
         pool = [json.loads(line) for line in f]
     name_rate = LISTING_3000 / listing_chars(catalog, BUDGET_1M)[0]
