@@ -659,6 +659,22 @@ betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
   pencere açılınca yeniden yapılır; maliyeti yine toplama girer. `tests/test_native_eval.py` bunları sahte çıktılarla sınar.
 - Çağrılar kullanıcının bilgisayarında yapılır. Kör puanlama ayrı komuttur ve ayrıca sorulur.
 
+### 4.17 20 turluk oturumda token hesabı: ön kayıt (2026-12-31, hesaptan önce yazıldı)
+- **Soru:** hook'un her turda eklediği öneri bağlamda birikiyor. 20 turda bu birikim, aynı skill'lerin normal kurulumdaki
+  listesinden az mı, ve hangi katalog boyutundan sonra (başabaş N\*)? §4.5'in hesap kısmıdır. **Ölçülmüş bir oturum
+  değildir**; kayıtlı ölçümlerden yapılan bir hesaptır, model çağrısı yoktur.
+- **Liste:** adlar her zaman kalır, açıklamalar bütçeden artan yere sığdığı kadar. Ad başına token oranı 3.000 skill'lik
+  ölçümden (26.363 token) alınır; açıklamalar için 4 karakter = 1 token varsayılır.
+- **Geçerlilik kuralı:** bu model, ayrıca ölçülmüş 400 skill'lik listeyi (9.188 token) en çok %15 hatayla tahmin etmeli.
+  Etmezse başabaş sayısı verilmez. Kural yazılırken iki ölçüm de biliniyordu; bu yüzden zayıf bir sınamadır.
+- **Hook:** her turda öneri eklendiği varsayılır (hook'un aleyhine). Üç senaryo: yalnızca hook, turda 300 token (karakterden
+  tahmin); `--search` ile 430 bir kez + turda 300; `--search` ile hepsi her turda, 730. 730, §4.13'ün tek turluk 11 çiftinde
+  ölçülen farktan (679–783) gelir ve hook ile araç tanımının payını ayırmaz.
+- **Çıktı:** ortalama bağlam yükü ve önbellekli fiyat (Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2; 5 dakika ve 1 saat ömür;
+  turda 1 ve 5 istek; 0 ve 3 önbellek aşımı). Bütçeler: 1M pencerede %1 ve %10, 200k pencerede %1.
+- **Dışarıda kalanlar:** açılan skill'in gövdesi, `search_skills` çağrıları, bağlam sıkıştırma, cevap kalitesi. Kazanç
+  çıkmayan boyutlar da yazılır.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
