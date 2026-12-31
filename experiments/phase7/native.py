@@ -29,7 +29,7 @@ ARMS = ("router", "native")
 # Claude Code 2.1.358 ships these skills itself and the catalog has the same name, so the init event lists them even when
 # no skill of the catalog is installed. Found by the first call; see "Sapma 1" in PLAN.md, 4.16.
 BUNDLED = {"debug"}
-MAX_CALL = 0.50  # stop and ask when one answer costs more than this
+MAX_CALL = 1.00  # stop and ask when one answer costs more than this; 0.50 until call 11 ("Sapma 3" in PLAN.md, 4.16)
 PROMPTS = json.loads((HERE / "native_prompts.json").read_text(encoding="utf-8"))["prompts"]
 BY_ID = {p["id"]: p for p in PROMPTS}
 q.ARMS, q.PROMPTS, q.BY_ID, q.MAX_COST, q.SEED = ARMS, PROMPTS, BY_ID, 21.0, 20261231

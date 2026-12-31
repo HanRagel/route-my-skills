@@ -158,9 +158,9 @@ def test_answers_resume_in_order(work, tmp_path, monkeypatch):
 
 
 def test_an_expensive_answer_stops_the_run(work, tmp_path, monkeypatch, capsys):
-    folders = fake_calls(monkeypatch, lambda n, arm: stream(arm, cost=0.6))
+    folders = fake_calls(monkeypatch, lambda n, arm: stream(arm, cost=1.1))
     native.run_answers(work, tmp_path, 5)
-    assert len(folders) == 1 and "more than $0.5" in capsys.readouterr().out
+    assert len(folders) == 1 and "more than $1.0" in capsys.readouterr().out
 
 
 def test_the_budget_is_never_passed(work, tmp_path, monkeypatch, capsys):

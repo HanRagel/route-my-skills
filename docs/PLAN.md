@@ -670,6 +670,10 @@ betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
   "bir skill açılamadı" diyerek durdu. Skill katalogda yok, hiçbir istekte hedef ya da ikiz değil. Kural artık iki kolda da aynı:
   yalnızca **katalogdaki** bir skill açılamazsa durulur. Çağrı yinelenmez ve öbürleriyle aynı otomatik ölçütle sayılır.
   **Görülen sonuç bilgisi:** router'ın bu istekte `update-config`'i seçtiği görüldü. İstekler, ana ölçüt ve karar kuralı aynı.
+- **Sapma 3 (2026-12-31, 11 çağrıdan sonra, kalan 49 çağrıdan önce yazıldı):** çağrı başına durma sınırı 0,50 dolardan **1 dolara**
+  çıktı. 11. çağrı (`v08`, native) 0,80 dolar tuttu; düzenek hatası yok, model uzun yazdı (23.766 çıktı token'ı, öbür native
+  çağrılarında 908–5.483). Sınır iki kolda aynı ve yalnızca durup sormak içindi; çağrı geçerli, yinelenmez. Toplam sınır 21 dolar
+  olarak kalır. Skill açma sonuçlarına bakılmadı. İstekler, ana ölçüt ve karar kuralı aynı.
 
 ## 5. Yol haritası
 
