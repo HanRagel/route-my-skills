@@ -1,0 +1,2042 @@
+{
+ "calls": 48,
+ "cost_usd": 6.73,
+ "decision": "unclear, keep today's behaviour",
+ "claude_code": [
+  "2.1.358"
+ ],
+ "unneeded_searches": {
+  "B": 0,
+  "C": 0
+ },
+ "pairs": {
+  "note_only": 1,
+  "plain_only": 1,
+  "mcnemar_p": 1.0
+ },
+ "A_note": {
+  "requests": 20,
+  "correct": 10,
+  "searched": 10,
+  "wrong_only": 3,
+  "mean_input_tokens": 42104.85,
+  "mean_output_tokens": 2983.8,
+  "mean_cost_usd": 0.1379
+ },
+ "A_plain": {
+  "requests": 20,
+  "correct": 10,
+  "searched": 11,
+  "wrong_only": 3,
+  "mean_input_tokens": 40680.6,
+  "mean_output_tokens": 3081.3,
+  "mean_cost_usd": 0.1375
+ },
+ "answers": [
+  {
+   "id": "c1",
+   "kind": "C",
+   "lang": "en",
+   "arm": "note",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 86,
+   "turns": 1,
+   "input_tokens": 16435,
+   "output_tokens": 51,
+   "cost_usd": 0.1325,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16435,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "c2",
+   "kind": "C",
+   "lang": "en",
+   "arm": "note",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 227,
+   "turns": 1,
+   "input_tokens": 16343,
+   "output_tokens": 92,
+   "cost_usd": 0.0424,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16343,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "c4",
+   "kind": "C",
+   "lang": "en",
+   "arm": "note",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 225,
+   "turns": 1,
+   "input_tokens": 16333,
+   "output_tokens": 93,
+   "cost_usd": 0.0424,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16333,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "b3",
+   "kind": "B",
+   "lang": "en",
+   "arm": "note",
+   "target": "playfulness-fun",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "playfulness-fun"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 10435,
+   "turns": 4,
+   "input_tokens": 34749,
+   "output_tokens": 8558,
+   "cost_usd": 0.2315,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16349,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "c3",
+   "kind": "C",
+   "lang": "en",
+   "arm": "note",
+   "target": null,
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 455,
+   "turns": 1,
+   "input_tokens": 16307,
+   "output_tokens": 153,
+   "cost_usd": 0.0433,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16307,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "b2",
+   "kind": "B",
+   "lang": "en",
+   "arm": "note",
+   "target": "partykit",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "partykit"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 22419,
+   "turns": 3,
+   "input_tokens": 39424,
+   "output_tokens": 18925,
+   "cost_usd": 0.4759,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16383,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "b1",
+   "kind": "B",
+   "lang": "en",
+   "arm": "note",
+   "target": "arduino-code-generator",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "arduino-code-generator"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4493,
+   "turns": 2,
+   "input_tokens": 35586,
+   "output_tokens": 2663,
+   "cost_usd": 0.1196,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16435,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "b4",
+   "kind": "B",
+   "lang": "en",
+   "arm": "note",
+   "target": "slo-designer",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "slo-designer"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4534,
+   "turns": 2,
+   "input_tokens": 37785,
+   "output_tokens": 2463,
+   "cost_usd": 0.1336,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16382,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a10",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "mcp-builder",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "build MCP server Python FastMCP tools",
+     "candidates": [
+      "julien-mcp-word",
+      "web-summary",
+      "mcp",
+      "mcp-builder",
+      "uv"
+     ]
+    }
+   ],
+   "opened": [
+    "mcp-builder"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 10650,
+   "turns": 6,
+   "input_tokens": 54012,
+   "output_tokens": 6475,
+   "cost_usd": 0.2073,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16386,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a14",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "refacter",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "code-refactoring"
+   ],
+   "correct": false,
+   "wrong": [
+    "code-refactoring"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7007,
+   "turns": 3,
+   "input_tokens": 33367,
+   "output_tokens": 3835,
+   "cost_usd": 0.1263,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16317,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a13",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "frontend-designer",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 12362,
+   "turns": 1,
+   "input_tokens": 16388,
+   "output_tokens": 6118,
+   "cost_usd": 0.1633,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16388,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a3",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "mermaid-skill",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 1551,
+   "turns": 1,
+   "input_tokens": 16340,
+   "output_tokens": 636,
+   "cost_usd": 0.0533,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16340,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a15",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "executive-kpi-briefings",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 1873,
+   "turns": 1,
+   "input_tokens": 16405,
+   "output_tokens": 862,
+   "cost_usd": 0.0583,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16405,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a18",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "markdown-optimization",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "documentation restructure split long markdown headings contributing",
+     "candidates": [
+      "julien-ref-notion-markdown",
+      "documentation-standards",
+      "text-splitter",
+      "open-source-project-templates",
+      "repo-analyzer"
+     ]
+    }
+   ],
+   "opened": [
+    "documentation-standards",
+    "open-source-project-templates"
+   ],
+   "correct": false,
+   "wrong": [
+    "documentation-standards",
+    "open-source-project-templates"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7060,
+   "turns": 5,
+   "input_tokens": 54904,
+   "output_tokens": 3563,
+   "cost_usd": 0.1588,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 2,
+   "first_context": 16411,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a8",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "agent-technical-writer",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2321,
+   "turns": 1,
+   "input_tokens": 16394,
+   "output_tokens": 777,
+   "cost_usd": 0.0565,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16394,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a1",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "dependency-audit",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "dependency-auditor",
+    "ln-710-dependency-upgrader"
+   ],
+   "correct": false,
+   "wrong": [
+    "dependency-auditor",
+    "ln-710-dependency-upgrader"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4756,
+   "turns": 4,
+   "input_tokens": 44700,
+   "output_tokens": 2459,
+   "cost_usd": 0.1891,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 2,
+   "first_context": 16352,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a4",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "memory-systems",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6785,
+   "turns": 1,
+   "input_tokens": 16362,
+   "output_tokens": 3327,
+   "cost_usd": 0.1073,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16362,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a17",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "api-reference-documentation",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "API endpoint reference documentation for external developers",
+     "candidates": [
+      "api-reference-documentation",
+      "archon",
+      "frappe-external-api-connector",
+      "full-stack-development",
+      "technical-launch-planner"
+     ]
+    }
+   ],
+   "opened": [
+    "api-reference-documentation"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3146,
+   "turns": 4,
+   "input_tokens": 51933,
+   "output_tokens": 1695,
+   "cost_usd": 0.098,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16355,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a16",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "data-modeling",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "data model entities relationships fields database schema design",
+     "candidates": [
+      "fosmvvm-fluent-datamodel-generator",
+      "database-schema-designer",
+      "hunt-analytics-generation",
+      "data-modeling",
+      "backend-design"
+     ]
+    }
+   ],
+   "opened": [
+    "data-modeling"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6552,
+   "turns": 3,
+   "input_tokens": 56609,
+   "output_tokens": 3241,
+   "cost_usd": 0.1674,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16386,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a19",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "gameday-planning",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "chaos engineering game day database failover resilience",
+     "candidates": [
+      "operational-excellence",
+      "gameday-planning",
+      "sre-engineer",
+      "architecture-paradigm-microservices",
+      "true-alife"
+     ]
+    }
+   ],
+   "opened": [
+    "gameday-planning"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7611,
+   "turns": 4,
+   "input_tokens": 57380,
+   "output_tokens": 3011,
+   "cost_usd": 0.1661,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16398,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a2",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "release-planning",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "release plan staged rollout rollback database migration go/no-go",
+     "candidates": [
+      "release-planning",
+      "release-prep",
+      "android-workflow-beta",
+      "dependency-upgrade",
+      "technical-design-doc"
+     ]
+    }
+   ],
+   "opened": [
+    "release-planning"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Read",
+    "Read"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7997,
+   "turns": 6,
+   "input_tokens": 71035,
+   "output_tokens": 4523,
+   "cost_usd": 0.1612,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 3,
+   "first_context": 16402,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a11",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "clean-architecture",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "modular monolith module boundaries dependency rules architecture",
+     "candidates": [
+      "black-box-architecture",
+      "architecture-pattern-selector",
+      "domain-driven-design",
+      "fitness-functions",
+      "clean-architecture"
+     ]
+    }
+   ],
+   "opened": [
+    "clean-architecture"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6003,
+   "turns": 4,
+   "input_tokens": 65170,
+   "output_tokens": 3069,
+   "cost_usd": 0.231,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16320,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a7",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "it-operations",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "server operations backup restore monitoring on-call runbook",
+     "candidates": [
+      "it-operations",
+      "composable-rust-production",
+      "runbook",
+      "infrastructure-skill-builder",
+      "restore-backup"
+     ]
+    }
+   ],
+   "opened": [
+    "it-operations"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6429,
+   "turns": 3,
+   "input_tokens": 57069,
+   "output_tokens": 2644,
+   "cost_usd": 0.1592,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16390,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a20",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "android-keystore-generation",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "android-playstore-pipeline",
+    "android-keystore-generation"
+   ],
+   "correct": true,
+   "wrong": [
+    "android-playstore-pipeline"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Glob",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3948,
+   "turns": 6,
+   "input_tokens": 78693,
+   "output_tokens": 2865,
+   "cost_usd": 0.2422,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 2,
+   "first_context": 16333,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a5",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "c-pro",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 5808,
+   "turns": 1,
+   "input_tokens": 16390,
+   "output_tokens": 3302,
+   "cost_usd": 0.107,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16390,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a9",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "postmortem",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "blameless postmortem incident report writing outage",
+     "candidates": [
+      "postmortem",
+      "it-operations",
+      "gameday-planning",
+      "thinking-five-whys-plus",
+      "malware-report-writer"
+     ]
+    }
+   ],
+   "opened": [
+    "postmortem"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2995,
+   "turns": 3,
+   "input_tokens": 51315,
+   "output_tokens": 1256,
+   "cost_usd": 0.0854,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16402,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a6",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "budget-optimizer",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2651,
+   "turns": 1,
+   "input_tokens": 16410,
+   "output_tokens": 1771,
+   "cost_usd": 0.0765,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16410,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a12",
+   "kind": "A",
+   "lang": "en",
+   "arm": "note",
+   "target": "api-tracing",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "distributed tracing OpenTelemetry Node.js microservices spans latency",
+     "candidates": [
+      "go-development-expert",
+      "api-tracing",
+      "network-tracing",
+      "net-observability",
+      "tempo"
+     ]
+    }
+   ],
+   "opened": [
+    "api-tracing"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6965,
+   "turns": 4,
+   "input_tokens": 51221,
+   "output_tokens": 4247,
+   "cost_usd": 0.1439,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16366,
+   "claude_code": "2.1.358",
+   "note": true
+  },
+  {
+   "id": "a10",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "mcp-builder",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "build MCP server Python FastMCP tools",
+     "candidates": [
+      "julien-mcp-word",
+      "web-summary",
+      "mcp",
+      "mcp-builder",
+      "uv"
+     ]
+    }
+   ],
+   "opened": [
+    "mcp-builder"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 10617,
+   "turns": 6,
+   "input_tokens": 53826,
+   "output_tokens": 6768,
+   "cost_usd": 0.2093,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16340,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a14",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "refacter",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "code-refactoring"
+   ],
+   "correct": false,
+   "wrong": [
+    "code-refactoring"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7292,
+   "turns": 3,
+   "input_tokens": 33309,
+   "output_tokens": 4572,
+   "cost_usd": 0.1377,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16271,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a13",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "frontend-designer",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 11457,
+   "turns": 1,
+   "input_tokens": 16342,
+   "output_tokens": 6072,
+   "cost_usd": 0.1586,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16342,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a3",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "mermaid-skill",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 1492,
+   "turns": 1,
+   "input_tokens": 16294,
+   "output_tokens": 627,
+   "cost_usd": 0.0494,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16294,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a15",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "executive-kpi-briefings",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 1864,
+   "turns": 1,
+   "input_tokens": 16359,
+   "output_tokens": 870,
+   "cost_usd": 0.0547,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16359,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a18",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "markdown-optimization",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "documentation restructure split markdown headings deduplicate contributing guide",
+     "candidates": [
+      "julien-ref-notion-markdown",
+      "repo-analyzer",
+      "open-source-project-templates",
+      "creating-agent-skills",
+      "doc-formatter"
+     ]
+    }
+   ],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6533,
+   "turns": 4,
+   "input_tokens": 33619,
+   "output_tokens": 3437,
+   "cost_usd": 0.1164,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16365,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a8",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "agent-technical-writer",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2171,
+   "turns": 1,
+   "input_tokens": 16348,
+   "output_tokens": 725,
+   "cost_usd": 0.0517,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16348,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a1",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "dependency-audit",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "dependency-auditor",
+    "ln-710-dependency-upgrader"
+   ],
+   "correct": false,
+   "wrong": [
+    "dependency-auditor",
+    "ln-710-dependency-upgrader"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 5984,
+   "turns": 5,
+   "input_tokens": 44928,
+   "output_tokens": 3046,
+   "cost_usd": 0.1997,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 2,
+   "first_context": 16306,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a4",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "memory-systems",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "agent long-term memory system design temporal facts",
+     "candidates": [
+      "memory-systems",
+      "helix-memory",
+      "agent-memory-mcp",
+      "cqrs-event-sourcing",
+      "agent-architect-reviewer"
+     ]
+    }
+   ],
+   "opened": [
+    "memory-systems"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 8022,
+   "turns": 4,
+   "input_tokens": 57143,
+   "output_tokens": 4124,
+   "cost_usd": 0.1834,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16316,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a17",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "api-reference-documentation",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "API reference documentation endpoint page writing",
+     "candidates": [
+      "api-reference-documentation",
+      "rspress-page",
+      "api-endpoint",
+      "code-examples",
+      "how-to-guide-writer"
+     ]
+    }
+   ],
+   "opened": [
+    "api-reference-documentation"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Grep",
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 3015,
+   "turns": 5,
+   "input_tokens": 51883,
+   "output_tokens": 1639,
+   "cost_usd": 0.0934,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16309,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a16",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "data-modeling",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "data model entities relationships fields tables design",
+     "candidates": [
+      "fosmvvm-fluent-datamodel-generator",
+      "hunt-analytics-generation",
+      "data-modeling",
+      "database-schema-designer",
+      "backend-design"
+     ]
+    }
+   ],
+   "opened": [
+    "data-modeling"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 5869,
+   "turns": 3,
+   "input_tokens": 56537,
+   "output_tokens": 2909,
+   "cost_usd": 0.1573,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16340,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a19",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "gameday-planning",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "chaos engineering game day database failover resilience test",
+     "candidates": [
+      "operational-excellence",
+      "gameday-planning",
+      "sre-engineer",
+      "architecture-paradigm-microservices",
+      "true-alife"
+     ]
+    }
+   ],
+   "opened": [
+    "gameday-planning"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 8325,
+   "turns": 4,
+   "input_tokens": 57272,
+   "output_tokens": 3227,
+   "cost_usd": 0.1668,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16352,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a2",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "release-planning",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "release plan staged rollout rollback database migration go/no-go",
+     "candidates": [
+      "release-planning",
+      "release-prep",
+      "android-workflow-beta",
+      "dependency-upgrade",
+      "technical-design-doc"
+     ]
+    }
+   ],
+   "opened": [
+    "release-planning"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7748,
+   "turns": 4,
+   "input_tokens": 52109,
+   "output_tokens": 4176,
+   "cost_usd": 0.1447,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16356,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a11",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "clean-architecture",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "modular monolith module boundaries dependency rules architecture",
+     "candidates": [
+      "black-box-architecture",
+      "architecture-pattern-selector",
+      "domain-driven-design",
+      "fitness-functions",
+      "clean-architecture"
+     ]
+    }
+   ],
+   "opened": [
+    "clean-architecture"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6102,
+   "turns": 5,
+   "input_tokens": 65336,
+   "output_tokens": 3456,
+   "cost_usd": 0.2362,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16274,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a7",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "it-operations",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "server operations backup restore monitoring on-call runbook",
+     "candidates": [
+      "it-operations",
+      "composable-rust-production",
+      "runbook",
+      "infrastructure-skill-builder",
+      "restore-backup"
+     ]
+    }
+   ],
+   "opened": [
+    "it-operations"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 7683,
+   "turns": 3,
+   "input_tokens": 56885,
+   "output_tokens": 2986,
+   "cost_usd": 0.1623,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16344,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a20",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "android-keystore-generation",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [
+    "android-playstore-pipeline"
+   ],
+   "correct": false,
+   "wrong": [
+    "android-playstore-pipeline"
+   ],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob",
+    "Grep"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 4389,
+   "turns": 4,
+   "input_tokens": 49081,
+   "output_tokens": 2411,
+   "cost_usd": 0.2204,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16287,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a5",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "c-pro",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 5364,
+   "turns": 1,
+   "input_tokens": 16344,
+   "output_tokens": 3266,
+   "cost_usd": 0.1026,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16344,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a9",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "postmortem",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "blameless postmortem incident report outage write-up",
+     "candidates": [
+      "postmortem",
+      "it-operations",
+      "gameday-planning",
+      "thinking-five-whys-plus",
+      "malware-report-writer"
+     ]
+    }
+   ],
+   "opened": [
+    "postmortem"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2973,
+   "turns": 3,
+   "input_tokens": 51215,
+   "output_tokens": 1347,
+   "cost_usd": 0.0836,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 1,
+   "first_context": 16356,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a6",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "budget-optimizer",
+   "hook_outputs": 1,
+   "tool_calls": 0,
+   "searches": [],
+   "opened": [],
+   "correct": false,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 2484,
+   "turns": 1,
+   "input_tokens": 16364,
+   "output_tokens": 1605,
+   "cost_usd": 0.0693,
+   "target_opened": false,
+   "listed": 0,
+   "library_reads": 0,
+   "first_context": 16364,
+   "claude_code": "2.1.358",
+   "note": false
+  },
+  {
+   "id": "a12",
+   "kind": "A",
+   "lang": "en",
+   "arm": "plain",
+   "target": "api-tracing",
+   "hook_outputs": 1,
+   "tool_calls": 1,
+   "searches": [
+    {
+     "query": "distributed tracing OpenTelemetry Node.js microservices latency spans",
+     "candidates": [
+      "go-development-expert",
+      "api-tracing",
+      "network-tracing",
+      "net-observability",
+      "tempo"
+     ]
+    }
+   ],
+   "opened": [
+    "api-tracing",
+    "network-tracing"
+   ],
+   "correct": true,
+   "wrong": [],
+   "failed_loads": [],
+   "other_tools": [
+    "Glob"
+   ],
+   "library_reads_denied": 0,
+   "permission_denials": 0,
+   "mcp": [
+    "connected"
+   ],
+   "tool_offered": true,
+   "model": "claude-opus-5-6",
+   "trace_in_answer": false,
+   "answer_chars": 6894,
+   "turns": 5,
+   "input_tokens": 52418,
+   "output_tokens": 4363,
+   "cost_usd": 0.153,
+   "target_opened": true,
+   "listed": 0,
+   "library_reads": 2,
+   "first_context": 16320,
+   "claude_code": "2.1.358",
+   "note": false
+  }
+ ]
+}
