@@ -766,6 +766,39 @@ tuttu, 400 skill'lik liste 9.416 token tahmin edildi (ölçülen 9.188, hata +%2
 kalıyor: fazladan bir bağımlılık ve çalışmayan bir MCP sunucusu ile denendi. Betik artık CI'da da çalışıyor (Ubuntu ve Windows,
 Python 3.10 ve 3.13). **Sınırlar:** hook komutu doğrudan çalıştırıldı, Claude Code'un içinden değil; macOS ve PyPI'den kurulum denenmedi.
 
+### 4.19 Arama notu İngilizce mesajlarda da işe yarar mı? Plan (2027-01-01, istekler ve çağrılardan önce yazıldı)
+**Yalnızca plan.** İstekler yazılmadı, çağrı yapılmadı, `src/` değişmedi. Ücretli çağrılar ve hook değişikliği ayrı onay ister.
+- **Soru:** aramanın doğru skill'i ilk 5'e koyamadığı İngilizce isteklerde, `search_skills` notu doğru skill'in açılma sayısını
+  artırıyor mu? Bugün not yalnızca Türkçe mesajlara ekleniyor (§4.11). §4.16'da bu durumdaki 6 İngilizce isteğin 1'inde açıldı.
+- **Kollar:** *notlu* = not İngilizce mesajda da var; *notsuz* = bugünkü hook. İkisinde de `--search` açık ve araç bağlı; tek fark
+  bu cümle. Notlu kol, deneme klasöründeki sabit bir kopyada yapılır. Model, yalıtım ve ~3.000 skill §4.16'daki gibi.
+- **İstekler, hepsi yeni ve İngilizce:** **A (20)** doğru skill de kabul edilen ikizleri de ilk 5'te değil; **B (4)** ilk 5'te;
+  **C (4)** skill gerekmiyor. Hedefler yeni bir seed ile çekilir, eski denemelerin hedef ve ikizleri atlanır. İstek ve ikizler yalnızca
+  ad ve açıklamaya bakılarak yazılır; **sonra** aramaya sorulur ve çekiliş sırasıyla A'ya ya da B'ye konur. Yazıldıktan sonra
+  değiştirilmez. Claude'un yazacağı anahtar kelimeler önceden denenmez.
+- **Sıra ve durma:** her adım, öncekinin kuralı tutarsa başlar.
+  1. B ve C, notlu kol (8 çağrı). Araç 3 ya da daha çok istekte çağrılırsa dur: *gereksiz arama yaptırıyor*.
+  2. A, notlu kol (20 çağrı). Doğru skill 8'den az istekte açılırsa dur: *yeterince işe yaramıyor*.
+  3. A, notsuz kol (20 çağrı).
+- **Karar kuralı:** *göster* = 20 çiftte iki yönlü kesin McNemar p < 0,05 ve notlu kol önde (en az 6-0). Öbür bütün sonuçlarda
+  bugünkü davranış kalır; "belirsiz", "eşit" demek değildir. *Göster* çıksa da hook ancak kullanıcının onayıyla değişir.
+- **Rapor, karara girmez:** araç çağrıldı mı, doğru skill sonuçlarda kaçıncıydı, yanlış skill, token ve maliyet.
+
+| Adım | Çağrı | Tahmin |
+|---|---|---|
+| 1: B ve C | 8 | 1,1 $ |
+| 2: A notlu | 20 | 3,1 $ |
+| 3: A notsuz | 20 | 3,1 $ |
+| **Toplam** | **48** | **yaklaşık 7,3 $, üst sınır 9 $** |
+
+- Kaynak: §4.16'nın İngilizce router çağrıları; öneri tutmayınca 0,155 $, tutunca 0,22 $; C için §4.12'de 0,045 $. Not aramayı artırırsa
+  2. adım daha pahalı olabilir. Bir çağrı 1 doları aşarsa durulup sorulur.
+- **Neden 20:** notsuz %17, notlu %60 varsayımıyla (kollar bağımsız) fark 20 çiftte %70, 16'da %56, 12'de %36 olasılıkla yakalanır.
+  Notlu %50 ise 20 çiftte olasılık %46'ya düşer; küçük bir fayda görünmeyebilir.
+- **Sınırlar:** tek model, kol başına tek çalıştırma, istekleri Claude yazar. Kollar art arda değil ayrı adımlarda çalışır; karşılığında
+  sonuçsuz bir deneme erken ve ucuz biter. Claude Code sürümü değişirse durulur. A, bilerek aramanın başarısız olduğu istekleri
+  içerir; sonuç bütün İngilizce istekler için bir başarı oranı değildir. Cevap kalitesi ölçülmez.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
