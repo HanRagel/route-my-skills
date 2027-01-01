@@ -740,3 +740,13 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
 - `src/`, README ve §4.16 değişmedi.
 
 **Sonraki adım (kullanıcı kararı):** birleştirme. Sonra, ayrı onayla, tur başına eklenen token'ı iki turlu kısa bir oturumda ölçmek.
+
+## 2027-01-01 — Oturum 27 (bulut, gece): paketleme denetimi
+
+- `tools/check_package.py` yazıldı (PLAN §4.18): paketi derler, boş bir ortama başka paket olmadan kurar ve README adımlarını dener.
+  Kural ve betik sonuçtan önce commit'lendi (`158554e`).
+- **Sonuç:** Linux'ta Python 3.11, 3.12 ve 3.13'te hepsi geçti. Bilerek bozulan iki pakette betik hata verdi. CI'ya adım olarak eklendi.
+- `src/` ve README değişmedi; hiçbir yere yayın yapılmadı, `claude -p` çağrısı yok.
+- Denenmeyenler: macOS, PyPI'den kurulum, Claude Code'un içinden çalışan hook.
+
+**Sonraki adım (kullanıcı kararı):** PyPI yayını ayrı onay ister. macOS'u CI'ya eklemek sıradaki küçük iş olabilir.
