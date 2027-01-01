@@ -769,3 +769,10 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
 - Bilinmeyen: önerilen 3 skill'in neden açılmadığı; cevap metinleri depoda değil.
 
 **Sonraki adım (kullanıcı kararı):** arama notunu İngilizce mesajlarda da göstermeyi yeni isteklerle sınamak.
+
+## 2027-01-01 — Oturum 30 (bulut): İngilizce arama notu denemesinin planı
+
+- PR 19 kullanıcının onayıyla birleştirildi. PLAN §4.19 yazıldı: 28 yeni İngilizce istek, en çok 48 çağrı, yaklaşık 7,3 dolar, sınır 9.
+  İki erken durma kuralı var. Çağrı yok, `src/` değişmedi.
+
+**Sonraki adım (kullanıcı kararı):** denemenin başlatılması. Onaylanırsa önce istekler ve betik (çağrısız), sonra küçük partiler.
