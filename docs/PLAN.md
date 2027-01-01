@@ -798,6 +798,10 @@ Python 3.10 ve 3.13). **Sınırlar:** hook komutu doğrudan çalıştırıldı, 
 - **Sınırlar:** tek model, kol başına tek çalıştırma, istekleri Claude yazar. Kollar art arda değil ayrı adımlarda çalışır; karşılığında
   sonuçsuz bir deneme erken ve ucuz biter. Claude Code sürümü değişirse durulur. A, bilerek aramanın başarısız olduğu istekleri
   içerir; sonuç bütün İngilizce istekler için bir başarı oranı değildir. Cevap kalitesi ölçülmez.
+- **Hazırlık (2027-01-01, çağrılardan önce):** kullanıcı denemeyi 9 dolar sınırla onayladı. 50 istek yazıldı; ilk 44'ü A'ya 19 istek
+  verdi, 20'ye tamamlamak için aynı çekilişten 6 hedef daha eklendi. O sırada yalnızca A ve B sayıları (19 ve 25) görülmüştü. İstekler
+  aramaya sorulmadan commit'lendi. Ayrım `experiments/phase9/split.json`, betik `note_trial.py`; A'nın sonuçları deneme bitene kadar
+  ekrana yazılmaz.
 
 ## 5. Yol haritası
 

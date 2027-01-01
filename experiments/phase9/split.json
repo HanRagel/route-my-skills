@@ -1,0 +1,296 @@
+{
+ "found": {
+  "A": 21,
+  "B": 29
+ },
+ "requests": [
+  {
+   "id": "a1",
+   "candidate": 0,
+   "target": "dependency-audit",
+   "suggested": [
+    "dependency-auditor",
+    "human-writing",
+    "ln-710-dependency-upgrader",
+    "changelog-root",
+    "dart-version-bumping"
+   ]
+  },
+  {
+   "id": "b1",
+   "candidate": 1,
+   "target": "arduino-code-generator",
+   "suggested": [
+    "code-review-facilitator",
+    "circuit-debugger",
+    "arduino-code-generator",
+    "embedded-systems",
+    "edu-demo-evaluator-free"
+   ]
+  },
+  {
+   "id": "b2",
+   "candidate": 2,
+   "target": "partykit",
+   "suggested": [
+    "partykit",
+    "websocket-implementation",
+    "websockets-realtime",
+    "streamable-http-mcp-server",
+    "dev-server"
+   ]
+  },
+  {
+   "id": "a2",
+   "candidate": 3,
+   "target": "release-planning",
+   "suggested": [
+    "golden-circle-purpose",
+    "rails-analyst",
+    "brand-voice-development",
+    "pricing-strategy",
+    "product-planning"
+   ]
+  },
+  {
+   "id": "a3",
+   "candidate": 4,
+   "target": "mermaid-skill",
+   "suggested": [
+    "service-connect",
+    "sessions-to-blog",
+    "supabase-node",
+    "invoking-github",
+    "substack"
+   ]
+  },
+  {
+   "id": "b3",
+   "candidate": 5,
+   "target": "playfulness-fun",
+   "suggested": [
+    "playfulness-fun",
+    "professionalism-credibility",
+    "comfort-safety",
+    "joy-delight",
+    "timing-mastery"
+   ]
+  },
+  {
+   "id": "a4",
+   "candidate": 6,
+   "target": "memory-systems",
+   "suggested": [
+    "weekly-checkin",
+    "claim-investigation",
+    "daily-morning-routine-base",
+    "never-guess",
+    "fact-checking"
+   ]
+  },
+  {
+   "id": "b4",
+   "candidate": 7,
+   "target": "slo-designer",
+   "suggested": [
+    "slo-designer",
+    "codebase-cleanup-tech-debt",
+    "analysis-iterative",
+    "summarize-transcripts",
+    "session-conversation-tracking"
+   ]
+  },
+  {
+   "id": "a5",
+   "candidate": 11,
+   "target": "c-pro",
+   "suggested": [
+    "memory-safety-patterns",
+    "rust-memory",
+    "discord-markdown",
+    "ptk-styling",
+    "code-review-facilitator"
+   ]
+  },
+  {
+   "id": "a6",
+   "candidate": 13,
+   "target": "budget-optimizer",
+   "suggested": [
+    "income-approach-expert",
+    "cfo-wizard",
+    "easement-valuation-methods",
+    "default-and-remedies-advisor",
+    "d20-players"
+   ]
+  },
+  {
+   "id": "a7",
+   "candidate": 17,
+   "target": "it-operations",
+   "suggested": [
+    "jmap-email",
+    "cold-email-personalization",
+    "azure",
+    "linkedin-sales-navigator-alt",
+    "pmf-survey"
+   ]
+  },
+  {
+   "id": "a8",
+   "candidate": 23,
+   "target": "agent-technical-writer",
+   "suggested": [
+    "clean-comments",
+    "cloudflare-queues",
+    "stripe-patterns",
+    "slack-client-fundamentals",
+    "axiom"
+   ]
+  },
+  {
+   "id": "a9",
+   "candidate": 25,
+   "target": "postmortem",
+   "suggested": [
+    "alerting",
+    "graphql",
+    "prd-v08-monitoring-setup",
+    "it-operations",
+    "cold-email-sequence-generator"
+   ]
+  },
+  {
+   "id": "a10",
+   "candidate": 26,
+   "target": "mcp-builder",
+   "suggested": [
+    "working-with-mcp",
+    "api-design-principles",
+    "django-reviewer",
+    "rest-api-designer",
+    "agent-tools"
+   ]
+  },
+  {
+   "id": "a11",
+   "candidate": 27,
+   "target": "clean-architecture",
+   "suggested": [
+    "rewriting-methodology",
+    "manage-architecture",
+    "testing-guidelines",
+    "brainstorming",
+    "clio"
+   ]
+  },
+  {
+   "id": "a12",
+   "candidate": 28,
+   "target": "api-tracing",
+   "suggested": [
+    "wrap",
+    "user-feedback-clarity",
+    "socratic-teaching",
+    "superpowers-rest-automation",
+    "product-marketing-context"
+   ]
+  },
+  {
+   "id": "a13",
+   "candidate": 32,
+   "target": "frontend-designer",
+   "suggested": [
+    "apple-design",
+    "heroui",
+    "editorial-card-generator",
+    "pricing-strategy",
+    "test-assumption"
+   ]
+  },
+  {
+   "id": "a14",
+   "candidate": 33,
+   "target": "refacter",
+   "suggested": [
+    "workflow",
+    "code-refactoring",
+    "safe-rm",
+    "plain-text",
+    "git-advanced-workflows"
+   ]
+  },
+  {
+   "id": "a15",
+   "candidate": 34,
+   "target": "executive-kpi-briefings",
+   "suggested": [
+    "financial-model-architect",
+    "startup-financial-modeling",
+    "fundraising-strategy-planner",
+    "pricing-strategy",
+    "email-sequence"
+   ]
+  },
+  {
+   "id": "a16",
+   "candidate": 35,
+   "target": "data-modeling",
+   "suggested": [
+    "notebook",
+    "plain-text",
+    "ecto-schema-patterns",
+    "fosmvvm-fluent-datamodel-generator",
+    "box-factory-output-styles"
+   ]
+  },
+  {
+   "id": "a17",
+   "candidate": 36,
+   "target": "api-reference-documentation",
+   "suggested": [
+    "api-tester",
+    "rest-api-designer",
+    "firecrawl-api",
+    "broadcast-api",
+    "instagram"
+   ]
+  },
+  {
+   "id": "a18",
+   "candidate": 39,
+   "target": "markdown-optimization",
+   "suggested": [
+    "rewriting-methodology",
+    "transitions",
+    "cold-email",
+    "creating-agent-skills",
+    "timing-mastery"
+   ]
+  },
+  {
+   "id": "a19",
+   "candidate": 41,
+   "target": "gameday-planning",
+   "suggested": [
+    "viral-video-hooks-retention",
+    "ably",
+    "tdd-powerhouse",
+    "awareness-analyzer",
+    "dev-onboarding-builder"
+   ]
+  },
+  {
+   "id": "a20",
+   "candidate": 45,
+   "target": "android-keystore-generation",
+   "suggested": [
+    "android-playstore-pipeline",
+    "pr-draft-summary",
+    "github-use",
+    "mentoring-developers",
+    "working-in-parallel"
+   ]
+  }
+ ]
+}
