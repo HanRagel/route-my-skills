@@ -750,3 +750,13 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
 - Denenmeyenler: macOS, PyPI'den kurulum, Claude Code'un içinden çalışan hook.
 
 **Sonraki adım (kullanıcı kararı):** PyPI yayını ayrı onay ister. macOS'u CI'ya eklemek sıradaki küçük iş olabilir.
+
+## 2027-01-01 — Oturum 28 (Windows): normal kurulumla karşılaştırma denemesi
+
+- §4.16'nın 60 çağrısı 30 Aralık - 1 Ocak arasında küçük partilerle yapıldı (16,02 $, sınır 21). Üç sapma çağrılar sürerken, ilgili
+  partiden önce plana yazıldı; istekler, ana ölçüt ve karar kuralı değişmedi.
+- **Sonuç: yönlendirici daha iyi.** Doğru skill 30 istekte router 21, native 9 kez açıldı; ayrışan 12 çiftin hepsi router'dan
+  yana, p = 0,0005. İlk isteğin bağlamı 16.426'ya karşı 41.033 token.
+- Sınırlar: istekler açıklamalardan yazıldı, tek model, ~3.000 skill. Kör puanlama yapılmadı.
+
+**Sonraki adım (kullanıcı kararı):** sonucu README'ye eklemek; router'ın açtıramadığı 9 isteğin nedenini çağrısız incelemek.

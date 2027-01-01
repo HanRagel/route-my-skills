@@ -675,6 +675,23 @@ betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
   çağrılarında 908–5.483). Sınır iki kolda aynı ve yalnızca durup sormak içindi; çağrı geçerli, yinelenmez. Toplam sınır 21 dolar
   olarak kalır. Skill açma sonuçlarına bakılmadı. İstekler, ana ölçüt ve karar kuralı aynı.
 
+**Sonuç (2027-01-01, 60 çağrı, 16,02 $, Claude Code 2.1.358):** karar kuralına göre **yönlendirici daha iyi.** Başarısız çağrı yok.
+
+| | router | native |
+|---|---|---|
+| Doğru skill (ya da ikizi) açıldı | **21/30** | **9/30** |
+| TR / EN | 11/15 · 10/15 | 4/15 · 5/15 |
+| Yalnızca yanlış katalog skill'i açıldı | 0 | 2 |
+| Hiçbir katalog skill'i açılmadı | 9 | 19 |
+| İlk isteğin bağlamı (ortalama token) | 16.426 | 41.033 |
+| Çağrı maliyeti (ortalama) | 0,173 $ | 0,361 $ |
+
+- Ayrışan 12 isteğin hepsinde router önde (12-0), McNemar p = 0,0005. 9 istekte ikisi de doğru, 9 istekte ikisi de bulamadı.
+- **Router 9 istekte doğru skill'i açtırmadı.** Nedeni (arama mı bulamadı, model mi kullanmadı) bu denemede ayrılmadı.
+- **Okurken dikkat:** istekler skill'lerin ad ve açıklamasına bakılarak yazıldı; bu, kelime aramasını kayırabilir. Tek model,
+  kol başına tek çalıştırma, ~3.000 skill; küçük kurulumlar için bir şey söylemez. Üç sapma yukarıda.
+- Kör puanlama yapılmadı; cevapların daha iyi olup olmadığı bu denemeyle bilinmiyor. Özet: `experiments/phase7/results/native.json`.
+
 ### 4.17 20 turluk oturumda token hesabı: ön kayıt (2026-12-31, hesaptan önce yazıldı)
 - **Soru:** hook'un her turda eklediği öneri bağlamda birikiyor. 20 turda bu birikim, aynı skill'lerin normal kurulumdaki
   listesinden az mı, ve hangi katalog boyutundan sonra (başabaş N\*)? §4.5'in hesap kısmıdır. **Ölçülmüş bir oturum
