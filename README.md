@@ -78,6 +78,8 @@ mentions the tool in messages that look Turkish.
 
 - **How it is added:** the installer runs `claude mcp add`, which registers a local MCP server called `rms` for that project,
   or for all projects with `--user`. Claude Code starts the server itself.
+- **Projects inside one git repository share the server:** they search the same index, and uninstalling one removes the tool
+  for all of them. Run `rms install` again in the others.
 - **If the `claude` command is not found,** or a server of yours is already called `rms`, only the hook is installed, and the
   installer prints the command to run yourself.
 - **Permission:** Claude Code asks before it first uses the tool. To allow it, add

@@ -243,3 +243,15 @@ def test_characters_that_cmd_exe_reads_are_not_passed_to_a_batch_file(tmp_path, 
     monkeypatch.setattr(install, "find_claude", lambda: r"C:\npm\claude.CMD")
     monkeypatch.setattr(install.subprocess, "run", lambda *a, **k: pytest.fail("must not run"))
     assert install.add_server(tmp_path, tmp_path / "a&b" / "index.db") is False
+
+
+def test_projects_in_one_repository_are_told_that_they_share_the_server(tmp_path, project, claude, capsys):
+    assert rms(tmp_path, "install", "--project", str(project)) == 0
+    assert "whole git repository" not in capsys.readouterr().out
+    (tmp_path / ".git").mkdir()
+    assert rms(tmp_path, "install", "--project", str(project)) == 0
+    assert f"whole git repository {tmp_path.resolve()}" in capsys.readouterr().out
+    assert rms(tmp_path, "uninstall", "--project", str(project)) == 0
+    assert "run `rms install` there again" in capsys.readouterr().out
+    (project / ".git").mkdir()  # its own repository: nothing is shared
+    assert install.shared_repo(project) is None

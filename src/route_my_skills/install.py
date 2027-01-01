@@ -145,11 +145,19 @@ def uninstall(path, index):
 def mcp_add_command(index, python=None, scope="local"):
     """The `claude mcp add` command for the search_skills server, from code.claude.com/docs/en/mcp (read 2026-12-28).
 
-    Local scope adds the server to the folder the command is run in; user scope adds it to all projects.
+    Local scope adds the server to the folder the command is run in, or to the git repository around it; user scope adds it to all projects.
     Everything after `--` is the command Claude Code runs, untouched. This is the line to run by hand when
     `add_server` could not."""
     return (f'claude mcp add --transport stdio --scope {scope} rms -- "{python or hook_python()}" -I '
             f'"{SERVER}" "{Path(index).resolve()}"')
+
+
+def shared_repo(folder):
+    """The git repository around `folder`, or None if the folder is its root or in none. Claude Code keeps local servers
+    per repository, so all projects inside one share the server (seen with 2.1.358)."""
+    folder = Path(folder).resolve()
+    root = next((p for p in (folder, *folder.parents) if (p / ".git").exists()), folder)
+    return None if root == folder else root
 
 
 def find_claude():

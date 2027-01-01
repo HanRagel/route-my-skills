@@ -66,7 +66,7 @@ def _mcp_place(args):
     if args.user:
         return Path.home(), "user", "in any folder"
     folder = Path(args.project).resolve()
-    return folder, "local", f"in {folder} (it applies to that folder only)"
+    return folder, "local", f"in {folder} (it applies to that folder, or to the whole git repository around it)"
 
 
 def cmd_install(args):
@@ -106,6 +106,10 @@ def cmd_install(args):
               f"  {install.mcp_add_command(args.index, python, scope)}\n")
         if not args.search:
             print("and then run `rms install` again with --search. The hook works without the tool.")
+    repo = None if args.user else install.shared_repo(folder)
+    if repo:
+        print(f"note: Claude Code keeps one such tool for the whole git repository {repo}. Other projects in it use the same "
+              "tool and index, and removing it here removes it for them too.")
     print('Claude Code asks before it first uses the tool. To allow it, add this to your settings:\n\n'
           '  "permissions": {"allow": ["mcp__rms__search_skills"]}')
     return 0
@@ -116,6 +120,10 @@ def _remove_server(args, hint):
     removed = install.remove_server(folder, scope) if folder.is_dir() else False
     if removed:
         print("search_skills tool removed from Claude Code (MCP server `rms`)")
+        repo = None if args.user else install.shared_repo(folder)
+        if repo:
+            print(f"note: it was shared by all projects in the git repository {repo}. If another one still uses the "
+                  "router, run `rms install` there again.")
     elif removed is None and hint:
         print("could not ask Claude Code about the search_skills tool. If it was added, remove it with this command "
               f"{where}: claude mcp remove --scope {scope} rms")

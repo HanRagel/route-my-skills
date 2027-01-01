@@ -832,7 +832,11 @@ Plan isteklerden ve çağrılardan önce yazıldı; sonuç bölümün sonunda. `
 - **Yeniden kurulum:** eski kurulum yeniden `rms install` çalıştırılana kadar değişmez; çalıştırılınca araç eklenir. Elle eklenmiş
   sunucumuz tanınır, yolları eskiyse yenilenir. `rms uninstall` aracı da kaldırır. Başkasının `rms` sunucusuna dokunulmaz.
 - **Denetim:** Linux'ta gerçek Claude Code 2.1.358 ile, boş bir ev klasöründe: ekleme, bağlanma, yenileme, `--no-search`, `--user` ve
-  kaldırma çalıştı. Windows'ta gerçek `claude` ile denenmedi.
+  kaldırma çalıştı. Windows'ta da (`claude.cmd`, Store Python 3.10, yolda boşluk ve "ş", `f29c5e1`) aynı adımlar geçti.
+- **Windows denemesinin bulgusu:** Claude Code `local` sunucuyu git deposunun köküne yazıyor. Aynı depodaki projeler tek sunucuyu
+  paylaşıyor; birinden kaldırınca öbürlerinden de gidiyor. Kurulum ve kaldırma artık bunu söylüyor; davranış aynı kaldı.
+- **Açık:** `CLAUDE_CONFIG_DIR` ayarlıysa `--user` hook'u yine `~/.claude` altına yazar. Store Python güncellenince kayıtlı yol
+  değişebilir, o zaman yeniden `rms install` gerekir. İkisi de sınanmadı, hook'un eski davranışıdır.
 - **Maliyet:** araç açıkken tek turda 679–783 token ekleniyor (§4.17); ne kadarının her turda tekrarlandığı ölçülmedi.
 
 ## 5. Yol haritası

@@ -790,6 +790,7 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
 - Kullanıcının kararıyla `rms install` artık `search_skills` aracını da ekliyor (PLAN §4.20); `--no-search` kapatır, `--search` geçerli.
 - Kurulum `claude mcp add` komutunu kendisi çalıştırıyor; olmazsa yalnızca hook kurulur ve komut yazdırılır. `rms uninstall` ikisini de kaldırır.
 - Linux'ta gerçek Claude Code 2.1.358 ile boş bir ev klasöründe denendi. Ücretli çağrı yok.
-- Denenmeyen: Windows'ta gerçek `claude` komutuyla kurulum.
+- Kullanıcının Windows bilgisayarında da denendi, bütün adımlar geçti. Bulgu: aynı git deposundaki projeler aracı paylaşıyor; çıktı ve README
+  artık bunu söylüyor.
 
 **Sonraki adım (kullanıcı kararı):** PR'ın birleştirilmesi.
