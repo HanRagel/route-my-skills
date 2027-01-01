@@ -776,3 +776,11 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
   İki erken durma kuralı var. Çağrı yok, `src/` değişmedi.
 
 **Sonraki adım (kullanıcı kararı):** denemenin başlatılması. Onaylanırsa önce istekler ve betik (çağrısız), sonra küçük partiler.
+
+## 2027-01-01 — Oturum 31 (bulut ve Windows): İngilizce arama notu denemesi
+
+- PLAN §4.19 uygulandı: 48 çağrı, 6,73 dolar (sınır 9). `src/` değişmedi.
+- **Sonuç: belirsiz, hook aynı kalıyor.** Doğru skill iki kolda da 20'de 10 açıldı (1-1, p = 1,0); arama 10'a karşı 11. Gereksiz arama 0/8.
+- Claude arama yaptığında doğru skill neredeyse hep bulundu (21 aramanın 19'u). Kalan kayıpların çoğunda hiç aramadı.
+
+**Sonraki adım (kullanıcı kararı):** §4.16'nın sonucunu README'ye eklemek. Bu 50 istek artık görüldü, ayar için kullanılmaz.

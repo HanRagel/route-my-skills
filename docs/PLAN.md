@@ -767,7 +767,7 @@ kalıyor: fazladan bir bağımlılık ve çalışmayan bir MCP sunucusu ile dene
 Python 3.10 ve 3.13). **Sınırlar:** hook komutu doğrudan çalıştırıldı, Claude Code'un içinden değil; macOS ve PyPI'den kurulum denenmedi.
 
 ### 4.19 Arama notu İngilizce mesajlarda da işe yarar mı? Plan (2027-01-01, istekler ve çağrılardan önce yazıldı)
-**Yalnızca plan.** İstekler yazılmadı, çağrı yapılmadı, `src/` değişmedi. Ücretli çağrılar ve hook değişikliği ayrı onay ister.
+Plan isteklerden ve çağrılardan önce yazıldı; sonuç bölümün sonunda. `src/` değişmedi.
 - **Soru:** aramanın doğru skill'i ilk 5'e koyamadığı İngilizce isteklerde, `search_skills` notu doğru skill'in açılma sayısını
   artırıyor mu? Bugün not yalnızca Türkçe mesajlara ekleniyor (§4.11). §4.16'da bu durumdaki 6 İngilizce isteğin 1'inde açıldı.
 - **Kollar:** *notlu* = not İngilizce mesajda da var; *notsuz* = bugünkü hook. İkisinde de `--search` açık ve araç bağlı; tek fark
@@ -798,6 +798,28 @@ Python 3.10 ve 3.13). **Sınırlar:** hook komutu doğrudan çalıştırıldı, 
 - **Sınırlar:** tek model, kol başına tek çalıştırma, istekleri Claude yazar. Kollar art arda değil ayrı adımlarda çalışır; karşılığında
   sonuçsuz bir deneme erken ve ucuz biter. Claude Code sürümü değişirse durulur. A, bilerek aramanın başarısız olduğu istekleri
   içerir; sonuç bütün İngilizce istekler için bir başarı oranı değildir. Cevap kalitesi ölçülmez.
+- **Hazırlık (2027-01-01, çağrılardan önce):** kullanıcı denemeyi 9 dolar sınırla onayladı. 50 istek yazıldı; ilk 44'ü A'ya 19 istek
+  verdi, 20'ye tamamlamak için aynı çekilişten 6 hedef daha eklendi. O sırada yalnızca A ve B sayıları (19 ve 25) görülmüştü. İstekler
+  aramaya sorulmadan commit'lendi. Ayrım `experiments/phase9/split.json`, betik `note_trial.py`; A'nın sonuçları deneme bitene kadar
+  ekrana yazılmaz.
+
+**Sonuç (2027-01-01, 48 çağrı, 6,73 $, Claude Code 2.1.358; `experiments/phase9/results/note.json`):** karar kuralına göre
+**belirsiz; bugünkü davranış kalıyor.** Not İngilizce mesajlara eklenmiyor.
+
+| A (20 istek, doğru skill ilk 5'te değil) | notlu | notsuz |
+|---|---|---|
+| Doğru skill açıldı | 10 | 10 |
+| `search_skills` çağrıldı | 10 | 11 |
+| Yalnızca başka skill açıldı | 3 | 3 |
+| Çağrı maliyeti (ortalama) | 0,138 $ | 0,138 $ |
+
+- Ayrışan 2 istek birer birer bölündü (1-1, McNemar p = 1,0). B ve C'de gereksiz arama 0/8.
+- **Beklenti tutmadı:** §4.16'daki 1/6'ya bakarak notsuz kolda %17 varsayılmıştı; %50 çıktı. Claude aracı not olmadan da çağırıyor.
+- **Arama yapılınca iş görüyor:** doğru skill notlu kolda 10 aramanın 9'unda, notsuzda 11'in 10'unda ilk 5'e girdi ve hepsinde
+  açıldı. Kalan kayıpların çoğunda Claude ne aradı ne skill açtı (ör. diyagram, bütçe, kısa metin yazımı).
+- a1 ve a14'te iki kol da benzer adlı başka bir skill açtı (`dependency-auditor`, `code-refactoring`). Önceden ikiz yazılmadıkları için
+  yanlış sayıldılar; liste sonuçtan sonra değiştirilmedi. İki kolda aynı olduğundan karar etkilenmez.
+- **Sınırlar:** 20 çift yalnızca büyük farkı görür; "fayda yok" kanıtlanmadı. Türkçe mesajlardaki not sınanmadı.
 
 ## 5. Yol haritası
 
