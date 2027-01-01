@@ -27,7 +27,7 @@ DESCRIPTION_CHARS = 120
 HEAD = ("route-my-skills: skills from a local library that share words with this message. This is an automatic keyword "
         "match and may be wrong. If none fits the request, ignore this list. If one fits, its instructions are in the "
         "SKILL.md file at the path shown.")
-# Added for a Turkish-looking message when the installer was run with --search, because the descriptions in the index
+# Added for a Turkish-looking message when the installer gave Claude the search_skills tool, because the descriptions in the index
 # are English and the keyword match misses more often there (docs/PLAN.md 4.10).
 SEARCH_NOTE = ("The skill descriptions are in English. If none of the suggested skills fits and the task may need one, "
                "the search_skills tool can search again with English keywords.")

@@ -367,7 +367,7 @@ Modelin 1 ve 2'de skill'i okuması, 3 ve 4'te okumaması beklenir; ama model ken
 - **Açık soru:** Claude aracı kendiliğinden çağıracak mı ve bunun ek süre ile token maliyeti ne olacak? Ölçülecek.
 
 ### 4.11 search_skills aracının ilk sürümü (2026-12-28)
-§4.10'un "devam" kararı üzerine yazıldı. Deneysel ve varsayılan olarak kapalı.
+§4.10'un "devam" kararı üzerine yazıldı. O gün deneyseldi ve varsayılan olarak kapalıydı; 2027-01-01'de varsayılan açıldı (§4.20).
 - **Sunucu** (`src/route_my_skills/mcp_server.py`): stdio üzerinden satır başına bir JSON-RPC mesajı, yalnızca stdlib,
   SDK yok. Tek araç `search_skills`, tek zorunlu alan `query`, en fazla 5 aday (ad, kısa açıklama, SKILL.md yolu).
   Araç tanımı 807 karakter, açıklaması 408.
@@ -820,6 +820,24 @@ Plan isteklerden ve çağrılardan önce yazıldı; sonuç bölümün sonunda. `
 - a1 ve a14'te iki kol da benzer adlı başka bir skill açtı (`dependency-auditor`, `code-refactoring`). Önceden ikiz yazılmadıkları için
   yanlış sayıldılar; liste sonuçtan sonra değiştirilmedi. İki kolda aynı olduğundan karar etkilenmez.
 - **Sınırlar:** 20 çift yalnızca büyük farkı görür; "fayda yok" kanıtlanmadı. Türkçe mesajlardaki not sınanmadı.
+
+### 4.20 search_skills varsayılan kurulumda açık (2027-01-01)
+- **Karar (kullanıcı):** `rms install` aracı da ekler. Gerekçe: §4.16'nın 21'e 9 sonucu araç açıkken alındı; §4.19'da Claude arama
+  yaptığında doğru skill 21 aramanın 19'unda açıldı. Aracın tek başına katkısı ayrıca ölçülmedi.
+- **Ekleme:** kurulum `claude mcp add` komutunu kendisi çalıştırır (`--project` için `local`, `--user` için `user` kapsamı).
+  `~/.claude.json` dosyasına doğrudan yazılmaz. İzin kuralı yine yalnızca ekrana yazılır; Claude Code ilk kullanımda sorar.
+- **Eklenemezse** (`claude` bulunamadı ya da `rms` adında başka bir sunucu var): yalnızca hook kurulur, hook araçtan söz etmez ve
+  komut ekrana yazılır. Açıkça `--search` verilirse eskisi gibi not yine yazılır.
+- **Kapatma:** `--no-search` aracı eklemez, varsa kaldırır. `--search` geçerli kalır.
+- **Yeniden kurulum:** eski kurulum yeniden `rms install` çalıştırılana kadar değişmez; çalıştırılınca araç eklenir. Elle eklenmiş
+  sunucumuz tanınır, yolları eskiyse yenilenir. `rms uninstall` aracı da kaldırır. Başkasının `rms` sunucusuna dokunulmaz.
+- **Denetim:** Linux'ta gerçek Claude Code 2.1.358 ile, boş bir ev klasöründe: ekleme, bağlanma, yenileme, `--no-search`, `--user` ve
+  kaldırma çalıştı. Windows'ta da (`claude.cmd`, Store Python 3.10, yolda boşluk ve "ş", `f29c5e1`) aynı adımlar geçti.
+- **Windows denemesinin bulgusu:** Claude Code `local` sunucuyu git deposunun köküne yazıyor. Aynı depodaki projeler tek sunucuyu
+  paylaşıyor; birinden kaldırınca öbürlerinden de gidiyor. Kurulum ve kaldırma artık bunu söylüyor; davranış aynı kaldı.
+- **Açık:** `CLAUDE_CONFIG_DIR` ayarlıysa `--user` hook'u yine `~/.claude` altına yazar. Store Python güncellenince kayıtlı yol
+  değişebilir, o zaman yeniden `rms install` gerekir. İkisi de sınanmadı, hook'un eski davranışıdır.
+- **Maliyet:** araç açıkken tek turda 679–783 token ekleniyor (§4.17); ne kadarının her turda tekrarlandığı ölçülmedi.
 
 ## 5. Yol haritası
 

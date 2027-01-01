@@ -25,7 +25,7 @@ grows to thousands of skills:
 route-my-skills keeps the library outside Claude Code's skill folders. When you send a message, it searches the library on
 your computer and adds up to five matching skills to the context. Claude reads the one it needs, or ignores the list.
 
-The search is a keyword search written with the Python standard library: no model call, no server to run and no other
+The search is a keyword search written with the Python standard library: no model call, no server for you to run and no other
 packages.
 
 **Is it for you?** Probably not if you have a small set of skills. Claude Code already lists those, and the hook adds
@@ -50,14 +50,15 @@ rms install --project path/to/your/project   # or --user for all projects
 Claude Code may ask before it reads files outside your project. To allow only your library, add a rule to your settings,
 for example `"permissions": {"allow": ["Read(~/skill-library/**)"]}`. The installer does not change permissions.
 
-To remove the hook, run `rms uninstall --project path/to/your/project` (or `--user`).
+To remove the hook and the [search tool](#the-search-tool), run `rms uninstall --project path/to/your/project` (or `--user`).
 
 <details>
 <summary><b>What the installer changes, and when the hook stays silent</b></summary>
 
 - **Settings:** it adds one entry to the project's `.claude/settings.local.json`, or to `~/.claude/settings.json` with
   `--user`. Other settings are kept, and the old file is first copied to `settings-backups` next to the index. The entry
-  holds paths of your computer, so do not commit it.
+  holds paths of your computer, so do not commit it. The [search tool](#the-search-tool) is added separately, through
+  Claude Code's own command.
 - **Errors:** the hook never blocks a message. On an error, a missing index, or after 2 seconds, it adds nothing.
 - **Silent for:** empty messages, messages that start with `/`, reports of background tasks, and messages made only of
   words such as "ok, continue" or "devam et".
@@ -69,17 +70,23 @@ To remove the hook, run `rms uninstall --project path/to/your/project` (or `--us
 
 </details>
 
-### Optional: let Claude search again
+### The search tool
 
-The skill descriptions we tested are in English, so a Turkish message shares few words with them. With `--search`, Claude
-also gets a `search_skills` tool and can search the library with its own English keywords:
+The skill descriptions we tested are in English, so a Turkish message shares few words with them. The installer therefore
+also gives Claude a `search_skills` tool, so that it can search the library with its own English keywords, and the hook
+mentions the tool in messages that look Turkish.
 
-```bash
-rms install --project path/to/your/project --search
-```
-
-The command prints a `claude mcp add` line, which you run yourself, and the permission rule for the tool. The hook then
-mentions the tool in messages that look Turkish. This option is experimental and off by default.
+- **How it is added:** the installer runs `claude mcp add`, which registers a local MCP server called `rms` for that project,
+  or for all projects with `--user`. Claude Code starts the server itself.
+- **Projects inside one git repository share the server:** they search the same index, and uninstalling one removes the tool
+  for all of them. Run `rms install` again in the others.
+- **If the `claude` command is not found,** or a server of yours is already called `rms`, only the hook is installed, and the
+  installer prints the command to run yourself.
+- **Permission:** Claude Code asks before it first uses the tool. To allow it, add
+  `"permissions": {"allow": ["mcp__rms__search_skills"]}` to your settings.
+- **To leave it out,** or to remove it later, run the install command with `--no-search`.
+- **Installed an earlier version?** Running `rms install` again now adds the tool, unless you give `--no-search`. `--search`
+  still works.
 
 ## How it works
 
@@ -91,7 +98,7 @@ flowchart TD
     H -->|up to 5 names, summaries, paths| C[Claude]
     C -->|a skill fits| S[Reads its SKILL.md]
     C -->|none fits| A[Answers directly]
-    C -.->|optional: search_skills<br/>with English keywords| I
+    C -.->|search_skills<br/>with English keywords| I
 ```
 
 The index covers the name, description and full text of each skill, and ranks them with BM25F, a keyword ranking method.
@@ -106,7 +113,8 @@ of the requests, and except in experiment 2 we measured which skill was found or
 
 **Yes, at opening the right skill in a library of about 3,000.** 30 new requests, 15 in Turkish and 15 in English, each run
 once per setup with Opus 5.6. Both setups had the same skills: with the router, outside Claude Code's folders; in the normal
-install, in `.claude/skills`. The router ran with the optional `search_skills` tool, which is off by default.
+install, in `.claude/skills`. The router ran with the `search_skills` tool, which the installer adds by default, and with
+permission to use it already given.
 
 | | Router | Normal install |
 |---|---|---|
@@ -208,8 +216,9 @@ Data: [live trial](experiments/phase3/results/live.json)
 | Right skill in the top 5, 4,000 SkillRet requests with one right skill, 9,168 skills | 93.7% |
 | The same requests cut to 8 random words | 54.7% |
 | Right skills found in the top 5, 2,000 mixed SkillRet requests, 10,123 skills | 66.9% |
-| Whole hook, about 3,000 skills, one Windows 11 laptop, 200 runs | 141 ms median, 155 ms p95 |
-| Tokens added per message (estimate) | about 300 |
+| Whole hook, about 3,000 skills, one Windows 11 laptop, 200 runs, search tool not installed | 141 ms median, 155 ms p95 |
+| The same with the search tool, which is now the default ([`docs/PLAN.md`](docs/PLAN.md), section 4.11) | 172 ms p95 |
+| Tokens added per message by the suggestions (estimate) | about 300 |
 
 SkillRet requests were generated from the skill texts, which probably inflates these numbers. In the mixed set, many
 requests have two or three listed skills, and some of those do not fit the request. More than half of the
@@ -229,6 +238,8 @@ Data: [one right skill](experiments/phase5/results/siblings.json) · [mixed](exp
   We calculated, but did not measure, a 20-turn session: the router carries less context only above roughly 50 to 160 skills
   with a 1M-token window, and 330 to 870 with a 200k window
   ([data](experiments/phase8/results/session_tokens.json), [`docs/PLAN.md`](docs/PLAN.md), section 4.17).
+- **The search tool adds tokens too.** In one-turn trials with the tool, a message had about 680 to 780 more input tokens in
+  total. We have not measured how much of that repeats in every turn; the calculation above covers both cases.
 - **A good suggestion can be ignored.** In a first live session, Claude opened none of the suggested skills, even
   where one fitted. A [later comparison](experiments/phase3/results/wording.json) of two wordings found no difference.
 - **Skills loaded this way lose some features,** because Claude reads the file instead of invoking the skill. Examples
@@ -244,7 +255,7 @@ Data: [one right skill](experiments/phase5/results/siblings.json) · [mixed](exp
 | 1. Index, search and command line | Done |
 | 2. Benchmark with baselines and Turkish, no-skill and multi-turn sets | Partly done |
 | 3. Hook and installer | First version works; no session memory |
-| 4. `search_skills` tool | First version works; experimental, off by default |
+| 4. `search_skills` tool | First version works; added by default |
 | 5. Packaged release | Planned |
 
 Open questions include how to avoid harm when no skill is needed, answer quality compared with the same skills installed
@@ -299,14 +310,14 @@ Hesabımıza göre birkaç düzine skill'de hook, listeden daha fazla token harc
 | Claude doğru öneriyi kullanıyor mu? | Doğru skill 30 istekten 25'inde açıldı, hook olmadan 6'sında. Öneriler elle doğru verildiği için bu bir üst sınır. |
 | İngilizce anahtar kelimeler Türkçe isteklere yardım ediyor mu? | Doğru skill 100 istekten 74'ünde ilk beşe girdi, Türkçe metinle 33'ünde. |
 | Claude, `search_skills` aracını gerektiğinde çağırıyor mu? | Hook'un kaçırdığı 8 istekte aracı 6 kez çağırdı. Doğru skill ya da eşdeğeri araçla 7, araçsız 2 istekte açıldı. Diğer 8 istekte gereksiz çağrı olmadı. |
-| Hook ne kadar sürüyor? | 3.000 skill'de p95 155 ms (tek bir Windows bilgisayarda). |
+| Hook ne kadar sürüyor? | 3.000 skill'de p95 155 ms, arama aracı kuruluyken 172 ms (tek bir Windows bilgisayarda). |
 
 **Sınırlar:** Denemeler küçük, isteklerin çoğunu ve cevap puanlarını Claude yazdı. Normal kurulumla karşılaştırma tek modelle
 ve tek kütüphane boyutuyla yapıldı; istekler skill'lerin ad ve açıklamalarından yazıldığı için kelime aramasını kayırabilir.
 Cevap kalitesi yalnızca hiç skill kütüphanesi olmayan Claude ile karşılaştırıldı. Cevapların normal kuruluma göre daha iyi
 olup olmadığı bilinmiyor.
-Hook, skill gerekmeyen mesajları ayırt edemiyor ve onlara da öneri ekleyebiliyor. `search_skills` aracı varsayılan olarak
-kapalı, `rms install --search` ile açılıyor.
+Hook, skill gerekmeyen mesajları ayırt edemiyor ve onlara da öneri ekleyebiliyor. `search_skills` aracı artık
+varsayılan olarak kuruluyor; istemeyen `rms install` komutuna `--no-search` ekleyebilir. Claude Code aracı ilk kullanımda sorar.
 
 ## License
 
