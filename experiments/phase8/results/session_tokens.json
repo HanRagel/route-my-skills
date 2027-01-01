@@ -1,0 +1,1252 @@
+{
+ "name_tokens_per_char": 0.552,
+ "name_chars_3000": 47799,
+ "listing_400": {
+  "measured": 9188,
+  "predicted": 9416,
+  "error": 0.025
+ },
+ "passed": true,
+ "router_mean_context": {
+  "hook only, estimated": 3150.0,
+  "hook + search tool, tool part sent once": 3580.0,
+  "hook + search tool, all of it every turn": 7665.0
+ },
+ "router_final_context": {
+  "hook only, estimated": 6000,
+  "hook + search tool, tool part sent once": 6430,
+  "hook + search tool, all of it every turn": 14600
+ },
+ "budgets": {
+  "1M window, 1%": {
+   "listing_tokens": {
+    "10": 649,
+    "25": 1695,
+    "50": 3231,
+    "100": 6398,
+    "200": 8464,
+    "400": 9416,
+    "1000": 12318,
+    "3000": 26450,
+    "10000": 88264
+   },
+   "break_even_context": {
+    "hook only, estimated": 49,
+    "hook + search tool, tool part sent once": 56,
+    "hook + search tool, all of it every turn": 161
+   },
+   "break_even_cost": {
+    "hook only, estimated": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4705,
+      "skills": 73
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3647,
+      "skills": 57
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3702,
+      "skills": 57
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 53
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5034,
+      "skills": 78
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3682,
+      "skills": 57
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3950,
+      "skills": 61
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3516,
+      "skills": 54
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4705,
+      "skills": 73
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3647,
+      "skills": 57
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3702,
+      "skills": 57
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 53
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5034,
+      "skills": 78
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3682,
+      "skills": 57
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3950,
+      "skills": 61
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3516,
+      "skills": 54
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4190,
+      "skills": 65
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3568,
+      "skills": 55
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 53
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3339,
+      "skills": 52
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4538,
+      "skills": 71
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3625,
+      "skills": 56
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3605,
+      "skills": 56
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3409,
+      "skills": 53
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5174,
+      "skills": 81
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3694,
+      "skills": 57
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4087,
+      "skills": 64
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3547,
+      "skills": 55
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5424,
+      "skills": 85
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3714,
+      "skills": 58
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4408,
+      "skills": 69
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3606,
+      "skills": 56
+     }
+    },
+    "hook + search tool, tool part sent once": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5135,
+      "skills": 80
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4077,
+      "skills": 63
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4132,
+      "skills": 64
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 60
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5464,
+      "skills": 85
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4112,
+      "skills": 64
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4380,
+      "skills": 68
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3946,
+      "skills": 61
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5135,
+      "skills": 80
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4077,
+      "skills": 63
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4132,
+      "skills": 64
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 60
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5464,
+      "skills": 85
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4112,
+      "skills": 64
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4380,
+      "skills": 68
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3946,
+      "skills": 61
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4620,
+      "skills": 72
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3998,
+      "skills": 62
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 60
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3769,
+      "skills": 58
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4968,
+      "skills": 77
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4055,
+      "skills": 63
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4035,
+      "skills": 63
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3839,
+      "skills": 60
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5604,
+      "skills": 87
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4124,
+      "skills": 64
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4517,
+      "skills": 70
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3977,
+      "skills": 62
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5854,
+      "skills": 91
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4144,
+      "skills": 64
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4838,
+      "skills": 75
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4036,
+      "skills": 63
+     }
+    },
+    "hook + search tool, all of it every turn": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11448,
+      "skills": 820
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8873,
+      "skills": 286
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9007,
+      "skills": 314
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 196
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12249,
+      "skills": 986
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8959,
+      "skills": 304
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9611,
+      "skills": 440
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8555,
+      "skills": 219
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11448,
+      "skills": 820
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8873,
+      "skills": 286
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9007,
+      "skills": 314
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 196
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12249,
+      "skills": 986
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8959,
+      "skills": 304
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9611,
+      "skills": 440
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8555,
+      "skills": 219
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 10197,
+      "skills": 561
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8683,
+      "skills": 246
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 196
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8125,
+      "skills": 184
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11044,
+      "skills": 737
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8821,
+      "skills": 275
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 8772,
+      "skills": 265
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8295,
+      "skills": 192
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12590,
+      "skills": 1038
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8990,
+      "skills": 310
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9946,
+      "skills": 510
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8632,
+      "skills": 235
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 13199,
+      "skills": 1125
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 9038,
+      "skills": 321
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 10726,
+      "skills": 671
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8774,
+      "skills": 265
+     }
+    }
+   }
+  },
+  "200k window, 1%": {
+   "listing_tokens": {
+    "10": 649,
+    "25": 1596,
+    "50": 1743,
+    "100": 1985,
+    "200": 2464,
+    "400": 3504,
+    "1000": 8812,
+    "3000": 26450,
+    "10000": 88264
+   },
+   "break_even_context": {
+    "hook only, estimated": 332,
+    "hook + search tool, tool part sent once": 409,
+    "hook + search tool, all of it every turn": 870
+   },
+   "break_even_cost": {
+    "hook only, estimated": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4705,
+      "skills": 536
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3647,
+      "skills": 416
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3702,
+      "skills": 422
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 388
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5034,
+      "skills": 573
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3682,
+      "skills": 420
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3950,
+      "skills": 450
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3516,
+      "skills": 401
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4705,
+      "skills": 536
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3647,
+      "skills": 416
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3702,
+      "skills": 422
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 388
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5034,
+      "skills": 573
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3682,
+      "skills": 420
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3950,
+      "skills": 450
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3516,
+      "skills": 401
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4190,
+      "skills": 478
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3568,
+      "skills": 407
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 388
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3339,
+      "skills": 368
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4538,
+      "skills": 517
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3625,
+      "skills": 414
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3605,
+      "skills": 411
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3409,
+      "skills": 382
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5174,
+      "skills": 589
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3694,
+      "skills": 421
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4087,
+      "skills": 466
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3547,
+      "skills": 405
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5424,
+      "skills": 617
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3714,
+      "skills": 424
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4408,
+      "skills": 502
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3606,
+      "skills": 411
+     }
+    },
+    "hook + search tool, tool part sent once": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5135,
+      "skills": 584
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4077,
+      "skills": 465
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4132,
+      "skills": 471
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 442
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5464,
+      "skills": 622
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4112,
+      "skills": 469
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4380,
+      "skills": 499
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3946,
+      "skills": 450
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5135,
+      "skills": 584
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4077,
+      "skills": 465
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4132,
+      "skills": 471
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 442
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5464,
+      "skills": 622
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4112,
+      "skills": 469
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4380,
+      "skills": 499
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3946,
+      "skills": 450
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4620,
+      "skills": 526
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3998,
+      "skills": 456
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 442
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3769,
+      "skills": 430
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4968,
+      "skills": 565
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4055,
+      "skills": 462
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4035,
+      "skills": 460
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3839,
+      "skills": 438
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5604,
+      "skills": 637
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4124,
+      "skills": 470
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4517,
+      "skills": 514
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3977,
+      "skills": 453
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5854,
+      "skills": 666
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4144,
+      "skills": 472
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4838,
+      "skills": 551
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4036,
+      "skills": 460
+     }
+    },
+    "hook + search tool, all of it every turn": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11448,
+      "skills": 1299
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8873,
+      "skills": 1007
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9007,
+      "skills": 1022
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 951
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12249,
+      "skills": 1390
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8959,
+      "skills": 1017
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9611,
+      "skills": 1091
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8555,
+      "skills": 971
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11448,
+      "skills": 1299
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8873,
+      "skills": 1007
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9007,
+      "skills": 1022
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 951
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12249,
+      "skills": 1390
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8959,
+      "skills": 1017
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9611,
+      "skills": 1091
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8555,
+      "skills": 971
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 10197,
+      "skills": 1157
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8683,
+      "skills": 985
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 951
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8125,
+      "skills": 922
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11044,
+      "skills": 1253
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8821,
+      "skills": 1001
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 8772,
+      "skills": 995
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8295,
+      "skills": 942
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12590,
+      "skills": 1428
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8990,
+      "skills": 1020
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9946,
+      "skills": 1128
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8632,
+      "skills": 980
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 13199,
+      "skills": 1497
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 9038,
+      "skills": 1026
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 10726,
+      "skills": 1217
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8774,
+      "skills": 996
+     }
+    }
+   }
+  },
+  "1M window, 10%": {
+   "listing_tokens": {
+    "10": 649,
+    "25": 1695,
+    "50": 3231,
+    "100": 6398,
+    "200": 12741,
+    "400": 25496,
+    "1000": 63556,
+    "3000": 89461,
+    "10000": 123256
+   },
+   "break_even_context": {
+    "hook only, estimated": 49,
+    "hook + search tool, tool part sent once": 56,
+    "hook + search tool, all of it every turn": 120
+   },
+   "break_even_cost": {
+    "hook only, estimated": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4705,
+      "skills": 73
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3647,
+      "skills": 57
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3702,
+      "skills": 57
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 53
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5034,
+      "skills": 78
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3682,
+      "skills": 57
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3950,
+      "skills": 61
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3516,
+      "skills": 54
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4705,
+      "skills": 73
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3647,
+      "skills": 57
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3702,
+      "skills": 57
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 53
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5034,
+      "skills": 78
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3682,
+      "skills": 57
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3950,
+      "skills": 61
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3516,
+      "skills": 54
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4190,
+      "skills": 65
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3568,
+      "skills": 55
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3444,
+      "skills": 53
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3339,
+      "skills": 52
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4538,
+      "skills": 71
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3625,
+      "skills": 56
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3605,
+      "skills": 56
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3409,
+      "skills": 53
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5174,
+      "skills": 81
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3694,
+      "skills": 57
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4087,
+      "skills": 64
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3547,
+      "skills": 55
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5424,
+      "skills": 85
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3714,
+      "skills": 58
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4408,
+      "skills": 69
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3606,
+      "skills": 56
+     }
+    },
+    "hook + search tool, tool part sent once": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5135,
+      "skills": 80
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4077,
+      "skills": 63
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4132,
+      "skills": 64
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 60
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5464,
+      "skills": 85
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4112,
+      "skills": 64
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4380,
+      "skills": 68
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3946,
+      "skills": 61
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5135,
+      "skills": 80
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4077,
+      "skills": 63
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4132,
+      "skills": 64
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 60
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5464,
+      "skills": 85
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4112,
+      "skills": 64
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4380,
+      "skills": 68
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3946,
+      "skills": 61
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4620,
+      "skills": 72
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3998,
+      "skills": 62
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 3874,
+      "skills": 60
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3769,
+      "skills": 58
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4968,
+      "skills": 77
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4055,
+      "skills": 63
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4035,
+      "skills": 63
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3839,
+      "skills": 60
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5604,
+      "skills": 87
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4124,
+      "skills": 64
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4517,
+      "skills": 70
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 3977,
+      "skills": 62
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 5854,
+      "skills": 91
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4144,
+      "skills": 64
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 4838,
+      "skills": 75
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 4036,
+      "skills": 63
+     }
+    },
+    "hook + search tool, all of it every turn": {
+     "Opus 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11448,
+      "skills": 180
+     },
+     "Opus 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8873,
+      "skills": 139
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9007,
+      "skills": 141
+     },
+     "Opus 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 131
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12249,
+      "skills": 192
+     },
+     "Opus 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8959,
+      "skills": 140
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9611,
+      "skills": 151
+     },
+     "Opus 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8555,
+      "skills": 134
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11448,
+      "skills": 180
+     },
+     "Sonnet 5.6 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8873,
+      "skills": 139
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9007,
+      "skills": 141
+     },
+     "Sonnet 5.6 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 131
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12249,
+      "skills": 192
+     },
+     "Sonnet 5.6 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8959,
+      "skills": 140
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9611,
+      "skills": 151
+     },
+     "Sonnet 5.6 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8555,
+      "skills": 134
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 10197,
+      "skills": 160
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8683,
+      "skills": 136
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 8380,
+      "skills": 131
+     },
+     "Haiku 5.5 (prompt <= 100k) | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8125,
+      "skills": 127
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 11044,
+      "skills": 173
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8821,
+      "skills": 138
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 8772,
+      "skills": 137
+     },
+     "Haiku 5.5 (prompt <= 100k) | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8295,
+      "skills": 130
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 12590,
+      "skills": 198
+     },
+     "Fable 5.2 | 5m | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8990,
+      "skills": 141
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 9946,
+      "skills": 156
+     },
+     "Fable 5.2 | 5m | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8632,
+      "skills": 135
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 0 expiries": {
+      "equal_listing_tokens": 13199,
+      "skills": 207
+     },
+     "Fable 5.2 | 1h | 1 req/turn | 3 expiries": {
+      "equal_listing_tokens": 9038,
+      "skills": 142
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 0 expiries": {
+      "equal_listing_tokens": 10726,
+      "skills": 168
+     },
+     "Fable 5.2 | 1h | 5 req/turn | 3 expiries": {
+      "equal_listing_tokens": 8774,
+      "skills": 137
+     }
+    }
+   }
+  }
+ }
+}
