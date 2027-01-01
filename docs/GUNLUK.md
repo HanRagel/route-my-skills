@@ -760,3 +760,12 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
 - Sınırlar: istekler açıklamalardan yazıldı, tek model, ~3.000 skill. Kör puanlama yapılmadı.
 
 **Sonraki adım (kullanıcı kararı):** sonucu README'ye eklemek; router'ın açtıramadığı 9 isteğin nedenini çağrısız incelemek.
+
+## 2027-01-01 — Oturum 29 (bulut): kaçan 9 isteğin incelemesi
+
+- Öneriler çağrısız yeniden hesaplandı (PLAN §4.16'nın sonu, `experiments/phase7/misses.py`). `src/` değişmedi.
+- **Sonuç:** 9 kaçan isteğin 6'sında doğru skill ilk 5'e giremedi (3'ü 6-12. sırada, 3'ü çok altta); 3'ünde önerildi ama Claude
+  açmadı. Önerildiğinde 21'de 18 açıldı, yani darboğaz arama.
+- Bilinmeyen: önerilen 3 skill'in neden açılmadığı; cevap metinleri depoda değil.
+
+**Sonraki adım (kullanıcı kararı):** arama notunu İngilizce mesajlarda da göstermeyi yeni isteklerle sınamak.

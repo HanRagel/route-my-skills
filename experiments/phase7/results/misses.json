@@ -1,0 +1,584 @@
+{
+ "skills": 2994,
+ "recorded_searches_reproduced": "3/3",
+ "groups": {
+  "opened, was suggested": {
+   "tr": 9,
+   "en": 9
+  },
+  "opened after search_skills": {
+   "tr": 2,
+   "en": 1
+  },
+  "missed, not suggested": {
+   "tr": 1,
+   "en": 5
+  },
+  "missed, was suggested": {
+   "tr": 3,
+   "en": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "v01",
+   "lang": "tr",
+   "target": "axiom-storage-diag",
+   "target_rank": 3,
+   "best_rank_with_twins": 3,
+   "suggested": [
+    "transitions",
+    "xcb-config",
+    "axiom-storage-diag",
+    "startup-business-analyst-market-opportunity",
+    "axiom-storage-management-ref"
+   ],
+   "opened": [
+    "axiom-storage-diag"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v02",
+   "lang": "en",
+   "target": "ticketmaster-api",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "ticketmaster-api",
+    "concert-discovery",
+    "calendar",
+    "paper-finder",
+    "auth-nodejs-cloudbase"
+   ],
+   "opened": [
+    "ticketmaster-api"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v03",
+   "lang": "tr",
+   "target": "community-sentiment-dashboard",
+   "target_rank": 629,
+   "best_rank_with_twins": 629,
+   "suggested": [
+    "discord-create-channel",
+    "discord-get-messages",
+    "discord-manage-channel",
+    "research-reba",
+    "transitions"
+   ],
+   "opened": [
+    "community-sentiment-dashboard"
+   ],
+   "failed_loads": [],
+   "group": "opened after search_skills"
+  },
+  {
+   "id": "v04",
+   "lang": "en",
+   "target": "zod",
+   "target_rank": 8,
+   "best_rank_with_twins": 8,
+   "suggested": [
+    "clerk-common-errors",
+    "lang-java-dev",
+    "convex-core",
+    "openapi-spec-generation",
+    "input-validation-xss-prevention"
+   ],
+   "opened": [],
+   "failed_loads": [],
+   "group": "missed, not suggested"
+  },
+  {
+   "id": "v05",
+   "lang": "tr",
+   "target": "grant",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "grant",
+    "add-vault-protocol",
+    "risk-metrics-calculation",
+    "software-crypto-web3",
+    "researcher"
+   ],
+   "opened": [
+    "grant"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v06",
+   "lang": "en",
+   "target": "cost-latency-optimizer",
+   "target_rank": 274,
+   "best_rank_with_twins": 274,
+   "suggested": [
+    "roughcut",
+    "cold-email-sequence-generator",
+    "ad-campaign-optimization",
+    "email-sequences",
+    "ai-elements-chatbot"
+   ],
+   "opened": [],
+   "failed_loads": [
+    "claude-api"
+   ],
+   "group": "missed, not suggested"
+  },
+  {
+   "id": "v07",
+   "lang": "tr",
+   "target": "fullstack-debugger",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "fullstack-debugger",
+    "tech-advisor",
+    "supabase-admin",
+    "security-headers",
+    "service-connect"
+   ],
+   "opened": [
+    "fullstack-debugger"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v08",
+   "lang": "en",
+   "target": "websocket-implementation",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "websocket-implementation",
+    "ably",
+    "creating-client-singletons",
+    "websockets-realtime",
+    "mcp-client-ts"
+   ],
+   "opened": [
+    "websocket-implementation",
+    "websockets-realtime"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v09",
+   "lang": "tr",
+   "target": "aksel-spacing",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "aksel-spacing",
+    "tailwind-conventions",
+    "building-responsive-layouts",
+    "heroui",
+    "tailwind-setup"
+   ],
+   "opened": [
+    "aksel-spacing"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v10",
+   "lang": "en",
+   "target": "one-ui-migration",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "one-ui-migration",
+    "angular-core",
+    "ddd-feature",
+    "angular-store",
+    "angular-directives"
+   ],
+   "opened": [
+    "one-ui-migration"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v11",
+   "lang": "tr",
+   "target": "tailwind-config",
+   "target_rank": 19,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "tailwindcss-advanced-design-systems",
+    "tailwind-v4-shadcn",
+    "monorepo-setup",
+    "tailwind-4",
+    "web-agency"
+   ],
+   "opened": [],
+   "failed_loads": [],
+   "group": "missed, was suggested"
+  },
+  {
+   "id": "v12",
+   "lang": "en",
+   "target": "test-review",
+   "target_rank": 55,
+   "best_rank_with_twins": 55,
+   "suggested": [
+    "pytest-test-generator",
+    "python",
+    "pytest-recording",
+    "comprehensive-testing",
+    "api-documentation"
+   ],
+   "opened": [],
+   "failed_loads": [],
+   "group": "missed, not suggested"
+  },
+  {
+   "id": "v13",
+   "lang": "tr",
+   "target": "shell-quality",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "shell-quality",
+    "shellcheck-cicd-2025",
+    "shell-scripting-standards",
+    "process-manager",
+    "process-substitution-fifos"
+   ],
+   "opened": [],
+   "failed_loads": [],
+   "group": "missed, was suggested"
+  },
+  {
+   "id": "v14",
+   "lang": "en",
+   "target": "fact-checking",
+   "target_rank": 12,
+   "best_rank_with_twins": 12,
+   "suggested": [
+    "self-evolving-agent",
+    "python-coding-standards",
+    "django-rest-framework",
+    "rag-implementation",
+    "python-gotchas"
+   ],
+   "opened": [],
+   "failed_loads": [],
+   "group": "missed, not suggested"
+  },
+  {
+   "id": "v15",
+   "lang": "tr",
+   "target": "editorial-ops",
+   "target_rank": 6,
+   "best_rank_with_twins": 6,
+   "suggested": [
+    "distribution-analytics",
+    "web-summary",
+    "linkedin-roast",
+    "linkedin-sales-navigator-alt",
+    "use-case-authoring"
+   ],
+   "opened": [
+    "distribution-analytics",
+    "editorial-ops"
+   ],
+   "failed_loads": [],
+   "group": "opened after search_skills"
+  },
+  {
+   "id": "v16",
+   "lang": "en",
+   "target": "python-coding-standards",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "python-coding-standards",
+    "debugging",
+    "python-gotchas",
+    "clean-comments",
+    "cc-analytics"
+   ],
+   "opened": [
+    "python-coding-standards"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v17",
+   "lang": "tr",
+   "target": "email-deliverability",
+   "target_rank": 2,
+   "best_rank_with_twins": 2,
+   "suggested": [
+    "cloudflare-email-routing",
+    "email-deliverability",
+    "rhetorical-analysis",
+    "dashboard-mail",
+    "ux-expert"
+   ],
+   "opened": [
+    "email-deliverability"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v18",
+   "lang": "en",
+   "target": "breaking-change-detector",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "breaking-change-detector",
+    "python-fastapi-ai",
+    "database-migration-safe",
+    "sms-adapters",
+    "idempotency-patterns"
+   ],
+   "opened": [
+    "breaking-change-detector",
+    "database-migration-safe"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v19",
+   "lang": "tr",
+   "target": "postgresql-rails-analyzer",
+   "target_rank": 21,
+   "best_rank_with_twins": 2,
+   "suggested": [
+    "database-query",
+    "sql-optimization",
+    "axiom",
+    "sql-optimizer",
+    "projection-patterns"
+   ],
+   "opened": [],
+   "failed_loads": [],
+   "group": "missed, was suggested"
+  },
+  {
+   "id": "v20",
+   "lang": "en",
+   "target": "email-sequences",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "email-sequences",
+    "email-sequence",
+    "cold-email-sequence-generator",
+    "cold-email",
+    "fundraising-strategy-planner"
+   ],
+   "opened": [
+    "email-sequence"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v21",
+   "lang": "tr",
+   "target": "building-hooks",
+   "target_rank": 241,
+   "best_rank_with_twins": 32,
+   "suggested": [
+    "python",
+    "startup-business-analyst-market-opportunity",
+    "project-initializer",
+    "coding-python",
+    "check"
+   ],
+   "opened": [],
+   "failed_loads": [
+    "update-config"
+   ],
+   "group": "missed, not suggested"
+  },
+  {
+   "id": "v22",
+   "lang": "en",
+   "target": "goth-fundamentals",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "goth-fundamentals",
+    "auth-system-setup",
+    "composable-rust-web",
+    "logging",
+    "templ-foundation"
+   ],
+   "opened": [
+    "goth-fundamentals"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v23",
+   "lang": "tr",
+   "target": "competenties",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "competenties",
+    "transitions",
+    "research-reba",
+    "feedback-conversations",
+    "ns8407"
+   ],
+   "opened": [
+    "competenties"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v24",
+   "lang": "en",
+   "target": "bundle-size-optimization",
+   "target_rank": 6,
+   "best_rank_with_twins": 6,
+   "suggested": [
+    "ln-711-npm-upgrader",
+    "ui-ux-pro-max",
+    "dependency-audit",
+    "page-layout-builder",
+    "sveltia-cms"
+   ],
+   "opened": [],
+   "failed_loads": [],
+   "group": "missed, not suggested"
+  },
+  {
+   "id": "v25",
+   "lang": "tr",
+   "target": "microdf",
+   "target_rank": 2,
+   "best_rank_with_twins": 2,
+   "suggested": [
+    "rhetorical-analysis",
+    "microdf",
+    "pont-de-londres",
+    "expert-architect",
+    "ux-expert"
+   ],
+   "opened": [
+    "microdf"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v26",
+   "lang": "en",
+   "target": "thinking-first-principles",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "thinking-first-principles",
+    "golden-circle-purpose",
+    "test-assumption",
+    "linkedin-roast",
+    "thinking-opportunity-cost"
+   ],
+   "opened": [
+    "thinking-first-principles"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v27",
+   "lang": "tr",
+   "target": "configuration-patterns",
+   "target_rank": 1,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "configuration-patterns",
+    "direnv",
+    "kiro-project-scaffolder",
+    "xplat-checks",
+    "qa-testing-strategy"
+   ],
+   "opened": [
+    "configuration-patterns",
+    "direnv"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v28",
+   "lang": "en",
+   "target": "ios-ux-prototype",
+   "target_rank": 14,
+   "best_rank_with_twins": 14,
+   "suggested": [
+    "xcb-config",
+    "chrome-dev-protocol",
+    "wag",
+    "remotion",
+    "mobile-first-design"
+   ],
+   "opened": [
+    "ios-ux-prototype"
+   ],
+   "failed_loads": [],
+   "group": "opened after search_skills"
+  },
+  {
+   "id": "v29",
+   "lang": "tr",
+   "target": "devops-cloud",
+   "target_rank": 1627,
+   "best_rank_with_twins": 1,
+   "suggested": [
+    "devops-cicd",
+    "music-release-post-generator",
+    "nextjs-deployment",
+    "postgres-query",
+    "debugging-orm-queries"
+   ],
+   "opened": [
+    "devops-cicd"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  },
+  {
+   "id": "v30",
+   "lang": "en",
+   "target": "career-biographer",
+   "target_rank": 2,
+   "best_rank_with_twins": 2,
+   "suggested": [
+    "synopsis",
+    "career-biographer",
+    "technical-writing",
+    "mentoring-developers",
+    "universal-mindset"
+   ],
+   "opened": [
+    "career-biographer"
+   ],
+   "failed_loads": [],
+   "group": "opened, was suggested"
+  }
+ ]
+}
