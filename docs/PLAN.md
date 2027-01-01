@@ -696,6 +696,19 @@ tuttu, 400 skill'lik liste 9.416 token tahmin edildi (ölçülen 9.188, hata +%2
   10.000 skill ölçülen aralığın dışında. Liste ölçümleri Opus 5.5 ile yapıldı; öteki modellerde aynı token sayısı varsayıldı.
   `search_skills` çağrıları hesapta yok ve kazancı azaltır. Haiku fiyatı 100k'nın altındaki istekler içindir.
 
+### 4.18 Paketleme denetimi (2027-01-01, kural denetimden önce yazıldı)
+- **Neden:** testler ve CI paketi düzenlenebilir kipte (`pip install -e`) kuruyor; paket dosyasında (wheel) eksik bir modül
+  orada görünmez. README ise `pip install .` diyor.
+- **Kural** (`tools/check_package.py`): paket derlenir, boş bir sanal ortama **başka paket olmadan** kurulur ve README'deki adımlar
+  boş bir ev klasörüyle, adında boşluk ve Türkçe harf olan bir klasörde denenir. Hepsi geçmeli: paketin içeriği, `rms index`,
+  `rms route`, `rms install`, ayara yazılan hook komutu, yazdırılan MCP komutu, `rms uninstall`; paket silinip hook
+  ayarda kalırsa hook sessizce 0 ile çıkmalı. Biri kalırsa sorun yazılır; hook'un davranışını değiştiren düzeltme kullanıcıya sorulur.
+- PyPI'ye ya da başka bir yere yayın yapılmaz.
+
+**Sonuç** (kural ve betik `158554e`): Linux'ta Python 3.11, 3.12 ve 3.13'te bütün adımlar geçti; `src/` değişmedi. Betik bozuk pakette
+kalıyor: fazladan bir bağımlılık ve çalışmayan bir MCP sunucusu ile denendi. Betik artık CI'da da çalışıyor (Ubuntu ve Windows,
+Python 3.10 ve 3.13). **Sınırlar:** hook komutu doğrudan çalıştırıldı, Claude Code'un içinden değil; macOS ve PyPI'den kurulum denenmedi.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
