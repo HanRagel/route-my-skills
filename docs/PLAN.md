@@ -692,6 +692,30 @@ betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
   kol başına tek çalıştırma, ~3.000 skill; küçük kurulumlar için bir şey söylemez. Üç sapma yukarıda.
 - Kör puanlama yapılmadı; cevapların daha iyi olup olmadığı bu denemeyle bilinmiyor. Özet: `experiments/phase7/results/native.json`.
 
+**Kaçan 9 isteğin incelemesi (2027-01-01, sonuçtan sonra yapıldı, çağrısız; `experiments/phase7/misses.py`, `results/misses.json`).**
+Ham kayıt depoda olmadığı için öneriler aynı kod ve aynı 2.994 skill ile yeniden hesaplandı; denemenin kaydettiği 3
+`search_skills` sonucu birebir çıktı. Sıra, hedefin ya da kabul edilen ikizlerinin en iyisidir; hook ilk 5'i önerir.
+
+| Neden | TR | EN | İstekler (sıra) |
+|---|---|---|---|
+| Önerildi, Claude açmadı | 3 | 0 | v11 (1), v13 (1), v19 (2) |
+| İlk 5'in hemen altında kaldı | 0 | 3 | v24 (6), v04 (8), v14 (12) |
+| Çok altta kaldı | 1 | 2 | v21 (32), v12 (55), v06 (274) |
+
+- **Asıl darboğaz arama:** doğru skill 21 istekte önerildi ve 18'inde açıldı. Önerilmediği 9 istekte ise 3 kez açıldı; üçünde de
+  Claude `search_skills` ile kendisi aradı. Kaçan 9 istekte araç hiç çağrılmadı.
+- **Dil:** doğru skill ilk 5'te TR 12/15, EN 9/15. Arama aracını hatırlatan not yalnızca Türkçe mesajlara ekleniyor; aramanın
+  kaçırdığı 6 isteğin 5'i İngilizce, yani bu notu görmedi. Sayılar dil farkı iddiası için küçük.
+- **Kelime örtüşmesi:** v06'da istek "bill", "wait", "large language model", skill ise "cost", "latency", "LLM" diyor. v21'de istek
+  hook'tan söz ediyor ama "hook" demiyor. v12 ve v14'te yapıştırılan kodun `def`, `assert`, `self`, `len` gibi sözcükleri başka
+  skill'leri öne çıkardı.
+- **Benzer skill'ler:** v12'de test *yazma* skill'leri, test *değerlendirme* skill'ini geçti. v11'de hedef 19. sırada kaldı; önerilen
+  ikiz genel bir Tailwind skill'iydi. v13'te ise hedef 1. sıradaydı, yani benzerlik sırayı bozmadı.
+- **Bilinmeyen:** önerilen 3 skill'i Claude'un neden açmadığı. Cevap metinleri yalnızca denemenin yapıldığı bilgisayarda. v06 ve
+  v21'de Claude kendi yerleşik skill'ini (`claude-api`, `update-config`) açmayı denedi, açılamadı.
+- **Öneri, sınanmadı:** arama notunu İngilizce mesajlarda da göstermek. Hook'un davranışını değiştirir ve her İngilizce mesaja token
+  ekler; yeni isteklerle sınanmalı. Bu 30 istek artık görüldü, ayar için kullanılmaz.
+
 ### 4.17 20 turluk oturumda token hesabı: ön kayıt (2026-12-31, hesaptan önce yazıldı)
 - **Soru:** hook'un her turda eklediği öneri bağlamda birikiyor. 20 turda bu birikim, aynı skill'lerin normal kurulumdaki
   listesinden az mı, ve hangi katalog boyutundan sonra (başabaş N\*)? §4.5'in hesap kısmıdır. **Ölçülmüş bir oturum
