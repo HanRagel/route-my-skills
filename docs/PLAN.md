@@ -658,6 +658,39 @@ betik: `experiments/phase7/native_prompts.json`, `experiments/phase7/native.py`.
   olmamalı; model ve Claude Code sürümü değişmemeli. Kullanım penceresi dolduğu için kesilen çağrı "başarısız" sayılmaz,
   pencere açılınca yeniden yapılır; maliyeti yine toplama girer. `tests/test_native_eval.py` bunları sahte çıktılarla sınar.
 - Çağrılar kullanıcının bilgisayarında yapılır. Kör puanlama ayrı komuttur ve ayrıca sorulur.
+- **Sapma 1 (2026-12-30, 1 çağrıdan sonra, kalan 59 çağrıdan önce yazıldı):** ilk çağrıda (`v12`, router) betik "router kolu
+  katalogdan skill listeliyor" diyerek durdu. Listelenen tek ad `debug`: Claude Code 2.1.358'in kendi skill'i, katalogda da aynı
+  adda bir skill var. Hata ayıklama kaydında klasörden yüklenen skill sayısı 0, yani sızıntı yok. Denetim artık yalnızca router
+  kolunda bu adı saymıyor; başka her katalog adı yine durdurur. `debug` hiçbir istekte hedef ya da kabul edilen ikiz değil.
+  İstekler, ana ölçüt, karar kuralı ve sınırlar aynı; ilk cevap geçerli ve yinelenmez. **Görülen sonuç bilgisi:** çıktı süzülürken
+  bu çağrının tek turda bittiği görüldü, yani router bu istekte skill açmadı. Tur sayısı artık gösterilmiyor; ara sonuca
+  60 çağrı bitmeden bakılmaz.
+- **Sapma 2 (2026-12-30, 5 çağrıdan sonra, kalan 55 çağrıdan önce yazıldı):** 5. çağrıda (`v21`, router) model Claude Code'un kendi
+  `update-config` skill'ini açmak istedi; bu skill izin istediği ve denemede izin verecek kimse olmadığı için reddedildi, betik de
+  "bir skill açılamadı" diyerek durdu. Skill katalogda yok, hiçbir istekte hedef ya da ikiz değil. Kural artık iki kolda da aynı:
+  yalnızca **katalogdaki** bir skill açılamazsa durulur. Çağrı yinelenmez ve öbürleriyle aynı otomatik ölçütle sayılır.
+  **Görülen sonuç bilgisi:** router'ın bu istekte `update-config`'i seçtiği görüldü. İstekler, ana ölçüt ve karar kuralı aynı.
+- **Sapma 3 (2026-12-31, 11 çağrıdan sonra, kalan 49 çağrıdan önce yazıldı):** çağrı başına durma sınırı 0,50 dolardan **1 dolara**
+  çıktı. 11. çağrı (`v08`, native) 0,80 dolar tuttu; düzenek hatası yok, model uzun yazdı (23.766 çıktı token'ı, öbür native
+  çağrılarında 908–5.483). Sınır iki kolda aynı ve yalnızca durup sormak içindi; çağrı geçerli, yinelenmez. Toplam sınır 21 dolar
+  olarak kalır. Skill açma sonuçlarına bakılmadı. İstekler, ana ölçüt ve karar kuralı aynı.
+
+**Sonuç (2027-01-01, 60 çağrı, 16,02 $, Claude Code 2.1.358):** karar kuralına göre **yönlendirici daha iyi.** Başarısız çağrı yok.
+
+| | router | native |
+|---|---|---|
+| Doğru skill (ya da ikizi) açıldı | **21/30** | **9/30** |
+| TR / EN | 11/15 · 10/15 | 4/15 · 5/15 |
+| Yalnızca yanlış katalog skill'i açıldı | 0 | 2 |
+| Hiçbir katalog skill'i açılmadı | 9 | 19 |
+| İlk isteğin bağlamı (ortalama token) | 16.426 | 41.033 |
+| Çağrı maliyeti (ortalama) | 0,173 $ | 0,361 $ |
+
+- Ayrışan 12 isteğin hepsinde router önde (12-0), McNemar p = 0,0005. 9 istekte ikisi de doğru, 9 istekte ikisi de bulamadı.
+- **Router 9 istekte doğru skill'i açtırmadı.** Nedeni (arama mı bulamadı, model mi kullanmadı) bu denemede ayrılmadı.
+- **Okurken dikkat:** istekler skill'lerin ad ve açıklamasına bakılarak yazıldı; bu, kelime aramasını kayırabilir. Tek model,
+  kol başına tek çalıştırma, ~3.000 skill; küçük kurulumlar için bir şey söylemez. Üç sapma yukarıda.
+- Kör puanlama yapılmadı; cevapların daha iyi olup olmadığı bu denemeyle bilinmiyor. Özet: `experiments/phase7/results/native.json`.
 
 ### 4.17 20 turluk oturumda token hesabı: ön kayıt (2026-12-31, hesaptan önce yazıldı)
 - **Soru:** hook'un her turda eklediği öneri bağlamda birikiyor. 20 turda bu birikim, aynı skill'lerin normal kurulumdaki
