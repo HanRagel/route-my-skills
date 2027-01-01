@@ -20,6 +20,12 @@ def project(tmp_path):
     return tmp_path / "p"
 
 
+@pytest.fixture(autouse=True)
+def no_claude(monkeypatch):
+    """The tests never touch the Claude Code of this computer."""
+    monkeypatch.setattr(install, "find_claude", lambda: None)
+
+
 def rms(tmp_path, *args):
     return main(["--index", str(tmp_path / "index.db"), *args])
 
@@ -125,37 +131,115 @@ def test_empty_index_warns(tmp_path, capsys):
     assert "WARNING: no skills were found" in err and str(tmp_path / "empty") in err
 
 
-def test_search_option_writes_the_flag_and_prints_the_commands(tmp_path, project, capsys):
-    assert rms(tmp_path, "install", "--project", str(project), "--search") == 0
-    h = read(project / ".claude" / "settings.local.json")["hooks"]["UserPromptSubmit"][0]["hooks"][0]
-    assert h["args"][-1] == "--search" and str(install.ENTRY) in h["args"]
+def entry(project):
+    (group,) = read(project / ".claude" / "settings.local.json")["hooks"]["UserPromptSubmit"]
+    return group["hooks"][0]["args"]
+
+
+class FakeClaude:
+    """`claude mcp add/get/remove`, with the exit codes and the output of Claude Code 2.1.358."""
+
+    def __init__(self):
+        self.servers, self.calls = {}, []
+
+    def __call__(self, folder, *args):
+        self.calls.append((folder, args))
+        if args[0] == "add":
+            scope, command = args[4], args[7:]
+            if scope in self.servers:
+                return 1, f"MCP server rms already exists in {scope} config\n"
+            self.servers[scope] = command
+            return 0, "Added\n"
+        if args[0] == "remove":
+            return (0, "Removed\n") if self.servers.pop(args[2], None) else (1, "No MCP server\n")
+        for scope in ("local", "user"):
+            if scope in self.servers:
+                exe, *rest = self.servers[scope]
+                return 0, (f"rms:\n  Scope: {scope.title()} config (private)\n  Type: stdio\n"
+                           f"  Command: {exe}\n  Args: {' '.join(rest)}\n\nTo remove this server, run: ...\n")
+        return 1, 'No MCP server named "rms".\n'
+
+
+@pytest.fixture
+def claude(monkeypatch):
+    fake = FakeClaude()
+    monkeypatch.setattr(install, "_claude_mcp", fake)
+    return fake
+
+
+def test_install_adds_the_search_tool_and_uninstall_removes_it(tmp_path, project, claude, capsys):
+    assert rms(tmp_path, "install", "--project", str(project)) == 0
+    assert entry(project)[-1] == "--search"
+    command = (install.hook_python(), "-I", str(install.SERVER), str(tmp_path / "index.db"))
+    assert claude.servers == {"local": command} and claude.calls[0][0] == project.resolve()
     out = capsys.readouterr().out
+    assert "tool added" in out and "--no-search" in out and "mcp__rms__search_skills" in out and "mcp add" not in out
+
+    after = read(project / ".claude" / "settings.local.json")
+    assert rms(tmp_path, "install", "--project", str(project), "--search") == 0  # the old option: the same result
+    assert read(project / ".claude" / "settings.local.json") == after and claude.servers == {"local": command}
+    assert not any(args[0] == "remove" for _, args in claude.calls)
+
+    assert rms(tmp_path, "uninstall", "--project", str(project)) == 0
+    assert claude.servers == {} and "hooks" not in read(project / ".claude" / "settings.local.json")
+
+
+def test_no_search_leaves_the_tool_out_and_removes_it(tmp_path, project, claude):
+    assert rms(tmp_path, "install", "--project", str(project), "--no-search") == 0
+    assert claude.servers == {} and not any(args[0] == "add" for _, args in claude.calls)
+    assert entry(project) == install.handler(tmp_path / "index.db")["args"] and "--search" not in entry(project)
+    assert rms(tmp_path, "install", "--project", str(project)) == 0  # an older install without the tool gets it
+    assert entry(project)[-1] == "--search" and "local" in claude.servers
+    assert rms(tmp_path, "install", "--project", str(project), "--no-search") == 0
+    assert "--search" not in entry(project) and claude.servers == {}
+
+
+def test_server_entry_with_old_paths_is_replaced(tmp_path, project, claude):
+    claude.servers["local"] = ("old-python", "-I", r"C:\old\route_my_skills\_mcp_entry.py", "old.db")
+    assert rms(tmp_path, "install", "--project", str(project)) == 0
+    assert claude.servers["local"][-1] == str(tmp_path / "index.db")
+
+
+def test_another_server_with_our_name_is_left_alone(tmp_path, project, claude, capsys):
+    claude.servers["local"] = theirs = ("node", "rms.js")
+    assert rms(tmp_path, "install", "--project", str(project)) == 0
+    assert "--search" not in entry(project) and "NOT added" in capsys.readouterr().out
+    assert rms(tmp_path, "uninstall", "--project", str(project)) == 0
+    assert claude.servers == {"local": theirs}
+
+
+def test_uninstall_from_a_project_keeps_the_server_of_the_user(tmp_path, project, claude, monkeypatch):
+    monkeypatch.setattr(install.Path, "home", lambda: tmp_path)
+    assert rms(tmp_path, "install", "--user") == 0
+    assert list(claude.servers) == ["user"] and claude.calls[0][0] == tmp_path
+    assert rms(tmp_path, "uninstall", "--project", str(project)) == 0
+    assert list(claude.servers) == ["user"]
+    assert rms(tmp_path, "uninstall", "--user") == 0
+    assert claude.servers == {}
+
+
+def test_broken_settings_stop_before_the_server_is_added(tmp_path, project, claude):
+    (project / ".claude" / "settings.local.json").write_text("{ // comment\n}")
+    assert rms(tmp_path, "install", "--project", str(project)) == 2
+    assert claude.calls == []
+
+
+def test_without_claude_the_hook_is_installed_and_the_command_is_printed(tmp_path, project, capsys):
+    assert rms(tmp_path, "install", "--project", str(project)) == 0
+    assert "--search" not in entry(project)  # the hook must not mention a tool that is not there
+    out = capsys.readouterr().out
+    assert "NOT added" in out and "again with --search" in out
     assert "claude mcp add --transport stdio --scope local rms -- " in out
     assert f'"{install.SERVER}" "{tmp_path / "index.db"}"' in out
-    assert "mcp__rms__search_skills" in out and "claude mcp remove --scope local rms" in out
     assert f"in {project.resolve()} " in out  # local scope depends on the folder the command is run in
 
-
-def test_search_option_for_the_user_adds_the_server_for_all_projects(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(install.Path, "home", lambda: tmp_path)
-    assert rms(tmp_path, "install", "--user", "--search") == 0
-    out = capsys.readouterr().out
-    assert "--scope user rms -- " in out and "claude mcp remove --scope user rms" in out and "--scope local" not in out
-
-
-def test_without_the_search_option_the_entry_is_unchanged(tmp_path, project, capsys):
-    assert rms(tmp_path, "install", "--project", str(project)) == 0
-    h = read(project / ".claude" / "settings.local.json")["hooks"]["UserPromptSubmit"][0]["hooks"][0]
-    assert h == install.handler(tmp_path / "index.db") and "--search" not in h["args"]
-    assert "claude mcp add" not in capsys.readouterr().out
-
-
-def test_search_entry_is_replaced_and_removed(tmp_path, project):
-    settings = project / ".claude" / "settings.local.json"
-    assert rms(tmp_path, "install", "--project", str(project), "--search") == 0
-    assert rms(tmp_path, "install", "--project", str(project)) == 0  # installing again drops the option
-    groups = read(settings)["hooks"]["UserPromptSubmit"]
-    assert len(groups) == 1 and "--search" not in groups[0]["hooks"][0]["args"]
-    assert rms(tmp_path, "install", "--project", str(project), "--search") == 0
+    assert rms(tmp_path, "install", "--project", str(project), "--search") == 0  # as before: the flag is written anyway
+    assert entry(project)[-1] == "--search" and "claude mcp add" in capsys.readouterr().out
     assert rms(tmp_path, "uninstall", "--project", str(project)) == 0
-    assert "hooks" not in read(settings)
+    assert "claude mcp remove --scope local rms" in capsys.readouterr().out
+
+
+def test_characters_that_cmd_exe_reads_are_not_passed_to_a_batch_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(install, "find_claude", lambda: r"C:\npm\claude.CMD")
+    monkeypatch.setattr(install.subprocess, "run", lambda *a, **k: pytest.fail("must not run"))
+    assert install.add_server(tmp_path, tmp_path / "a&b" / "index.db") is False

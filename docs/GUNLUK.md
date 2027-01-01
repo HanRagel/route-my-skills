@@ -784,3 +784,12 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
 - Claude arama yaptığında doğru skill neredeyse hep bulundu (21 aramanın 19'u). Kalan kayıpların çoğunda hiç aramadı.
 
 **Sonraki adım (kullanıcı kararı):** §4.16'nın sonucunu README'ye eklemek. Bu 50 istek artık görüldü, ayar için kullanılmaz.
+
+## 2027-01-01 — Oturum 32 (bulut): search_skills varsayılan açık
+
+- Kullanıcının kararıyla `rms install` artık `search_skills` aracını da ekliyor (PLAN §4.20); `--no-search` kapatır, `--search` geçerli.
+- Kurulum `claude mcp add` komutunu kendisi çalıştırıyor; olmazsa yalnızca hook kurulur ve komut yazdırılır. `rms uninstall` ikisini de kaldırır.
+- Linux'ta gerçek Claude Code 2.1.358 ile boş bir ev klasöründe denendi. Ücretli çağrı yok.
+- Denenmeyen: Windows'ta gerçek `claude` komutuyla kurulum.
+
+**Sonraki adım (kullanıcı kararı):** PR'ın birleştirilmesi.

@@ -1,7 +1,10 @@
-"""Add the hook to a Claude Code settings file, or take it out. Other settings are kept; the file is backed up first."""
+"""Add the hook to a Claude Code settings file, or take it out. Other settings are kept; the file is backed up first.
+
+The search_skills server is added and removed through the `claude mcp` command, never by writing ~/.claude.json."""
 import json
 import os
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -116,6 +119,11 @@ def _backup_dir(index):
     return Path(index).resolve().parent / "settings-backups"
 
 
+def check(path):
+    """Raises SettingsError if `install` would refuse this file."""
+    _read(Path(path))
+
+
 def install(path, index, log=None, python=None, search=False):
     """Returns (changed, backup path or None). Installing again replaces our entry. Backups go next to the index."""
     path, old = Path(path), _read(Path(path))
@@ -138,7 +146,65 @@ def mcp_add_command(index, python=None, scope="local"):
     """The `claude mcp add` command for the search_skills server, from code.claude.com/docs/en/mcp (read 2026-12-28).
 
     Local scope adds the server to the folder the command is run in; user scope adds it to all projects.
-    Everything after `--` is the command Claude Code runs, untouched. We print the command instead of writing
-    ~/.claude.json ourselves, because that file is Claude Code's own."""
+    Everything after `--` is the command Claude Code runs, untouched. This is the line to run by hand when
+    `add_server` could not."""
     return (f'claude mcp add --transport stdio --scope {scope} rms -- "{python or hook_python()}" -I '
             f'"{SERVER}" "{Path(index).resolve()}"')
+
+
+def find_claude():
+    return shutil.which("claude")
+
+
+def _claude_mcp(folder, *args):
+    """(exit code, output) of `claude mcp ...` run in `folder`, or None if it could not be run."""
+    exe = find_claude()
+    if not exe:
+        return None
+    if exe.lower().endswith((".cmd", ".bat")) and any(c in a for a in args for c in '&|<>^%!"'):
+        return None  # cmd.exe would read these as its own syntax
+    try:
+        p = subprocess.run([exe, "mcp", *args], cwd=folder, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, encoding="utf-8", errors="replace", timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return p.returncode, p.stdout
+
+
+def _our_server(folder, scope):
+    """What `claude mcp get rms` says if that is our server in this scope; "" if it is not; None if Claude Code did
+    not run. The scope matters: a server of the same name in another scope must be left alone."""
+    r = _claude_mcp(folder, "get", "rms")
+    if r is None:
+        return None
+    code, out = r
+    ours = (code == 0 and f"scope: {scope} " in out.lower()
+            and "route_my_skills/_mcp_entry.py" in out.replace("\\", "/"))
+    return out if ours else ""
+
+
+def add_server(folder, index, scope="local", python=None):
+    """Add the search_skills server to Claude Code; an older entry of ours is replaced. True if it is there now."""
+    command = [str(python or hook_python()), "-I", str(SERVER), str(Path(index).resolve())]
+    add = ("add", "--transport", "stdio", "--scope", scope, "rms", "--", *command)
+    r = _claude_mcp(folder, *add)
+    if r is None or r[0] == 0:
+        return r is not None
+    old = _our_server(folder, scope)
+    if not old:
+        return False  # another error, or someone else's server called rms
+    if f"Command: {command[0]}\n" in old and f"Args: {' '.join(command[1:])}\n" in old:
+        return True
+    if not remove_server(folder, scope):
+        return False
+    r = _claude_mcp(folder, *add)
+    return r is not None and r[0] == 0
+
+
+def remove_server(folder, scope="local"):
+    """True if our server was removed, False if there was none, None if that could not be checked or done."""
+    old = _our_server(folder, scope)
+    if not old:
+        return None if old is None else False
+    r = _claude_mcp(folder, "remove", "--scope", scope, "rms")
+    return True if r is not None and r[0] == 0 else None

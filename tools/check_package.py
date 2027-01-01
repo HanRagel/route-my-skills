@@ -36,7 +36,7 @@ def check(tmp):
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONHOME", "RMS_HOME", "VIRTUAL_ENV")}
     env.update(HOME=str(home), USERPROFILE=str(home), PYTHONUTF8="1")
 
-    def run(*cmd, stdin=None):
+    def run(*cmd, stdin=None, env=env):
         r = subprocess.run([str(c) for c in cmd], cwd=work, env=env, input=stdin, capture_output=True,
                            encoding="utf-8", timeout=300)
         assert r.returncode == 0, f"exit {r.returncode}: {cmd}\n{r.stdout}\n{r.stderr}"
@@ -72,7 +72,10 @@ def check(tmp):
 
     (work / "project").mkdir()
     settings = work / "project" / ".claude" / "settings.local.json"
-    printed = run(rms, "install", "--project", "project", "--search")
+    # Without `claude` on the PATH, so that the check gives the same result on every computer. Then the hook is installed,
+    # and the command that adds the search_skills server is printed instead of run.
+    no_claude = {**env, "PATH": str(bin_dir)}
+    printed = run(rms, "install", "--project", "project", env=no_claude)
     (group,) = json.loads(settings.read_text(encoding="utf-8"))["hooks"]["UserPromptSubmit"]
     (hook,) = group["hooks"]
     event = json.dumps({"hook_event_name": "UserPromptSubmit", "prompt": MESSAGE, "cwd": str(work)})
@@ -92,9 +95,9 @@ def check(tmp):
     assert "pdf-tools" in json.dumps(answer["result"]) and not answer["result"].get("isError"), answer
     print("ok: the printed MCP server command answers search_skills")
 
-    run(rms, "uninstall", "--project", "project")
+    run(rms, "uninstall", "--project", "project", env=no_claude)
     assert "hooks" not in json.loads(settings.read_text(encoding="utf-8"))
-    run(rms, "install", "--project", "project")
+    run(rms, "install", "--project", "project", "--no-search", env=no_claude)
     run(python, "-m", "pip", "uninstall", "-y", "route-my-skills")
     assert run(hook["command"], *hook["args"], stdin=event) == ""
     print("ok: rms uninstall removes the entry, and a hook left behind without the package stays silent")
