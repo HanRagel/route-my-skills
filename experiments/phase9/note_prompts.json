@@ -1,0 +1,370 @@
+{
+ "note": "Trial of the search note on English messages (docs/PLAN.md, 4.19). SYNTHETIC: Claude wrote the requests. Targets come from the 2,994-skill index (name-sorted, shuffled with seed 20270101, in draw order) without any target or accepted twin of an earlier experiment. Each request and its accepted twins (among the 12 nearest neighbours with TF-IDF cosine of at least 0.25, as in phase 7) were written from names and descriptions only, and committed BEFORE the router was asked about them. `candidates` is in draw order; split.json, made afterwards by note_trial.py, says which ones are in group A and B.",
+ "skipped_targets": {
+  "reason": "not usable: needs a service, tool, project or file that the request cannot give, is about security or law, is no task for an answer in chat, or cannot be asked for without its name",
+  "names": [
+   "roblox",
+   "debug-hooks",
+   "minimal-example",
+   "interaction-nets",
+   "work",
+   "post-run-debrief",
+   "repren",
+   "codex-review",
+   "push",
+   "prowler-changelog",
+   "arch-analysis",
+   "industry-pulse",
+   "model-deployment",
+   "ghm-gate-check",
+   "recipe-assembly",
+   "notmuch",
+   "mcp-spec-checker",
+   "ci-fix-loop",
+   "agno",
+   "org",
+   "spellbook-auditing",
+   "security-stride-methodology",
+   "graphql",
+   "orchestration",
+   "meta-skill-guide",
+   "query-language",
+   "chezmoi",
+   "remix",
+   "customer-review-aggregator",
+   "performance-principles",
+   "kubit-eliciting-spec",
+   "derangement-crdt",
+   "dotnet-sentinel-test",
+   "agentpack-dev",
+   "smart-contract-security-review",
+   "trust-analysis",
+   "reviewing-code-quality",
+   "validation-constitution",
+   "mcpc",
+   "sfh-conductor",
+   "gap-tracker",
+   "local-config",
+   "threat-modeler",
+   "researching-web-sources",
+   "vimfinity-bindings",
+   "partner-revenue-desk",
+   "s3",
+   "plan-refiner",
+   "onboard-customer",
+   "hub-news-posts",
+   "ask",
+   "cinema-booking",
+   "spec-kit",
+   "planetscale",
+   "agent-configuration",
+   "beads-workflow",
+   "attacking-wireless-networks",
+   "smoke-suite-debugging",
+   "nia-docs",
+   "electron-chromium-upgrade",
+   "chilisin",
+   "orchestrator-planner",
+   "frontend-flow",
+   "never-guess",
+   "browser-history-acset",
+   "gmailarchiver-patterns",
+   "c4-code",
+   "git-workflow-manager",
+   "wit-invoke",
+   "authentication-security",
+   "ruthless-refactorer",
+   "council-verify",
+   "file-issues",
+   "glab",
+   "scope",
+   "railway-deploy",
+   "flow-impl-review",
+   "yq",
+   "vulnerability-analysis",
+   "catsharp",
+   "water-rights-fishing",
+   "read-diagrams",
+   "rebuild-dist-for-pr"
+  ]
+ },
+ "no_skill": [
+  "Translate this into German, polite form: \"Your parcel arrives on Tuesday between 9 and 12. Nobody needs to be at home.\"",
+  "How many working days are there from 4 January 2027 to 29 January 2027, both included, if only weekends are off?",
+  "What is the difference between a list and a tuple in Python? Two or three sentences are enough.",
+  "Give me five short name ideas for a neighbourhood running group that meets on Sunday mornings by the river."
+ ],
+ "candidates": [
+  {
+   "target": "dependency-audit",
+   "accepted": [],
+   "text": "Our Node project is five years old and package.json lists 84 packages. Nobody knows which ones we still use, a few have known holes, and some have not been updated since 2021. Give me an order of work for one week that gets this under control without breaking production."
+  },
+  {
+   "target": "arduino-code-generator",
+   "accepted": [
+    "arduino-project-builder"
+   ],
+   "text": "On an ESP32 I read a DHT22 every 2 seconds, blink an LED every 300 ms and watch a push button. Right now delay() makes the button miss presses. Write the sketch so that all three run side by side, with debounce, and explain the structure."
+  },
+  {
+   "target": "partykit",
+   "accepted": [],
+   "text": "I want a shared whiteboard for up to 30 people per room, with cursors and live strokes, running close to users on Cloudflare. I don't want to run my own socket servers. Show the room server and the browser client, including what happens when somebody joins late."
+  },
+  {
+   "target": "release-planning",
+   "accepted": [
+    "release-procedures"
+   ],
+   "text": "Version 4.0 goes out in three weeks to staging, then 5 % of customers, then everyone. Four teams contribute and the database changes too. Write the schedule, the go/no-go points, who tells whom what, and how we go back if the 5 % step goes badly."
+  },
+  {
+   "target": "mermaid-skill",
+   "accepted": [
+    "mermaid-syntax",
+    "generate-mermaid"
+   ],
+   "text": "Draw our login as text I can paste into a GitHub README so that it renders there: browser posts to the API, the API checks Redis for a lockout, then Postgres for the user, then returns a token or a 401. Keep it readable in the raw file too."
+  },
+  {
+   "target": "playfulness-fun",
+   "accepted": [],
+   "text": "Our habit tracker feels dry. When somebody finishes a seven-day streak I want the little fox mascot to do something that makes people smile, and something small when they tap it for no reason. Describe the movements with timings and give the CSS keyframes."
+  },
+  {
+   "target": "memory-systems",
+   "accepted": [
+    "agent-memory-mcp"
+   ],
+   "text": "Our assistant forgets everything when a chat ends. Users expect it to know next week that they moved from Berlin to Oslo and that the Oslo fact replaced the other one. What should we store, how do we look it up, and how do we handle facts that change? Sketch the tables and the flow."
+  },
+  {
+   "target": "slo-designer",
+   "accepted": [],
+   "text": "Our checkout API answers 12 million calls a month. Management says it must \"always work\". Help me turn that into numbers: what to measure, which target for success rate and for speed, how much failure that allows per month, and when somebody should be paged."
+  },
+  {
+   "target": "interpolation",
+   "accepted": [],
+   "text": "I have temperature readings at t = 0, 1, 2.5, 4, 7 hours: 12.1, 13.0, 16.4, 15.2, 11.8. I need believable values every 15 minutes, without the wiggles I got from a degree-4 polynomial. Which method fits, why, and what is the Python code?"
+  },
+  {
+   "target": "sip-media-negotiation",
+   "accepted": [],
+   "text": "Calls from our softphone to one carrier connect but there is no audio in one direction. We send PCMU, opus and telephone-event; their 200 OK has c=IN IP4 10.0.4.7, a=sendonly and only payload 8. Explain what was agreed there and what we should change in our answer handling."
+  },
+  {
+   "target": "pytest-recording",
+   "accepted": [],
+   "text": "Our tests call the GitHub API for real, so they are slow and fail on the train. I want the first run to save the responses to files and later runs to replay them, with the token stripped from what is saved. Show the setup for Python and one test."
+  },
+  {
+   "target": "c-pro",
+   "accepted": [],
+   "text": "Write a growable string buffer in plain C: append bytes, append formatted text, free it. Every allocation can fail and the caller must be able to notice. Show the header, the implementation and a short main, and say who owns what."
+  },
+  {
+   "target": "validating-string-formats",
+   "accepted": [],
+   "text": "After moving from version 3 to 4 of our TypeScript schema library, z.string().email() shows as deprecated. What is the new way for emails, UUIDs and ISO dates, how do I turn \"yes\"/\"no\" env values into booleans, and can one schema both parse and write back a date?"
+  },
+  {
+   "target": "budget-optimizer",
+   "accepted": [],
+   "text": "I take home 3,200 euros a month. Rent 1,150, groceries 420, eating out 380, car 310, six subscriptions 94, a 4,800 euro credit card at 19 % and a 6,000 euro student loan at 2 %. I save nothing. Where does the money leak and what should I do in which order?"
+  },
+  {
+   "target": "drone-cv-expert",
+   "accepted": [],
+   "text": "Our quadcopter has a downward camera and an IMU but loses GPS inside a warehouse. It should hold position and follow a line of markers at 1 m height. Which estimation method, which control loops, at what rates, and what would you tune first?"
+  },
+  {
+   "target": "skill-judge",
+   "accepted": [
+    "evaluation"
+   ],
+   "text": "Here is the top of an instruction file I wrote for Claude: \"name: helper, description: Helps with stuff. # Helper. You are a great assistant. Always be careful. Read all files first.\" Score its design against what Anthropic recommends and tell me the three changes that matter most."
+  },
+  {
+   "target": "managing-python-releases",
+   "accepted": [
+    "release-automation-builder"
+   ],
+   "text": "I maintain a small library on PyPI at 1.8.2. I want to rename a public function, keep the old one working for a while, and fix two bugs. Which number comes next, what goes into the change notes, and how do I let GitHub publish it when I tag?"
+  },
+  {
+   "target": "it-operations",
+   "accepted": [],
+   "text": "I took over the servers of a 120-person company: 40 virtual machines, backups nobody has tested, alerts that go to one mailbox, no list of who is on duty. What do I put in place in the first 90 days, in what order, and how do I show that it works?"
+  },
+  {
+   "target": "golden-circle-purpose",
+   "accepted": [],
+   "text": "We are three people repairing old bicycles and giving them to families who can't buy one. On our page we only list what we do. Help us find the deeper reason and say it in one sentence, then write a short mission and vision that follow from it."
+  },
+  {
+   "target": "react-production-patterns",
+   "accepted": [
+    "react-performance-optimization",
+    "react-component-dev"
+   ],
+   "text": "This list of 5,000 orders re-renders on every key press in the filter box, and screen reader users can't tell that it changed: function Orders({orders}){const [q,setQ]=useState(\"\");return <><input onChange={e=>setQ(e.target.value)}/>{orders.filter(o=>o.name.includes(q)).map(o=><Row o={o}/>)}</>}. Make it fit for real use."
+  },
+  {
+   "target": "python-fastapi-patterns",
+   "accepted": [
+    "fastapi-expert",
+    "fastapi-templates",
+    "fastapi-patterns",
+    "fastapi-development",
+    "python-fastapi",
+    "python-fastapi-ai"
+   ],
+   "text": "My endpoint calls two slow HTTP services with requests inside async def, and the whole server stalls under load. It also returns the database row with the password hash in it. Show how to write this properly in Python with typed input and output models."
+  },
+  {
+   "target": "unity-catalog-governance",
+   "accepted": [],
+   "text": "We are moving 300 tables into Databricks. Analysts may see sales but not customer names, finance may see everything in its own area, and contractors leave after three months. How do I lay out the catalogs, the groups and the grants, and how do I hide the name column?"
+  },
+  {
+   "target": "drupal-config-mgmt",
+   "accepted": [],
+   "text": "Someone changed a content type directly on our live Drupal site, and our repository has other changes waiting. If I run the import now I fear losing their work. What are the safe steps to see what differs and bring both together, with the drush commands?"
+  },
+  {
+   "target": "agent-technical-writer",
+   "accepted": [
+    "technical-writing",
+    "agent-documentation-engineer"
+   ],
+   "text": "Rewrite this for shop owners who are not developers: \"The webhook endpoint must return 2xx within 5s or delivery is retried w/ exponential backoff up to 24h, after which the subscription is disabled.\" Explain what they need to do, what happens otherwise, and how to get help."
+  },
+  {
+   "target": "compatibility-testing",
+   "accepted": [],
+   "text": "Our booking page works in Chrome on my laptop. 30 % of visitors use Safari on iPhone and 6 % an old Samsung browser, and two of them complained about the date field. Make me a plan: what to check on which devices, what to automate, and what counts as good enough."
+  },
+  {
+   "target": "postmortem",
+   "accepted": [],
+   "text": "Yesterday our shop was down from 14:05 to 15:20. A config change removed the database password from one service, the alert went to a muted channel, and the rollback took 40 minutes because nobody had access. Write this up for the company without pointing at anybody, with what we should change."
+  },
+  {
+   "target": "mcp-builder",
+   "accepted": [
+    "mcp-development",
+    "managing-mcps",
+    "mcp"
+   ],
+   "text": "I want Claude to look up orders in our internal REST API by itself: search by customer, get one order, never change anything. Write a small server in Python that gives it these tools, with good descriptions and errors that help the model recover."
+  },
+  {
+   "target": "clean-architecture",
+   "accepted": [
+    "modular-code"
+   ],
+   "text": "Our order code imports the billing tables directly, and the invoice code calls order functions, so nobody can change one without the other. It should stay a single deployable app. How do I cut this into parts, what may depend on what, and where does each file go?"
+  },
+  {
+   "target": "api-tracing",
+   "accepted": [
+    "network-tracing",
+    "net-observability"
+   ],
+   "text": "One request to our gateway goes through four services and sometimes takes 3 seconds. Logs don't tell me where the time goes. Show how to follow one call through all of them in Node, what to record on each step, and how to read the result."
+  },
+  {
+   "target": "mdm-planning",
+   "accepted": [],
+   "text": "The same customer exists in our CRM, the shop and the billing system, with different spellings and two addresses. We want one trusted version of each customer. How do we decide which records belong together, which value wins per field, and who fixes the doubtful ones?"
+  },
+  {
+   "target": "data-analytics-engineering",
+   "accepted": [],
+   "text": "Marketing and finance report different revenue for the same month because each wrote its own SQL on the raw tables. Plan the layers between the raw data and the dashboards so there is one definition of revenue, with checks that catch bad data, and show one model as an example."
+  },
+  {
+   "target": "cloudflare-email-routing",
+   "accepted": [],
+   "text": "Mail to support@ our domain should go through a Worker: drop senders that are not on a list, forward the rest to my Gmail, and send a short automatic reply. The domain is already on Cloudflare. Show the code, the config file and the DNS records it needs."
+  },
+  {
+   "target": "frontend-designer",
+   "accepted": [],
+   "text": "Build a pricing card in plain HTML and CSS: three plans, the middle one highlighted, a monthly/yearly switch. It must work with the keyboard, look right from 320 px up, and respect people who turned animations off. Use variables so that we can restyle it."
+  },
+  {
+   "target": "refacter",
+   "accepted": [
+    "ruthless-refactorer"
+   ],
+   "text": "I inherited 60,000 lines of Python and have two weeks to make it easier to change. How do I find the few files where cleaning up pays off most, using the git history and the nesting of the code, and how do I go about the first one safely?"
+  },
+  {
+   "target": "executive-kpi-briefings",
+   "accepted": [
+    "executive-ebr-kit"
+   ],
+   "text": "Turn these numbers into half a page for our board: revenue 4.1M (plan 4.4M), churn 3.9 % (was 2.8 %), new customers 212 (plan 180), cash for 14 months. They have two minutes and want to know what it means and what we ask of them."
+  },
+  {
+   "target": "data-modeling",
+   "accepted": [
+    "er-modeling",
+    "data-design"
+   ],
+   "text": "A library lends books, and a title can have several copies. Members reserve titles but borrow copies, and a fine belongs to one loan. Work out the entities, how they relate, and the fields with their types and meaning, first in plain terms and then as tables."
+  },
+  {
+   "target": "api-reference-documentation",
+   "accepted": [
+    "documenting-apis",
+    "openapi-spec-generation",
+    "code-documenter",
+    "api-documentation"
+   ],
+   "text": "Write the page partners will read for this call: POST /v1/refunds with order_id, amount in cents and an optional reason; bearer token; returns 201 with id and status, 409 if already refunded, 422 if the amount is too high. Include examples in curl and Python."
+  },
+  {
+   "target": "creating-zola-static-sites",
+   "accepted": [],
+   "text": "I want a small blog without JavaScript, built by a single Rust binary: posts as Markdown, tags, resized pictures, and a page per tag. Show the folder layout, the config file, one post and the templates for the list and the post."
+  },
+  {
+   "target": "python-gotchas",
+   "accepted": [],
+   "text": "def add(x, items=[]): items.append(x); return items. Called twice it remembers the first value. Also fs = [lambda: i for i in range(3)] gives 2 three times, and 0.1 + 0.2 == 0.3 is False. Explain why each happens and what other surprises of this kind I should know about."
+  },
+  {
+   "target": "markdown-optimization",
+   "accepted": [
+    "markdown-documentation"
+   ],
+   "text": "Our CONTRIBUTING.md has grown to 1,900 lines. It repeats itself, the headings jump from level 2 to level 5, and nobody finds anything. How would you cut it down and split it? Give me the rules, a new outline and how to check that nothing important got lost."
+  },
+  {
+   "target": "configuring-vitest-4",
+   "accepted": [],
+   "text": "After upgrading our test runner to version 4, poolOptions is no longer accepted and coverage reports files we never import. We have a browser package and a Node package in one repo. Write the config file that runs both with the right environment and sensible coverage."
+  },
+  {
+   "target": "gameday-planning",
+   "accepted": [],
+   "text": "We claim that our payment service survives losing one database node, but nobody has tried. I want to test it on purpose one afternoon with the whole team in the room. What do we prepare, who does what, when do we stop, and what do we do afterwards?"
+  },
+  {
+   "target": "step-functions",
+   "accepted": [],
+   "text": "On AWS, an upload should start this: check the file, resize it in three sizes at the same time, then save a record; if resizing fails, try twice more, then tell us. I have one Lambda for each part. How do I chain them without writing that logic into the code? Show the definition."
+  },
+  {
+   "target": "release-please-configuration",
+   "accepted": [
+    "release-automation-builder"
+   ],
+   "text": "Our monorepo has a web app and two npm packages. I want a bot to open a pull request with the next version and the change notes for each part separately, based on commit messages, and to tag when I merge. Write the config and the GitHub workflow."
+  }
+ ]
+}
