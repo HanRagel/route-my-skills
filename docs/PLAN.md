@@ -839,6 +839,11 @@ Plan isteklerden ve çağrılardan önce yazıldı; sonuç bölümün sonunda. `
   değişebilir, o zaman yeniden `rms install` gerekir. İkisi de sınanmadı, hook'un eski davranışıdır.
 - **Maliyet:** araç açıkken tek turda 679–783 token ekleniyor (§4.17); ne kadarının her turda tekrarlandığı ölçülmedi.
 
+### 4.21 macOS denetimi (2027-01-02, kural ilk koşudan önce yazıldı)
+- **Neden:** macOS desteği söz verilmişti ama hiç denenmedi. CI'ya `macos-latest` eklendi (Python 3.10 ve 3.13).
+- **Kural:** Linux ve Windows'taki bütün adımlar macOS'ta da aynen geçmeli: testler, uçtan uca yönlendirme ve §4.18'in paket denetimi.
+  Hiçbir test macOS için atlanmaz. Hook'un davranışını değiştiren bir düzeltme gerekirse kullanıcıya sorulur.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |
