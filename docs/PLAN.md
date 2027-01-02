@@ -844,6 +844,10 @@ Plan isteklerden ve çağrılardan önce yazıldı; sonuç bölümün sonunda. `
 - **Kural:** Linux ve Windows'taki bütün adımlar macOS'ta da aynen geçmeli: testler, uçtan uca yönlendirme ve §4.18'in paket denetimi.
   Hiçbir test macOS için atlanmaz. Hook'un davranışını değiştiren bir düzeltme gerekirse kullanıcıya sorulur.
 
+**Sonuç** (`1c38183`): ilk koşuda geçti. Apple işlemcili (arm64) GitHub makinesinde Python 3.10 ve 3.13 ile 194 testin hepsi ve paket
+denetiminin altı adımı başarılı; atlanan test yok, `src/` değişmedi. **Denenmeyenler:** Intel işlemcili Mac, macOS'ta Claude Code'un
+içinden çalışan hook, `claude mcp add` ile gerçek kayıt ve hook süresi.
+
 ## 5. Yol haritası
 
 | Aşama | İçerik | Çıkış ölçütü |

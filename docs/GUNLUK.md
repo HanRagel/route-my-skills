@@ -794,3 +794,11 @@ kalır) ve en iyi skor eşiğini yeni, önceden yazılmış bir kuralla onlarda 
   artık bunu söylüyor.
 
 **Sonraki adım (kullanıcı kararı):** PR'ın birleştirilmesi.
+
+## 2027-01-02 — Oturum 33 (bulut, gece): macOS denetimi
+
+- CI'ya `macos-latest` eklendi (PLAN §4.21, kural ilk koşudan önce yazıldı). Python 3.10 ve 3.13 ile 194 test ve paket denetimi ilk
+  koşuda geçti. `src/` ve README değişmedi; `claude -p` çağrısı yok.
+- Denenmeyenler: Intel Mac, Claude Code'un içinden çalışan hook ve macOS'ta hook süresi.
+
+**Sonraki adım:** yayın hazırlığı (paket bilgileri, sürüm notu taslağı); PyPI'ye yayın ayrı onay ister.
